@@ -1,12 +1,70 @@
-<svg class="veh" viewBox="0 0 600 300" role="img" aria-label="{{car.alt}}">
-  <ellipse class="ground" cx="300" cy="270" rx="270" ry="7" />
-  <path class="ln thick" d="M66 166 L92 148 L124 150" />
-  <path class="body" d="M64 222 L58 196 C58 178 72 168 104 164 L138 158 L214 116 C224 111 236 110 250 110 L330 110 C346 110 356 114 366 122 L412 158 L500 170 C530 174 544 186 544 206 L540 222 L497 222 A47 47 0 0 0 403 222 L197 222 A47 47 0 0 0 103 222 Z" />
-  <path class="glass" d="M222 122 L326 122 C340 122 348 125 356 132 L392 160 L160 160 Z" />
-  <path class="ln" d="M286 122 L286 160 M286 160 L286 214 M392 160 L398 214 M197 214 L403 214" />
-  <path class="part" d="M514 180 l24 8 l2 10 l-30 -6 z" />
-  <path class="part" d="M60 186 l14 -2 l0 12 l-13 2 z" />
-  <circle class="tyre" cx="150" cy="222" r="40" /><circle class="rim" cx="150" cy="222" r="28" /><circle class="disc" cx="150" cy="222" r="16" /><circle class="hub" cx="150" cy="222" r="5" />
-  <circle class="tyre" cx="450" cy="222" r="40" /><circle class="rim" cx="450" cy="222" r="28" /><circle class="disc" cx="450" cy="222" r="16" /><circle class="hub" cx="450" cy="222" r="5" />
-  <g class="pin" transform="translate(372 146)"><circle r="13" /><text y="5">1</text></g><g class="pin" transform="translate(486 190)"><circle r="13" /><text y="5">2</text></g><g class="pin" transform="translate(450 222)"><circle r="13" /><text y="5">3</text></g><g class="pin" transform="translate(150 222)"><circle r="13" /><text y="5">3</text></g><g class="pin" transform="translate(440 174)"><circle r="13" /><text y="5">4</text></g><g class="pin" transform="translate(150 172)"><circle r="13" /><text y="5">4</text></g><g class="pin" transform="translate(528 204)"><circle r="13" /><text y="5">5</text></g><g class="pin" transform="translate(414 196)"><circle r="13" /><text y="5">6</text></g><g class="pin" transform="translate(338 182)"><circle r="13" /><text y="5">7</text></g>
+<svg class="veh" viewBox="0 0 640 320" role="img" aria-label="{{car.alt}}">
+  <defs>
+    <linearGradient id="c-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfbfa" /><stop offset="0.55" stop-color="#d9dadd" /><stop offset="1" stop-color="#a9abb1" /></linearGradient>
+    <linearGradient id="c-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9ccd2" /><stop offset="1" stop-color="#7d8088" /></linearGradient>
+    <linearGradient id="c-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a505a" /><stop offset="1" stop-color="#191b20" /></linearGradient>
+    <linearGradient id="c-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3b41" /><stop offset="1" stop-color="#1b1c20" /></linearGradient>
+  </defs>
+  <ellipse class="ground" cx="320" cy="286" rx="292" ry="8" />
+  <path class="o" fill="url(#c-dark)" d="M40 146 L112 150 L112 157 L42 154 Z" />
+  <path class="bar" d="M62 156 L66 176 M98 157 L102 173" />
+  <circle class="arch" cx="150" cy="236" r="51" /><circle class="arch" cx="476" cy="236" r="51" />
+  <path class="o" fill="url(#c-body)" d="M44 240 L42 198 C42 186 46 180 54 177 L118 172 L212 128 C240 119 280 117 318 119 C336 120 346 122 354 127 L418 168 L540 178 C562 180 576 183 584 188 C594 194 597 208 594 224 L590 240 L528 240 A52 52 0 0 0 424 240 L202 240 A52 52 0 0 0 98 240 Z" />
+  <path class="o" fill="url(#c-dark)" d="M202 240 L424 240 L420 228 L206 228 Z" />
+  <path class="o" fill="url(#c-dark)" d="M528 240 L590 240 L593 228 L544 228 Z" />
+  <path class="o" fill="url(#c-dark)" d="M44 240 L98 240 L86 228 L43 228 Z" />
+  <path class="o" fill="url(#c-glass)" d="M150 170 L222 136 C250 128 290 126 320 128 C334 129 342 131 348 135 L400 170 Z" />
+  <path class="pillar" d="M292 128 L298 170" />
+  <path class="shine" d="M186 160 L232 140 M318 134 C332 135 340 137 346 141 L372 160" />
+  <path class="detail" d="M298 170 L302 228 M400 170 C410 190 412 210 410 228 M150 170 C140 190 142 212 156 228 M418 168 C460 176 510 178 540 178" />
+  <path class="crease" d="M424 198 C380 190 250 190 104 188 M528 204 C556 204 580 206 594 210" />
+  <rect class="handle" x="308" y="180" width="20" height="5" rx="2.5" />
+  <path class="o" fill="url(#c-dark)" d="M392 162 L408 160 L410 170 L396 170 Z" />
+  <path class="o" fill="url(#c-dark)" d="M404 196 L417 192 L417 212 L404 216 Z" />
+  <path class="lamp" d="M554 182 L584 190 L591 204 L572 200 Z" />
+  <path class="o" fill="url(#c-dark)" d="M584 208 L595 210 L593 226 L580 226 Z" />
+  <circle class="lamp-rear" cx="48" cy="192" r="7" />
+  <circle class="tyre" cx="150" cy="236" r="44" />
+  <circle class="tyre-edge" cx="150" cy="236" r="40" />
+  <circle class="disc" cx="150" cy="236" r="24" />
+  <circle class="disc-holes" cx="150" cy="236" r="19" />
+  <rect class="caliper" x="122.8" y="219.5" width="18" height="12" rx="3" transform="rotate(-60 131.8 225.5)" />
+  <path class="spoke" d="M159.0 236.9 L181.6 234.1" />
+  <path class="spoke" d="M159.0 236.9 L180.6 244.1" />
+  <path class="spoke" d="M151.9 244.8 L161.6 265.5" />
+  <path class="spoke" d="M151.9 244.8 L151.7 267.6" />
+  <path class="spoke" d="M142.2 240.5 L125.5 256.1" />
+  <path class="spoke" d="M142.2 240.5 L120.4 247.4" />
+  <path class="spoke" d="M143.3 230.0 L123.3 218.9" />
+  <path class="spoke" d="M143.3 230.0 L130.0 211.4" />
+  <path class="spoke" d="M153.6 227.8 L158.0 205.3" />
+  <path class="spoke" d="M153.6 227.8 L167.2 209.4" />
+  <circle class="rim" cx="150" cy="236" r="32" />
+  <circle class="hub" cx="150" cy="236" r="9" />
+  <circle class="tyre" cx="476" cy="236" r="44" />
+  <circle class="tyre-edge" cx="476" cy="236" r="40" />
+  <circle class="disc" cx="476" cy="236" r="26" />
+  <circle class="disc-holes" cx="476" cy="236" r="21" />
+  <rect class="caliper" x="486.9" y="218.5" width="18" height="12" rx="3" transform="rotate(60 495.9 224.5)" />
+  <path class="spoke" d="M483.4 241.1 L504.7 249.5" />
+  <path class="spoke" d="M483.4 241.1 L499.0 257.8" />
+  <path class="spoke" d="M473.5 244.6 L472.0 267.4" />
+  <path class="spoke" d="M473.5 244.6 L462.3 264.6" />
+  <path class="spoke" d="M467.0 236.3 L444.9 241.9" />
+  <path class="spoke" d="M467.0 236.3 L444.6 231.8" />
+  <path class="spoke" d="M473.0 227.5 L460.7 208.2" />
+  <path class="spoke" d="M473.0 227.5 L470.3 204.8" />
+  <path class="spoke" d="M483.1 230.5 L497.7 212.9" />
+  <path class="spoke" d="M483.1 230.5 L503.9 220.9" />
+  <circle class="rim" cx="476" cy="236" r="32" />
+  <circle class="hub" cx="476" cy="236" r="9" />
+  <g class="pin" transform="translate(384 152)"><circle r="13" /><text y="5">1</text></g>
+  <g class="pin" transform="translate(508 198)"><circle r="13" /><text y="5">2</text></g>
+  <g class="pin" transform="translate(476 236)"><circle r="13" /><text y="5">3</text></g>
+  <g class="pin" transform="translate(150 236)"><circle r="13" /><text y="5">3</text></g>
+  <g class="pin" transform="translate(452 186)"><circle r="13" /><text y="5">4</text></g>
+  <g class="pin" transform="translate(150 182)"><circle r="13" /><text y="5">4</text></g>
+  <g class="pin" transform="translate(562 216)"><circle r="13" /><text y="5">5</text></g>
+  <g class="pin" transform="translate(436 212)"><circle r="13" /><text y="5">6</text></g>
+  <g class="pin" transform="translate(350 186)"><circle r="13" /><text y="5">7</text></g>
 </svg>

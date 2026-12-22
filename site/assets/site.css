@@ -1328,50 +1328,153 @@ main {
   height: auto;
 }
 .veh .ground {
-  fill: rgba(12, 12, 13, 0.08);
+  fill: rgba(12, 12, 13, 0.1);
 }
-.veh .ln {
+.veh .o {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.veh .detail,
+.veh .crease {
   fill: none;
   stroke: var(--ink);
-  stroke-width: 2.5;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+.veh .crease {
+  opacity: 0.28;
+}
+.veh .shine {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+.veh .tyre {
+  fill: #141416;
+}
+.veh .tyre-edge {
+  fill: none;
+  stroke: #303136;
+  stroke-width: 2;
+}
+.veh .tread {
+  fill: #26272b;
+}
+.veh .arch {
+  fill: #0e0e10;
+}
+.veh .rim {
+  fill: none;
+  stroke: #2f3035;
+  stroke-width: 5;
+}
+.veh .spoke {
+  stroke: #2f3035;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.veh .hub {
+  fill: #2f3035;
+}
+.veh .disc {
+  fill: #c6c9cf;
+  stroke: #6f7279;
+  stroke-width: 1.5;
+}
+.veh .disc-holes {
+  fill: none;
+  stroke: #8a8d94;
+  stroke-width: 2;
+  stroke-dasharray: 2 5;
+}
+.veh .caliper {
+  fill: #b3261e;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.veh .chain {
+  fill: none;
+  stroke: #4c4d52;
+  stroke-width: 2;
+  stroke-dasharray: 3 3;
+}
+.veh .fork-lo,
+.veh .fork-hi,
+.veh .guard,
+.veh .bar,
+.veh .tube,
+.veh .axle,
+.veh .tie,
+.veh .pedal,
+.veh .wheel-ring {
+  fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.veh .thick {
+.veh .fork-lo {
+  stroke: #b8bbc2;
+  stroke-width: 8;
+}
+.veh .fork-hi {
+  stroke: #c9a24a;
+  stroke-width: 12;
+}
+.veh .guard {
+  stroke: #2b2c30;
+  stroke-width: 7;
+}
+.veh .bar {
+  stroke: var(--ink);
   stroke-width: 6;
 }
-.veh .body {
-  fill: #dcdcd8;
-  stroke: var(--ink);
-  stroke-width: 2.5;
-  stroke-linejoin: round;
+.veh .tube {
+  stroke: #3c3d42;
+  stroke-width: 7;
 }
-.white .veh .body {
-  fill: #e6e6e2;
+.veh .axle {
+  stroke: #8d9097;
+  stroke-width: 8;
 }
-.veh .glass,
-.veh .part {
-  fill: #2b2c30;
-  stroke: var(--ink);
-  stroke-width: 2.5;
-  stroke-linejoin: round;
-}
-.veh .floor {
-  fill: rgba(12, 12, 13, 0.07);
-}
-.veh .tyre {
-  fill: #17171a;
-}
-.veh .rim {
-  fill: #f4f4f2;
-}
-.veh .disc {
-  fill: none;
-  stroke: #9a9ba0;
+.veh .tie {
+  stroke: #6f7279;
   stroke-width: 3;
 }
-.veh .hub {
+.veh .pedal {
+  stroke: var(--ink);
+  stroke-width: 6;
+}
+.veh .wheel-ring {
+  stroke: var(--ink);
+  stroke-width: 8;
+}
+.veh .tank {
+  fill: rgba(255, 255, 255, 0.8);
+}
+.veh .lamp {
+  fill: #fff6cf;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.veh .lamp-rear {
+  fill: #c8102e;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.veh .pillar {
+  fill: none;
+  stroke: #c9cbd0;
+  stroke-width: 4;
+}
+.veh .handle {
   fill: var(--ink);
+  opacity: 0.6;
+}
+.veh .screen {
+  fill: #fff;
 }
 .veh .pin circle {
   fill: var(--orange);

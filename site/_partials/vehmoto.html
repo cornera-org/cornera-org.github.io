@@ -1,15 +1,80 @@
-<svg class="veh" viewBox="0 0 600 300" role="img" aria-label="{{moto.alt}}">
-  <ellipse class="ground" cx="300" cy="278" rx="262" ry="7" />
-  <circle class="tyre" cx="130" cy="215" r="58" /><circle class="rim" cx="130" cy="215" r="41" /><circle class="disc" cx="130" cy="215" r="23" /><circle class="hub" cx="130" cy="215" r="5" />
-  <circle class="tyre" cx="470" cy="215" r="58" /><circle class="rim" cx="470" cy="215" r="41" /><circle class="disc" cx="470" cy="215" r="23" /><circle class="hub" cx="470" cy="215" r="5" />
-  <path class="ln thick" d="M130 215 L262 196" />
-  <path class="ln thick" d="M470 215 L418 100" />
-  <path class="ln" d="M228 196 L250 140" />
-  <path class="part" d="M150 148 l92 22 l-5 18 l-92 -22 z" />
-  <path class="body" d="M252 208 L402 208 C432 190 444 150 428 112 L446 78 C424 70 402 78 386 94 C352 78 312 80 290 104 L268 112 L205 100 L118 76 L150 108 L238 134 Z" />
-  <path class="ln" d="M290 104 C300 118 330 124 372 112" />
-  <path class="ln" d="M288 150 L386 150 L376 196 L292 196 Z" />
-  <path class="ln thick" d="M417.6 178.3 A64 64 0 0 1 519 173.9" />
-  <path class="ln thick" d="M410 98 L390 84" />
-  <g class="pin" transform="translate(432 70)"><circle r="13" /><text y="5">1</text></g><g class="pin" transform="translate(335 173)"><circle r="13" /><text y="5">2</text></g><g class="pin" transform="translate(470 215)"><circle r="13" /><text y="5">3</text></g><g class="pin" transform="translate(130 215)"><circle r="13" /><text y="5">3</text></g><g class="pin" transform="translate(452 170)"><circle r="13" /><text y="5">4</text></g><g class="pin" transform="translate(238 166)"><circle r="13" /><text y="5">4</text></g><g class="pin" transform="translate(398 186)"><circle r="13" /><text y="5">5</text></g><g class="pin" transform="translate(386 106)"><circle r="13" /><text y="5">6</text></g>
+<svg class="veh" viewBox="0 0 640 320" role="img" aria-label="{{moto.alt}}">
+  <defs>
+    <linearGradient id="m-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfbfa" /><stop offset="0.55" stop-color="#d9dadd" /><stop offset="1" stop-color="#a9abb1" /></linearGradient>
+    <linearGradient id="m-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9ccd2" /><stop offset="1" stop-color="#7d8088" /></linearGradient>
+    <linearGradient id="m-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a505a" /><stop offset="1" stop-color="#191b20" /></linearGradient>
+    <linearGradient id="m-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3b41" /><stop offset="1" stop-color="#1b1c20" /></linearGradient>
+  </defs>
+  <ellipse class="ground" cx="320" cy="296" rx="280" ry="8" />
+  <path class="o" fill="url(#m-metal)" d="M150 219 L300 194 L312 222 L150 243 Z" />
+  <path class="detail" d="M176 222 L292 204" />
+  <path class="chain" d="M150 224 L300 210 M150 238 L300 226" />
+  <circle class="tyre" cx="150" cy="230" r="60" />
+  <circle class="tyre-edge" cx="150" cy="230" r="56" />
+  <circle class="disc" cx="150" cy="230" r="24" />
+  <circle class="disc-holes" cx="150" cy="230" r="19" />
+  <rect class="caliper" x="121.3" y="216.8" width="18" height="12" rx="3" transform="rotate(290 130.3 222.8)" />
+  <path class="spoke" d="M158.8 231.8 L193.2 231.7" />
+  <path class="spoke" d="M158.8 231.8 L190.4 245.2" />
+  <path class="spoke" d="M151.0 238.9 L161.7 271.6" />
+  <path class="spoke" d="M151.0 238.9 L148.0 273.2" />
+  <path class="spoke" d="M141.8 233.7 L114.1 254.0" />
+  <path class="spoke" d="M141.8 233.7 L108.3 241.5" />
+  <path class="spoke" d="M143.9 223.4 L116.1 203.2" />
+  <path class="spoke" d="M143.9 223.4 L126.2 193.9" />
+  <path class="spoke" d="M154.4 222.2 L165.0 189.5" />
+  <path class="spoke" d="M154.4 222.2 L177.0 196.3" />
+  <circle class="rim" cx="150" cy="230" r="43" />
+  <circle class="hub" cx="150" cy="230" r="9" />
+  <path class="o" fill="url(#m-metal)" d="M236 238 L322 252 Q328 262 320 270 L232 258 Q226 247 236 238 Z" />
+  <path class="fork-lo" d="M472 180 L490 230" />
+  <circle class="tyre" cx="490" cy="230" r="60" />
+  <circle class="tyre-edge" cx="490" cy="230" r="56" />
+  <circle class="disc" cx="490" cy="230" r="38" />
+  <circle class="disc-holes" cx="490" cy="230" r="33" />
+  <rect class="caliper" x="512.7" y="209.2" width="18" height="12" rx="3" transform="rotate(65 521.7 215.2)" />
+  <path class="spoke" d="M497.9 234.3 L530.7 244.4" />
+  <path class="spoke" d="M497.9 234.3 L524.1 256.5" />
+  <path class="spoke" d="M488.3 238.8 L488.9 273.2" />
+  <path class="spoke" d="M488.3 238.8 L475.4 270.6" />
+  <path class="spoke" d="M481.1 231.2 L448.6 242.3" />
+  <path class="spoke" d="M481.1 231.2 L446.8 228.6" />
+  <path class="spoke" d="M486.1 221.9 L465.5 194.4" />
+  <path class="spoke" d="M486.1 221.9 L478.0 188.5" />
+  <path class="spoke" d="M496.5 223.8 L516.3 195.7" />
+  <path class="spoke" d="M496.5 223.8 L525.7 205.7" />
+  <circle class="rim" cx="490" cy="230" r="43" />
+  <circle class="hub" cx="490" cy="230" r="9" />
+  <path class="fork-hi" d="M448 118 L472 180" />
+  <path class="guard" d="M431.7 199.0 A66 66 0 0 1 544.7 193.1" />
+  <path class="o" fill="url(#m-dark)" d="M296 176 L348 164 L352 250 L312 250 L296 214 Z" />
+  <circle class="detail" cx="322" cy="216" r="15" /><circle class="detail" cx="322" cy="216" r="6" />
+  <path class="o" fill="url(#m-metal)" d="M446 114 L452 132 L350 176 L316 220 L298 212 L326 164 Z" />
+  <path class="o" fill="url(#m-body)" d="M196 104 L250 138 L262 156 L312 160 C308 172 298 178 286 176 L236 150 Z" />
+  <path class="o" fill="url(#m-dark)" d="M206 109 L250 138 C276 132 300 138 318 150 L312 160 L262 156 L216 126 Z" />
+  <path class="lamp-rear" d="M196 104 L208 110 L205 117 L198 111 Z" />
+  <path class="o" fill="url(#m-body)" d="M318 150 C322 122 350 104 384 104 C404 104 420 110 430 120 L400 140 L352 160 Z" />
+  <path class="shine" d="M336 130 C348 116 368 110 392 111" />
+  <path class="o" fill="url(#m-body)" d="M420 124 L430 150 L462 172 C462 200 448 232 430 250 L334 250 C322 228 320 200 326 178 L352 160 L400 140 Z" />
+  <path class="o" fill="url(#m-dark)" d="M366 194 L424 172 L420 190 L368 210 Z" />
+  <path class="o" fill="url(#m-dark)" d="M372 218 L412 204 L408 218 L374 230 Z" />
+  <path class="detail" d="M340 240 L426 240" />
+  <path class="o" fill="url(#m-body)" d="M444 112 L470 122 L502 140 C504 150 500 160 492 166 L462 172 L430 150 L420 124 Z" />
+  <path class="o" fill="url(#m-dark)" d="M452 166 L488 174 L486 182 L450 176 Z" />
+  <path class="lamp" d="M478 142 L499 148 L493 160 L474 154 Z" />
+  <path class="o" fill="url(#m-glass)" d="M452 88 C470 92 490 112 502 140 L470 122 L444 112 Z" />
+  <path class="bar" d="M446 116 L424 108" />
+  <path class="detail" d="M468 106 L480 88" /><ellipse class="o" fill="url(#m-dark)" cx="483" cy="84" rx="9" ry="5" />
+  <path class="guard" d="M140.8 164.6 A66 66 0 0 1 199.0 185.8" />
+  <path class="bar" d="M300 224 L314 234" />
+  <rect class="o" fill="url(#m-dark)" x="426" y="90" width="24" height="15" rx="3" transform="rotate(-30 438 97)" />
+  <rect class="screen" x="429.5" y="93" width="17" height="9" rx="1" transform="rotate(-30 438 97)" />
+  <g class="pin" transform="translate(428 72)"><circle r="13" /><text y="5">1</text></g>
+  <g class="pin" transform="translate(338 196)"><circle r="13" /><text y="5">2</text></g>
+  <g class="pin" transform="translate(490 230)"><circle r="13" /><text y="5">3</text></g>
+  <g class="pin" transform="translate(150 230)"><circle r="13" /><text y="5">3</text></g>
+  <g class="pin" transform="translate(478 192)"><circle r="13" /><text y="5">4</text></g>
+  <g class="pin" transform="translate(280 200)"><circle r="13" /><text y="5">4</text></g>
+  <g class="pin" transform="translate(440 208)"><circle r="13" /><text y="5">5</text></g>
+  <g class="pin" transform="translate(404 96)"><circle r="13" /><text y="5">6</text></g>
 </svg>

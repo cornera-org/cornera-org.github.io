@@ -1,19 +1,44 @@
-<svg class="veh" viewBox="0 0 600 300" role="img" aria-label="{{kart.alt}}">
-  <rect class="part" x="58" y="80" width="12" height="140" rx="6" />
-  <path class="ln thick" d="M128 62 L128 238 M452 78 L452 222" />
-  <rect class="floor" x="300" y="119" width="152" height="62" />
-  <path class="ln thick" d="M128 113 L300 119 L452 99 M128 187 L300 181 L452 201 M300 119 L300 181 M200 116 L200 184" />
-  <rect class="tyre" x="96" y="37" width="64" height="40" rx="9" />
-  <rect class="tyre" x="96" y="223" width="64" height="40" rx="9" />
-  <rect class="tyre" x="428" y="55" width="50" height="30" rx="8" />
-  <rect class="tyre" x="428" y="215" width="50" height="30" rx="8" />
-  <rect class="body" x="250" y="44" width="140" height="34" rx="14" />
-  <rect class="body" x="250" y="222" width="140" height="34" rx="14" />
-  <path class="body" d="M486 107 C520 113 538 135 538 150 C538 165 520 187 486 193 Z" />
-  <path class="body" d="M168 117 C150 117 146 135 146 150 C146 165 150 183 168 183 L236 179 C246 165 246 135 236 121 Z" />
-  <rect class="part" x="176" y="192" width="70" height="40" rx="5" />
-  <path class="ln" d="M190 192 L190 232 M204 192 L204 232 M246 222 L262 216" />
-  <path class="ln thick" d="M364 150 L452 150 M440 124 L440 138 M440 162 L440 176" />
-  <circle class="ln thick" cx="340" cy="150" r="24" />
-  <g class="pin" transform="translate(340 150)"><circle r="13" /><text y="5">1</text></g><g class="pin" transform="translate(190 206)"><circle r="13" /><text y="5">2</text></g><g class="pin" transform="translate(128 150)"><circle r="13" /><text y="5">3</text></g><g class="pin" transform="translate(234 222)"><circle r="13" /><text y="5">4</text></g><g class="pin" transform="translate(404 150)"><circle r="13" /><text y="5">5</text></g><g class="pin" transform="translate(440 118)"><circle r="13" /><text y="5">6</text></g>
+<svg class="veh" viewBox="0 0 640 330" role="img" aria-label="{{kart.alt}}">
+  <defs>
+    <linearGradient id="k-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfbfa" /><stop offset="0.55" stop-color="#d9dadd" /><stop offset="1" stop-color="#a9abb1" /></linearGradient>
+    <linearGradient id="k-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9ccd2" /><stop offset="1" stop-color="#7d8088" /></linearGradient>
+    <linearGradient id="k-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a505a" /><stop offset="1" stop-color="#191b20" /></linearGradient>
+    <linearGradient id="k-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3b41" /><stop offset="1" stop-color="#1b1c20" /></linearGradient>
+  </defs>
+  <rect class="o" fill="url(#k-dark)" x="42" y="34" width="20" height="262" rx="10" />
+  <path class="tube" d="M62 120 L92 120 M62 210 L92 210" />
+  <path class="axle" d="M127 80 L127 250" />
+  <rect class="o" fill="url(#k-metal)" x="120" y="100" width="14" height="26" rx="2" />
+  <rect class="o" fill="url(#k-metal)" x="121" y="214" width="12" height="34" rx="2" />
+  <path class="o" fill="#cfd1d5" d="M330 128 L470 106 L470 224 L330 202 Z" />
+  <path class="tube" d="M127 120 L170 118 L330 128 L470 104 M127 210 L170 212 L330 202 L470 226 M470 96 L470 234 M330 128 L330 202 M215 121 L215 209 M470 130 L528 140 M470 200 L528 190" />
+  <rect class="tyre" x="90" y="34" width="74" height="48" rx="11" /><rect class="tread" x="98" y="40" width="58" height="36" rx="7" />
+  <rect class="tyre" x="90" y="248" width="74" height="48" rx="11" /><rect class="tread" x="98" y="254" width="58" height="36" rx="7" />
+  <path class="tie" d="M452 165 L478 98 M452 165 L478 232" />
+  <rect class="tyre" x="452" y="58" width="54" height="36" rx="9" /><rect class="tread" x="459" y="63" width="40" height="26" rx="6" />
+  <rect class="tyre" x="452" y="236" width="54" height="36" rx="9" /><rect class="tread" x="459" y="241" width="40" height="26" rx="6" />
+  <path class="o" fill="url(#k-body)" d="M250 36 L402 40 C420 44 426 60 420 76 L250 80 C238 70 238 46 250 36 Z" />
+  <path class="o" fill="url(#k-body)" d="M250 294 L402 290 C420 286 426 270 420 254 L250 250 C238 260 238 284 250 294 Z" />
+  <path class="detail" d="M262 58 L404 58 M262 272 L404 272" />
+  <path class="o" fill="url(#k-body)" d="M520 74 C558 80 586 120 586 165 C586 210 558 250 520 256 C530 228 534 196 534 165 C534 134 530 102 520 74 Z" />
+  <path class="detail" d="M548 112 C566 140 566 190 548 218" />
+  <path class="o" fill="url(#k-dark)" d="M176 126 C152 128 144 148 144 165 C144 182 152 202 176 204 L252 200 C266 186 266 144 252 130 Z" />
+  <path class="o" fill="#4a4b52" d="M188 138 C170 140 162 152 162 165 C162 178 170 190 188 192 L240 190 C250 180 250 150 240 140 Z" />
+  <rect class="o" fill="url(#k-metal)" x="188" y="214" width="62" height="42" rx="4" />
+  <path class="detail" d="M200 214 L200 256 M212 214 L212 256 M224 214 L224 256 M236 214 L236 256" />
+  <rect class="o" fill="url(#k-dark)" x="254" y="220" width="46" height="26" rx="9" />
+  <path class="chain" d="M134 226 L188 226 M134 240 L188 240" />
+  <path class="axle" d="M362 165 L470 165" />
+  <path class="o" fill="url(#k-body)" d="M380 136 L444 146 C452 158 452 172 444 184 L380 194 C388 176 388 154 380 136 Z" />
+  <path class="pedal" d="M488 138 L488 154 M488 176 L488 192" />
+  <circle class="wheel-ring" cx="336" cy="165" r="28" />
+  <path class="detail" d="M336 165 L336 137 M336 165 L312 179 M336 165 L360 179" />
+  <rect class="o" fill="url(#k-dark)" x="322" y="155" width="28" height="19" rx="3" />
+  <rect class="screen" x="326" y="158.5" width="20" height="12" rx="1" />
+  <g class="pin" transform="translate(336 122)"><circle r="13" /><text y="5">1</text></g>
+  <g class="pin" transform="translate(206 232)"><circle r="13" /><text y="5">2</text></g>
+  <g class="pin" transform="translate(127 165)"><circle r="13" /><text y="5">3</text></g>
+  <g class="pin" transform="translate(244 262)"><circle r="13" /><text y="5">4</text></g>
+  <g class="pin" transform="translate(416 165)"><circle r="13" /><text y="5">5</text></g>
+  <g class="pin" transform="translate(502 165)"><circle r="13" /><text y="5">6</text></g>
 </svg>
