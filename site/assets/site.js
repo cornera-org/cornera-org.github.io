@@ -58,7 +58,11 @@
   const dLap = el("d-lap"), dGear = el("d-gear"), dBest = el("d-best"), dLaps = el("d-laps");
   const dDelta = el("d-delta"), dG = el("d-g"), dClock = el("d-clock");
 
+  let heroDrawn = "";
   function paintHero(frame) {
+    const key = frame.count + frame.colour;
+    if (key === heroDrawn) return;
+    heroDrawn = key;
     heroLeds.forEach((led, i) => {
       const on = i < frame.count;
       led.setAttribute("fill", on ? frame.colour : "transparent");
@@ -100,6 +104,35 @@
 
   window.mt4sim = { sample, rpmFrame }; // shared with the 3D viewer
 
+  // Runs `frame` on every animation frame, but only while `target` is on screen and the tab
+  // is showing. Loops that ran for the whole page kept phones too busy to follow the controls.
+  function animateWhileVisible(target, frame) {
+    let seen = false, running = false;
+    const loop = (now) => {
+      if (!seen || document.hidden) {
+        running = false;
+        return;
+      }
+      frame(now);
+      requestAnimationFrame(loop);
+    };
+    const wake = () => {
+      if (seen && !document.hidden && !running) {
+        running = true;
+        requestAnimationFrame(loop);
+      }
+    };
+    if (!("IntersectionObserver" in window)) {
+      seen = true;
+      return wake();
+    }
+    new IntersectionObserver((entries) => {
+      seen = entries[entries.length - 1].isIntersecting;
+      wake();
+    }).observe(target);
+    document.addEventListener("visibilitychange", wake);
+  }
+
   if (dLap) {
     const start = performance.now();
     const offset = 62418; // start mid-lap
@@ -127,16 +160,15 @@
         const c = new Date(wall.getTime() + elapsed);
         dClock.textContent = c.toTimeString().slice(0, 8);
       }
-      requestAnimationFrame(tick);
     };
     if (reduced) paintHero({ count: 6, colour: YELLOW });
-    else requestAnimationFrame(tick);
+    else animateWhileVisible(dLap.closest("svg") || dLap, tick);
   }
 
   // ---------- LED bar demo ----------
   const demo = el("led-demo");
   if (demo) {
-    const strip = [...demo.querySelectorAll(".led-strip i")];
+    const canvas = demo.querySelector(".led-strip canvas"), ctx = canvas.getContext("2d");
     const range = el("led-range"), out = el("led-out"), label = el("led-label"), hint = el("led-hint");
     const buttons = [...demo.querySelectorAll(".tabs button")];
     let mode = "rpm";
@@ -174,18 +206,41 @@
       },
     };
     let frameAt = MODES.rpm.read(Number(range.value));
+    // The lights are drawn on one canvas and redrawn whole. Eight styled elements with
+    // glows were repainted late, or not at all, by Firefox on phones.
+    const BLEED = 28; // room round the lights for the glow, in CSS pixels (same as in site.css)
+    let drawn = "";
     const paint = (now) => {
       const f = frameAt(now);
-      // Write a light's style only when it changes: restyling eight glowing lights
-      // twenty times a second made phones fall behind on the colour.
-      strip.forEach((led, i) => {
-        const colour = i < f.count ? f.colour : "";
-        if (led.dataset.c === colour) return;
-        led.dataset.c = colour;
-        led.classList.toggle("on", colour !== "");
-        led.style.background = colour;
-        led.style.boxShadow = colour ? `0 0 14px ${colour}, 0 0 42px ${colour}` : "";
-      });
+      const width = canvas.clientWidth;
+      const key = `${f.count} ${f.colour} ${width}`;
+      if (key === drawn || width === 0) return;
+      drawn = key;
+      const gap = Math.min(18, Math.max(8, innerWidth * 0.016));
+      const d = (width - 2 * BLEED - (LEDS - 1) * gap) / LEDS;
+      const height = d + 2 * BLEED;
+      const scale = Math.min(devicePixelRatio || 1, 3);
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+      canvas.style.height = height + "px";
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      for (let i = 0; i < LEDS; i++) {
+        const on = i < f.count;
+        ctx.beginPath();
+        ctx.arc(BLEED + d / 2 + i * (d + gap), height / 2, d / 2, 0, Math.PI * 2);
+        ctx.fillStyle = on ? f.colour : "#17171a";
+        ctx.shadowColor = on ? f.colour : "transparent";
+        ctx.shadowBlur = on ? 26 * scale : 0;
+        ctx.fill();
+        if (on) {
+          ctx.shadowBlur = 10 * scale;
+          ctx.fill();
+        } else {
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.06)";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
     };
     const update = () => {
       frameAt = MODES[mode].read(Number(range.value));
@@ -205,6 +260,7 @@
     range.value = MODES.rpm.start;
     update();
     if (!reduced) setInterval(() => paint(performance.now()), 50);
+    addEventListener("resize", () => paint(performance.now()));
   }
 
   // ---------- session illustration: a marker round the circuit and three traces ----------
@@ -246,11 +302,7 @@
     };
     if (reduced) place(0.62);
     else {
-      const run = (now) => {
-        place(((now / 1000) % LOOP) / LOOP);
-        requestAnimationFrame(run);
-      };
-      requestAnimationFrame(run);
+      animateWhileVisible(datalog, (now) => place(((now / 1000) % LOOP) / LOOP));
     }
   }
 
