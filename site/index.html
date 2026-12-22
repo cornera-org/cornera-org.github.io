@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="{{@lang}}">
+  <head>
+    <title>{{home.title}}</title>
+    <meta name="description" content="{{home.desc}}" />
+    <meta property="og:title" content="{{home.title}}" />
+    <meta property="og:description" content="{{home.desc}}" />
+{{>head}}
+  </head>
+  <body>
+{{>header}}
+{{>defs}}
+    <main id="main">
+      <section class="hero" id="top">
+        <svg class="hero-mark" viewBox="0 0 120 120" aria-hidden="true">
+          <g transform="translate(60 60) skewX(-7) translate(-58 -60)" fill="currentColor">
+            <path d="M 95 18 H 46 L 19 45 V 60.1 L 38 53.5 V 52.87 L 53.87 37 H 95 Z" />
+            <path d="M 19 66.5 V 75 L 46 102 H 96 V 83 H 53.87 L 38 67.13 V 59.9 Z" />
+          </g>
+        </svg>
+        <div class="wrap">
+          <div>
+            <span class="eyebrow">{{hero.eyebrow}}</span>
+            <h1>MT<em>-</em>4</h1>
+            <p class="lede">{{hero.lede}}</p>
+            <p class="sub">{{hero.sub}}</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#shift-lights"><span>{{hero.cta1}}</span></a>
+              <a class="btn btn-ghost" href="hardware.html"><span>{{hero.cta2}}</span></a>
+            </div>
+            <p class="status-chip"><i></i>{{hero.chip}}</p>
+          </div>
+          <div class="hero-device">
+{{>herodevice}}
+            <p class="caption">{{hero.caption}}</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div>
+          <span>{{tick.1}}</span><span>{{tick.2}}</span><span>{{tick.3}}</span><span>{{tick.4}}</span><span>{{tick.5}}</span><span>{{tick.6}}</span>
+          <span>{{tick.1}}</span><span>{{tick.2}}</span><span>{{tick.3}}</span><span>{{tick.4}}</span><span>{{tick.5}}</span><span>{{tick.6}}</span>
+        </div>
+      </div>
+
+      <section class="light" id="display">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">{{disp.eyebrow}}</span>
+            <h2>{{disp.h}}</h2>
+            <p>{{disp.p}}</p>
+          </div>
+          <div class="principles reveal">
+            <div><h3>{{disp.p1h}}</h3><p>{{disp.p1}}</p></div>
+            <div><h3>{{disp.p2h}}</h3><p>{{disp.p2}}</p></div>
+            <div><h3>{{disp.p3h}}</h3><p>{{disp.p3}}</p></div>
+          </div>
+          <div class="screens reveal">
+            <figure>
+              <div class="shot"><img src="{{@root}}assets/img/screens/dashboard.png" width="800" height="480" loading="lazy" alt="{{disp.s1alt}}" /></div>
+              <figcaption><b>{{disp.s1h}}</b>{{disp.s1}}</figcaption>
+            </figure>
+            <figure>
+              <div class="shot"><img src="{{@root}}assets/img/screens/ledbar.png" width="800" height="480" loading="lazy" alt="{{disp.s2alt}}" /></div>
+              <figcaption><b>{{disp.s2h}}</b>{{disp.s2}}</figcaption>
+            </figure>
+            <figure>
+              <div class="shot"><img src="{{@root}}assets/img/screens/settings.png" width="800" height="480" loading="lazy" alt="{{disp.s3alt}}" /></div>
+              <figcaption><b>{{disp.s3h}}</b>{{disp.s3}}</figcaption>
+            </figure>
+          </div>
+          <p class="fineprint">{{disp.note}}</p>
+        </div>
+      </section>
+
+      <section class="shift" id="shift-lights">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">{{shift.eyebrow}}</span>
+            <h2>{{shift.h}}</h2>
+            <p>{{shift.p}}</p>
+            <ul>
+              <li><i style="background: #20d05a"></i><span>{{shift.li1}}</span></li>
+              <li><i style="background: #ff3b30"></i><span>{{shift.li2}}</span></li>
+              <li><i style="background: #2f7bff"></i><span>{{shift.li3}}</span></li>
+            </ul>
+          </div>
+          <div class="led-demo reveal" id="led-demo">
+            <div class="led-strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="tabs" role="group" aria-label="{{shift.eyebrow}}">
+              <button type="button" data-mode="rpm" aria-pressed="true">{{shift.t1}}</button>
+              <button type="button" data-mode="lap" aria-pressed="false">{{shift.t2}}</button>
+              <button type="button" data-mode="temp" aria-pressed="false">{{shift.t3}}</button>
+            </div>
+            <label for="led-range"><span id="led-label"></span><output id="led-out" for="led-range"></output></label>
+            <input type="range" id="led-range" min="0" max="1000" value="500" />
+            <p class="hint" id="led-hint"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="session" id="sessions">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">{{sess.eyebrow}}</span>
+            <h2>{{sess.h}}</h2>
+            <p>{{sess.p}}</p>
+          </div>
+          <div class="datalog reveal" id="datalog">
+            <div class="track">
+              <svg viewBox="0 0 400 300" role="img" aria-label="{{sess.alt}}">
+                <path id="track-path" d="M150 268C116 268 96 232 70 232C40 232 28 204 40 176L78 92C90 62 122 50 150 62L214 92C238 104 262 98 276 76 296 42 352 46 364 86 372 114 356 138 330 146L266 166C246 172 244 196 264 204L330 226C356 236 350 268 322 268Z" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14" stroke-linejoin="round" />
+                <path id="track-done" d="" fill="none" stroke="#ff5a1f" stroke-width="3" stroke-linecap="round" />
+                <path d="M150 257v22" stroke="#f2f2f0" stroke-width="3" />
+                <circle id="track-dot" cx="150" cy="268" r="7" fill="#f2f2f0" stroke="#ff5a1f" stroke-width="3" />
+              </svg>
+            </div>
+            <div class="traces">
+              <div class="trace"><span>{{sess.ch1}}</span><svg viewBox="0 0 600 70" preserveAspectRatio="none" data-ch="rpm"><path fill="none" stroke="#ff5a1f" stroke-width="2" vector-effect="non-scaling-stroke" /><line y1="0" y2="70" stroke="#f2f2f0" stroke-width="1" vector-effect="non-scaling-stroke" /></svg></div>
+              <div class="trace"><span>{{sess.ch2}}</span><svg viewBox="0 0 600 70" preserveAspectRatio="none" data-ch="gear"><path fill="none" stroke="#f2f2f0" stroke-width="2" vector-effect="non-scaling-stroke" /><line y1="0" y2="70" stroke="#f2f2f0" stroke-width="1" vector-effect="non-scaling-stroke" /></svg></div>
+              <div class="trace"><span>{{sess.ch3}}</span><svg viewBox="0 0 600 70" preserveAspectRatio="none" data-ch="g"><path fill="none" stroke="#20d05a" stroke-width="2" vector-effect="non-scaling-stroke" /><line y1="0" y2="70" stroke="#f2f2f0" stroke-width="1" vector-effect="non-scaling-stroke" /></svg></div>
+              <p class="fineprint">{{sess.note}}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="light" id="companions">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">{{around.eyebrow}}</span>
+            <h2>{{around.h}}</h2>
+          </div>
+          <div class="cards reveal">
+            <article class="card">
+              <img class="card-icon" src="{{@root}}assets/img/app-icon.png" width="72" height="72" alt="" />
+              <h3>{{app.h}}</h3>
+              <p>{{app.p}}</p>
+              <ul>
+                <li>{{app.li1}}</li>
+                <li>{{app.li2}}</li>
+                <li>{{app.li3}}</li>
+              </ul>
+            </article>
+            <article class="card">
+              <div class="card-icon dark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <circle cx="12" cy="12" r="2.2" />
+                  <path d="M3.4 10.2 9.9 11.4M20.6 10.2 14.1 11.4M12 14.2V21" />
+                </svg>
+              </div>
+              <h3>{{sim.h}}</h3>
+              <p>{{sim.p}}</p>
+              <ul>
+                <li>{{sim.li1}}</li>
+                <li>{{sim.li2}}</li>
+                <li>{{sim.li3}}</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+{{>cta}}
+    </main>
+{{>footer}}
+  </body>
+</html>

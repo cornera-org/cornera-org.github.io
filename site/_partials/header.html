@@ -1,0 +1,17 @@
+    <a class="skip" href="#main">{{ui.skip}}</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="./" aria-label="Cornera">
+          <img src="{{@root}}assets/img/cornera-logo-on-dark.svg" alt="" width="34" height="34" />
+          Cornera
+        </a>
+        <nav class="nav" aria-label="{{ui.menu}}">
+          <a href="./"{{@nav:index}}>MT-4</a>
+          <a href="hardware.html"{{@nav:hardware}}>{{nav.hardware}}</a>
+          <a href="technology.html"{{@nav:technology}}>{{nav.tech}}</a>
+          <a href="progress.html"{{@nav:progress}}>{{nav.progress}}</a>
+          {{@picker}}
+        </nav>
+      </div>
+      <div class="revbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </header>

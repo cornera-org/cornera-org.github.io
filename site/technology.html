@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="{{@lang}}">
+  <head>
+    <title>{{tech.title}}</title>
+    <meta name="description" content="{{tech.desc}}" />
+    <meta property="og:title" content="{{tech.title}}" />
+    <meta property="og:description" content="{{tech.desc}}" />
+{{>head}}
+  </head>
+  <body>
+{{>header}}
+    <main id="main">
+      <section class="page-head">
+        <div class="wrap">
+          <span class="eyebrow">{{nav.tech}}</span>
+          <h1>{{tech.h}}</h1>
+          <p>{{tech.p}}</p>
+        </div>
+      </section>
+
+      <section class="inside">
+        <div class="wrap">
+          <div class="arch-grid reveal">
+            <div class="arch-col">
+              <div class="arch-box"><h3>{{arch.phone}}</h3><p>{{arch.phoneP}}</p></div>
+              <div class="arch-box"><h3>{{arch.sim}}</h3><p>{{arch.simP}}</p></div>
+            </div>
+            <div class="arch-link">Bluetooth LE<br />Wi-Fi</div>
+            <div class="arch-core">
+              <h3>{{arch.core}}</h3>
+              <div class="arch-col">
+                <div class="arch-box"><h3>{{arch.master}}</h3><p>{{arch.masterP}}</p></div>
+                <div class="arch-box"><h3>{{arch.logger}}</h3><p>{{arch.loggerP}}</p></div>
+                <div class="arch-box"><h3>{{arch.ui}}</h3><p>{{arch.uiP}}</p></div>
+              </div>
+              <p class="bus">{{arch.bus}}</p>
+            </div>
+            <div class="arch-link">{{arch.serial}}</div>
+            <div class="arch-col">
+              <div class="arch-box"><h3>{{arch.mcu}}</h3><p>{{arch.mcuP}}</p></div>
+            </div>
+          </div>
+          <div class="arch-notes reveal">
+            <div><h3>{{tech.n1h}}</h3><p>{{tech.n1}}</p></div>
+            <div><h3>{{tech.n2h}}</h3><p>{{tech.n2}}</p></div>
+            <div><h3>{{tech.n3h}}</h3><p>{{tech.n3}}</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="white">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">{{parts.eyebrow}}</span>
+            <h2>{{parts.h}}</h2>
+          </div>
+          <dl class="specs reveal">
+            <div><dt>{{parts.k1}}</dt><dd>{{parts.v1}}</dd></div>
+            <div><dt>{{parts.k2}}</dt><dd>{{parts.v2}}</dd></div>
+            <div><dt>{{parts.k3}}</dt><dd>{{parts.v3}}</dd></div>
+            <div><dt>{{parts.k4}}</dt><dd>{{parts.v4}}</dd></div>
+            <div><dt>{{parts.k5}}</dt><dd>{{parts.v5}}</dd></div>
+            <div><dt>{{parts.k6}}</dt><dd>{{parts.v6}}</dd></div>
+          </dl>
+          <p class="fineprint">{{spec.note}}</p>
+        </div>
+      </section>
+{{>cta}}
+    </main>
+{{>footer}}
+  </body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="{{@lang}}">
+  <head>
+    <title>{{hw.title}}</title>
+    <meta name="description" content="{{hw.desc}}" />
+    <meta property="og:title" content="{{hw.title}}" />
+    <meta property="og:description" content="{{hw.desc}}" />
+{{>head}}
+  </head>
+  <body>
+{{>header}}
+{{>defs}}
+    <main id="main">
+      <section class="page-head">
+        <div class="wrap">
+          <span class="eyebrow">{{nav.hardware}}</span>
+          <h1>{{hw.h}}</h1>
+          <p>{{hw.p}}</p>
+        </div>
+      </section>
+
+      <section class="white anatomy">
+        <div class="wrap">
+{{>anatomy}}
+          <ol class="legend reveal">
+            <li><span><b>{{hw.l1h}}</b>{{hw.l1}}</span></li>
+            <li><span><b>{{hw.l2h}}</b>{{hw.l2}}</span></li>
+            <li><span><b>{{hw.l3h}}</b>{{hw.l3}}</span></li>
+            <li><span><b>{{hw.l4h}}</b>{{hw.l4}}</span></li>
+            <li><span><b>{{hw.l5h}}</b>{{hw.l5}}</span></li>
+            <li><span><b>{{hw.l6h}}</b>{{hw.l6}}</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">{{case.eyebrow}}</span>
+            <h2>{{case.h}}</h2>
+          </div>
+          <div class="arch-notes reveal" style="margin-top: 0">
+            <div><h3>{{case.n1h}}</h3><p>{{case.n1}}</p></div>
+            <div><h3>{{case.n2h}}</h3><p>{{case.n2}}</p></div>
+            <div><h3>{{case.n3h}}</h3><p>{{case.n3}}</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="white" id="specs">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">{{spec.eyebrow}}</span>
+            <h2>{{spec.h}}</h2>
+          </div>
+          <dl class="specs reveal">
+            <div><dt>{{spec.k1}}</dt><dd>{{spec.v1}}</dd></div>
+            <div><dt>{{spec.k2}}</dt><dd>{{spec.v2}}</dd></div>
+            <div><dt>{{spec.k3}}</dt><dd>{{spec.v3}}</dd></div>
+            <div><dt>{{spec.k4}}</dt><dd>{{spec.v4}}</dd></div>
+            <div><dt>{{spec.k5}}</dt><dd>{{spec.v5}}</dd></div>
+            <div><dt>{{spec.k6}}</dt><dd>{{spec.v6}}</dd></div>
+            <div><dt>{{spec.k7}}</dt><dd>{{spec.v7}}</dd></div>
+            <div><dt>{{spec.k8}}</dt><dd>{{spec.v8}}</dd></div>
+            <div><dt>{{spec.k9}}</dt><dd>{{spec.v9}}</dd></div>
+            <div><dt>{{spec.k10}}</dt><dd>{{spec.v10}}</dd></div>
+          </dl>
+          <p class="fineprint">{{spec.note}}</p>
+        </div>
+      </section>
+{{>cta}}
+    </main>
+{{>footer}}
+  </body>
+</html>

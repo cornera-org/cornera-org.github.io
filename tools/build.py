@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Builds the Cornera website: one static copy of every page per language.
+
+English is written at the root, every other language under /<code>/.
+
+    python3 tools/build.py [--output _site]
+
+Page sources are in site/*.html and use these placeholders:
+
+    {{some.key}}      text from i18n/<lang>.json ("strings"); may hold inline HTML
+    {{>name}}         site/_partials/name.html
+    {{@root}}         path back to the site root ("" or "../")
+    {{@lang}}         the page's language tag
+    {{@head}}         canonical link, hreflang alternates and og:locale
+    {{@picker}}       the language menu
+    {{@js}}           JSON of every "js.*" string, for site.js
+    {{@suggest}}      JSON of the "view this page in <language>" prompts, for lang.js
+    {{@nav:page}}     ' aria-current="page"' when the page being built is page.html
+
+The build stops if a language lacks a key that a page uses, or holds a key that English lacks.
+"""
+
+import argparse
+import html
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+SITE_URL = "https://cornera-org.github.io"
+LANGUAGES = ("en", "fr", "de", "it", "es")
+ROOT = Path(__file__).resolve().parent.parent
+PLACEHOLDER = re.compile(r"\{\{([^{}]+)\}\}")
+
+
+def load_languages():
+    languages = {}
+    for code in LANGUAGES:
+        data = json.loads((ROOT / "i18n" / f"{code}.json").read_text(encoding="utf-8"))
+        if data["meta"]["code"] != code:
+            raise SystemExit(f"i18n/{code}.json: meta.code is not {code!r}")
+        languages[code] = data
+    english = set(languages["en"]["strings"])
+    for code, data in languages.items():
+        keys = set(data["strings"])
+        if keys != english:
+            missing = sorted(english - keys)
+            extra = sorted(keys - english)
+            raise SystemExit(f"i18n/{code}.json: missing {missing}, not in English {extra}")
+    return languages
+
+
+def url(code, page):
+    slug = "" if page == "index.html" else page
+    return f"{SITE_URL}/{slug}" if code == "en" else f"{SITE_URL}/{code}/{slug}"
+
+
+def relative(current, target, page):
+    """Link from a page in one language to the same page in another."""
+    slug = "" if page == "index.html" else page
+    up = "" if current == "en" else "../"
+    return f"{up}{'' if target == 'en' else target + '/'}{slug}" or "./"
+
+
+def head(code, page, languages):
+    lines = [f'<link rel="canonical" href="{url(code, page)}" />']
+    for other, data in languages.items():
+        lines.append(f'<link rel="alternate" hreflang="{data["meta"]["htmlLang"]}" href="{url(other, page)}" />')
+    lines.append(f'<link rel="alternate" hreflang="x-default" href="{url("en", page)}" />')
+    lines.append(f'<meta property="og:url" content="{url(code, page)}" />')
+    lines.append(f'<meta property="og:locale" content="{languages[code]["meta"]["ogLocale"]}" />')
+    return "\n    ".join(lines)
+
+
+def picker(code, page, languages):
+    items = []
+    for other, data in languages.items():
+        current = ' aria-current="page"' if other == code else ""
+        items.append(
+            f'<li><a href="{relative(code, other, page)}" data-lang="{other}" lang="{data["meta"]["htmlLang"]}"'
+            f' hreflang="{data["meta"]["htmlLang"]}"{current}>{html.escape(data["meta"]["name"])}</a></li>'
+        )
+    label = html.escape(languages[code]["strings"]["ui.language"], quote=True)
+    return (
+        f'<details class="lang-picker"><summary aria-label="{label}">'
+        '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/>'
+        '<ellipse cx="8" cy="8" rx="3" ry="6.2"/><path d="M2 8h12"/></svg>'
+        f"<span>{code.upper()}</span></summary><ul>{''.join(items)}</ul></details>"
+    )
+
+
+def script_json(data):
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def render(source, code, page, languages, partials):
+    strings = languages[code]["strings"]
+
+    def replace(match):
+        token = match.group(1).strip()
+        if token.startswith(">"):
+            return PLACEHOLDER.sub(replace, partials[token[1:]])
+        if token == "@root":
+            return "" if code == "en" else "../"
+        if token == "@lang":
+            return languages[code]["meta"]["htmlLang"]
+        if token == "@head":
+            return head(code, page, languages)
+        if token == "@picker":
+            return picker(code, page, languages)
+        if token == "@js":
+            return script_json({k[3:]: v for k, v in strings.items() if k.startswith("js.")})
+        if token == "@suggest":
+            return script_json(
+                {
+                    other: {"text": data["strings"]["ui.suggest"], "yes": data["strings"]["ui.suggestYes"], "href": relative(code, other, page)}
+                    for other, data in languages.items()
+                    if other != code
+                }
+            )
+        if token.startswith("@nav:"):
+            return ' aria-current="page"' if page == token[5:] + ".html" else ""
+        if token not in strings:
+            raise SystemExit(f"site/{page}: no string {token!r} in i18n/{code}.json")
+        return strings[token]
+
+    return PLACEHOLDER.sub(replace, source)
+
+
+def build(output):
+    languages = load_languages()
+    site = ROOT / "site"
+    partials = {p.stem: p.read_text(encoding="utf-8") for p in (site / "_partials").glob("*.html")}
+    pages = sorted(p.name for p in site.glob("*.html"))
+
+    if output.exists():
+        shutil.rmtree(output)
+    shutil.copytree(site, output, ignore=shutil.ignore_patterns("_partials", "*.html"))
+    (output / ".nojekyll").write_text("")
+
+    used = set()
+    for page in pages:
+        source = (site / page).read_text(encoding="utf-8")
+        for code in languages:
+            target = output / page if code == "en" else output / code / page
+            target.parent.mkdir(parents=True, exist_ok=True)
+            text = render(source, code, page, languages, partials)
+            target.write_text(text, encoding="utf-8")
+        used.update(t.strip() for t in PLACEHOLDER.findall(source))
+    for partial in partials.values():
+        used.update(t.strip() for t in PLACEHOLDER.findall(partial))
+
+    unused = sorted(
+        k for k in languages["en"]["strings"] if k not in used and not k.startswith(("js.", "ui."))
+    )
+    if unused:
+        raise SystemExit(f"i18n: strings no page uses: {unused}")
+
+    listed = [p for p in pages if p != "404.html"]
+    entries = "".join(f"<url><loc>{url(code, page)}</loc></url>" for page in listed for code in languages)
+    (output / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{entries}</urlset>\n'
+    )
+    return len(pages) * len(languages)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--output", default="_site", type=Path)
+    args = parser.parse_args()
+    output = args.output if args.output.is_absolute() else ROOT / args.output
+    count = build(output)
+    print(f"{count} pages in {output}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

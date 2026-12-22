@@ -1,20 +1,43 @@
 # cornera-org.github.io
 
 The Cornera website, served by GitHub Pages at <https://cornera-org.github.io/>.
-It presents the MT-4 lap timer and datalogger.
+It presents the MT-4 lap timer and datalogger, in English, French, German,
+Italian and Spanish.
 
-Plain HTML, CSS and JavaScript: there is no build step. Open `index.html` in a
-browser, or run `python3 -m http.server` in this folder.
+## Build and preview
+
+```sh
+python3 tools/build.py            # writes _site/
+python3 -m http.server -d _site   # http://localhost:8000
+```
+
+The build needs Python 3 and nothing else. `.github/workflows/pages.yml` runs
+it on every push to `main` and publishes `_site/`.
 
 ## Layout
 
-- `index.html`: the page, including the drawing of the MT-4 front (an inline
-  SVG in millimetres, taken from the enclosure drawings).
-- `assets/css/site.css`, `assets/js/site.js`: styles, the simulated lap on the
-  hero device, and the LED bar demo. The LED rules match the device's logger.
-- `assets/img/screens/`: captures of the real interface, 800 × 480.
-- `assets/img/og.png`: the link preview image, 1200 × 630.
-- `assets/fonts/`: Montserrat and Open Sans, subset to Latin.
+- `site/*.html`: the pages (home, hardware, technology, progress, 404). They
+  hold no text, only `{{keys}}`.
+- `site/_partials/`: the shared head, header, footer, call to action and the
+  drawings of the MT-4 front (inline SVG in millimetres, from the enclosure
+  drawings).
+- `i18n/<lang>.json`: the text. `en.json` is the reference.
+- `site/assets/site.css`, `site/assets/site.js`: styles, the simulated lap on
+  the hero device, the LED bar demo and the session illustration. The LED
+  rules match the device's logger.
+- `site/assets/img/screens/`: captures of the real interface, 800 × 480.
+- `tools/build.py`: writes English at the root and each other language under
+  `/<lang>/`, with the language menu, `hreflang` links and `sitemap.xml`. Its
+  docstring lists the placeholders.
+
+## Changing text
+
+Edit `i18n/en.json`, then the same key in every other language. The build
+stops if a language lacks a key, holds one English lacks, or if a key is not
+used by any page.
+
+To add a language, add `i18n/<code>.json` and the code to `LANGUAGES` in
+`tools/build.py`.
 
 ## Updating the screen captures
 
@@ -26,11 +49,12 @@ build/host/ui_test <existing-output-directory>
 ```
 
 That writes one raw 800 × 480 BGRA file per screen. Convert the ones you need
-to PNG and replace the files in `assets/img/screens/`.
+to PNG and replace the files in `site/assets/img/screens/`. The screens stay
+in English in every language, as on the device.
 
 ## Keeping it honest
 
-The MT-4 is in development. The "Status" section lists what runs today and what
+The MT-4 is in development. The progress page lists what runs today and what
 does not. Update it, and the specifications, when the product changes.
 
 ## Fonts

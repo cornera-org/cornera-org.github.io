@@ -1,4 +1,5 @@
-// Cornera site: the simulated lap on the hero device, the LED bar demo and scroll reveals.
+// Cornera site: the simulated lap on the hero device, the LED bar demo, the session illustration,
+// the rev bar, the language prompt and scroll reveals. Page text comes from i18n/<lang>.json.
 (() => {
   "use strict";
   const LEDS = 8;
@@ -7,6 +8,16 @@
   const RED = "#ff3b30";
   const BLUE = "#2f7bff";
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const readJson = (id) => {
+    const node = document.getElementById(id);
+    try {
+      return node ? JSON.parse(node.textContent) : {};
+    } catch {
+      return {};
+    }
+  };
+  const T = readJson("i18n-js");
+  const numberLocale = document.documentElement.lang || "en";
 
   // Same rules as the device's LED bar: one colour for the whole bar,
   // yellow past 60% of the rev range, red past 85%, flashing at 5 Hz past 90%.
@@ -129,34 +140,33 @@
     let mode = "rpm";
     const MODES = {
       rpm: {
-        label: "Engine speed",
+        label: T.rpmLabel,
         start: 620,
         read(v) {
           const rpm = Math.round((4000 + v * 10) / 50) * 50;
           const portion = (rpm - 4000) / 10000;
-          out.textContent = rpm.toLocaleString("en").replace(/,/g, " ") + " rpm";
-          hint.textContent =
-            portion > 0.9 ? "Past 90% of the range: shift now." : "Example range: 4 000 to 14 000 rpm. You set yours on the device.";
+          out.textContent = rpm.toLocaleString(numberLocale) + " " + T.rpmUnit;
+          hint.textContent = portion > 0.9 ? T.rpmHintHigh : T.rpmHint;
           return (now) => rpmFrame(portion, now);
         },
       },
       lap: {
-        label: "Against your best lap",
+        label: T.lapLabel,
         start: 300,
         read(v) {
           const ms = Math.round((v - 500) * 2);
-          out.textContent = (ms < 0 ? "−" : "+") + (Math.abs(ms) / 1000).toFixed(2) + " s";
-          hint.textContent = Math.abs(ms) < 100 ? "Within a tenth: the bar stays dark." : ms < 0 ? "Ahead of your best lap." : "Behind your best lap.";
+          out.textContent = (ms < 0 ? "−" : "+") + (Math.abs(ms) / 1000).toLocaleString(numberLocale, { minimumFractionDigits: 2 }) + " s";
+          hint.textContent = Math.abs(ms) < 100 ? T.lapNear : ms < 0 ? T.lapAhead : T.lapBehind;
           return () => lapFrame(ms);
         },
       },
       temp: {
-        label: "Coolant temperature",
+        label: T.tempLabel,
         start: 560,
         read(v) {
           const c = Math.round(30 + v * 0.1);
           out.textContent = c + " °C";
-          hint.textContent = "Example thresholds: cold 55 °C, in the window 90 °C, hot 110 °C, on six lights.";
+          hint.textContent = T.tempHint;
           return () => tempFrame(c);
         },
       },
@@ -183,9 +193,121 @@
       }),
     );
     range.addEventListener("input", update);
+    label.textContent = MODES.rpm.label;
     range.value = MODES.rpm.start;
     update();
     if (!reduced) setInterval(() => paint(performance.now()), 50);
+  }
+
+  // ---------- session illustration: a marker round the circuit and three traces ----------
+  const datalog = el("datalog");
+  if (datalog) {
+    const path = el("track-path"), done = el("track-done"), dot = el("track-dot");
+    const length = path.getTotalLength();
+    const N = 240;
+    const series = { rpm: [], gear: [], g: [] };
+    let g = 0;
+    for (let i = 0; i < N; i++) {
+      const s = sample((i / N) * LOOP);
+      g += (s.gx - g) * 0.35;
+      series.rpm.push((s.rpm - 6000) / 8000);
+      series.gear.push((s.gear - 1.5) / 4);
+      series.g.push(0.5 + g / 2.4);
+    }
+    const lines = {};
+    datalog.querySelectorAll(".trace svg").forEach((svg) => {
+      const values = series[svg.dataset.ch];
+      const d = values.map((v, i) => `${i ? "L" : "M"}${((i / (N - 1)) * 600).toFixed(1)} ${(64 - v * 58).toFixed(1)}`).join("");
+      svg.querySelector("path").setAttribute("d", d);
+      lines[svg.dataset.ch] = svg.querySelector("line");
+    });
+    const place = (k) => {
+      const p = path.getPointAtLength(k * length);
+      dot.setAttribute("cx", p.x.toFixed(1));
+      dot.setAttribute("cy", p.y.toFixed(1));
+      let d = "";
+      for (let i = 0; i <= 60; i++) {
+        const q = path.getPointAtLength(((k * i) / 60) * length);
+        d += `${i ? "L" : "M"}${q.x.toFixed(1)} ${q.y.toFixed(1)}`;
+      }
+      done.setAttribute("d", d);
+      Object.values(lines).forEach((line) => {
+        line.setAttribute("x1", (k * 600).toFixed(1));
+        line.setAttribute("x2", (k * 600).toFixed(1));
+      });
+    };
+    if (reduced) place(0.62);
+    else {
+      const run = (now) => {
+        place(((now / 1000) % LOOP) / LOOP);
+        requestAnimationFrame(run);
+      };
+      requestAnimationFrame(run);
+    }
+  }
+
+  // ---------- rev bar: how far down the page you are, shown the way the device shows revs ----------
+  const rev = [...document.querySelectorAll(".revbar i")];
+  if (rev.length) {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const f = rpmFrame(max > 0 ? scrollY / max : 0, 0);
+      const full = max > 0 && scrollY / max > 0.9;
+      rev.forEach((seg, i) => {
+        seg.classList.toggle("on", full || i < f.count);
+        seg.style.setProperty("--c", full ? RED : f.colour);
+      });
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  // ---------- language: remember a choice, and offer the visitor's own language once ----------
+  const here = document.documentElement.lang;
+  const others = readJson("i18n-suggest");
+  let stored = null;
+  try {
+    stored = localStorage.getItem("lang");
+  } catch {}
+  document.querySelectorAll(".lang-picker a").forEach((a) =>
+    a.addEventListener("click", () => {
+      try {
+        localStorage.setItem("lang", a.dataset.lang);
+      } catch {}
+    }),
+  );
+  document.addEventListener("click", (e) => {
+    document.querySelectorAll(".lang-picker[open]").forEach((d) => {
+      if (!d.contains(e.target)) d.open = false;
+    });
+  });
+  const wanted = (navigator.languages || [navigator.language || ""]).map((l) => l.slice(0, 2).toLowerCase());
+  const offer = wanted.find((l) => l === here || others[l]);
+  if (!stored && offer && offer !== here) {
+    const bar = document.createElement("div");
+    bar.className = "suggest";
+    bar.lang = offer;
+    const text = document.createElement("span");
+    text.textContent = others[offer].text;
+    const go = document.createElement("a");
+    go.href = others[offer].href;
+    go.textContent = others[offer].yes;
+    const close = document.createElement("button");
+    close.type = "button";
+    close.textContent = "×";
+    close.setAttribute("aria-label", "×");
+    const remember = (value) => {
+      try {
+        localStorage.setItem("lang", value);
+      } catch {}
+    };
+    go.addEventListener("click", () => remember(offer));
+    close.addEventListener("click", () => {
+      remember(here);
+      bar.remove();
+    });
+    bar.append(text, go, close);
+    document.body.append(bar);
   }
 
   // ---------- reveal on scroll ----------

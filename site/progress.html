@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="{{@lang}}">
+  <head>
+    <title>{{prog.title}}</title>
+    <meta name="description" content="{{prog.desc}}" />
+    <meta property="og:title" content="{{prog.title}}" />
+    <meta property="og:description" content="{{prog.desc}}" />
+{{>head}}
+  </head>
+  <body>
+{{>header}}
+    <main id="main">
+      <section class="page-head">
+        <div class="wrap">
+          <span class="eyebrow">{{nav.progress}}</span>
+          <h1>{{prog.h}}</h1>
+          <p>{{prog.p}}</p>
+        </div>
+      </section>
+      <section class="inside">
+        <div class="wrap">
+          <div class="status-grid reveal">
+            <div class="status-col">
+              <h3><i style="background: #20d05a"></i>{{prog.nowH}}</h3>
+              <ul>
+                <li>{{prog.now1}}</li>
+                <li>{{prog.now2}}</li>
+                <li>{{prog.now3}}</li>
+                <li>{{prog.now4}}</li>
+                <li>{{prog.now5}}</li>
+                <li>{{prog.now6}}</li>
+              </ul>
+            </div>
+            <div class="status-col">
+              <h3><i style="background: #ff5a1f"></i>{{prog.nextH}}</h3>
+              <ul>
+                <li>{{prog.next1}}</li>
+                <li>{{prog.next2}}</li>
+                <li>{{prog.next3}}</li>
+                <li>{{prog.next4}}</li>
+                <li>{{prog.next5}}</li>
+                <li>{{prog.next6}}</li>
+              </ul>
+            </div>
+          </div>
+          <p class="contact-line reveal">{{prog.contact}} <a href="mailto:support@cornera.net">support@cornera.net</a></p>
+        </div>
+      </section>
+    </main>
+{{>footer}}
+  </body>
+</html>
