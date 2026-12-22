@@ -337,7 +337,17 @@ export function start(root) {
     buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.part === selected)));
     go(selected || "home");
   }
-  buttons.forEach((b) => b.addEventListener("click", () => select(b.dataset.part)));
+  // On a phone the list sits below the model, so bring the model back into view after a pick.
+  const showStage = () => {
+    const r = stage.getBoundingClientRect();
+    if (r.top < 60 || r.bottom > innerHeight) stage.scrollIntoView({ block: "start" });
+  };
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      select(b.dataset.part);
+      showStage();
+    }),
+  );
 
   // ---- pointing at the model ----
   const ray = new Raycaster();
