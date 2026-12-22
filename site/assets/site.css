@@ -1314,3 +1314,92 @@ main {
 .ready .legend.parts button[aria-pressed="true"] b {
   color: var(--paper);
 }
+
+/* ---------- vehicles and where the sensors go ---------- */
+.vehicle .wrap {
+  grid-template-columns: 1.2fr 0.8fr;
+}
+.veh-fig {
+  margin: 0;
+}
+.veh {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.veh .ground {
+  fill: rgba(12, 12, 13, 0.08);
+}
+.veh .ln {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.veh .thick {
+  stroke-width: 6;
+}
+.veh .body {
+  fill: #dcdcd8;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.white .veh .body {
+  fill: #e6e6e2;
+}
+.veh .glass,
+.veh .part {
+  fill: #2b2c30;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.veh .floor {
+  fill: rgba(12, 12, 13, 0.07);
+}
+.veh .tyre {
+  fill: #17171a;
+}
+.veh .rim {
+  fill: #f4f4f2;
+}
+.veh .disc {
+  fill: none;
+  stroke: #9a9ba0;
+  stroke-width: 3;
+}
+.veh .hub {
+  fill: var(--ink);
+}
+.veh .pin circle {
+  fill: var(--orange);
+  stroke: #fff;
+  stroke-width: 3;
+}
+.veh .pin text {
+  font: 800 14px var(--display);
+  fill: var(--ink);
+  text-anchor: middle;
+}
+.legend.compact {
+  gap: 10px;
+}
+.legend.compact li {
+  align-items: center;
+}
+.veh-note {
+  margin: 22px 0 0;
+  font-size: 15px;
+  color: var(--muted-light);
+}
+.vehicle .arch-notes {
+  grid-column: 1 / -1;
+  margin-top: 24px;
+}
+@media (max-width: 900px) {
+  .vehicle .wrap {
+    grid-template-columns: 1fr;
+  }
+}

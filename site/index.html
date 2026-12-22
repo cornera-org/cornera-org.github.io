@@ -127,14 +127,74 @@
         </div>
       </section>
 
-      <section class="white" id="karting">
+      <section class="white anatomy vehicle" id="motorcycles">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">{{moto.eyebrow}}</span>
+            <h2>{{moto.h}}</h2>
+            <p>{{moto.p}}</p>
+          </div>
+          <figure class="veh-fig reveal">
+{{>vehmoto}}          </figure>
+          <div class="reveal">
+            <ol class="legend compact">
+              <li><span><b>MT-4</b>{{s.mt4d}}</span></li>
+              <li><b>{{s.rpm}}</b></li>
+              <li><b>{{s.speed}}</b></li>
+              <li><b>{{s.susp}}</b></li>
+              <li><b>{{s.temp}}</b></li>
+              <li><b>{{s.pedals}}</b></li>
+            </ol>
+            <p class="veh-note">{{veh.note}}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="light anatomy vehicle" id="cars">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">{{car.eyebrow}}</span>
+            <h2>{{car.h}}</h2>
+            <p>{{car.p}}</p>
+          </div>
+          <figure class="veh-fig reveal">
+{{>vehcar}}          </figure>
+          <div class="reveal">
+            <ol class="legend compact">
+              <li><span><b>MT-4</b>{{s.mt4d}}</span></li>
+              <li><b>{{s.rpm}}</b></li>
+              <li><b>{{s.speed}}</b></li>
+              <li><b>{{s.susp}}</b></li>
+              <li><b>{{s.temp}}</b></li>
+              <li><b>{{s.pedals}}</b></li>
+              <li><b>{{s.steer}}</b></li>
+            </ol>
+            <p class="veh-note">{{veh.note}}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="white anatomy vehicle" id="karting">
         <div class="wrap">
           <div class="section-head reveal">
             <span class="eyebrow">{{kart.eyebrow}}</span>
             <h2>{{kart.h}}</h2>
             <p>{{kart.p}}</p>
           </div>
-          <div class="arch-notes reveal" style="margin-top: 0">
+          <figure class="veh-fig reveal">
+{{>vehkart}}          </figure>
+          <div class="reveal">
+            <ol class="legend compact">
+              <li><span><b>MT-4</b>{{s.mt4d}}</span></li>
+              <li><b>{{s.rpm}}</b></li>
+              <li><b>{{s.speed}}</b></li>
+              <li><b>{{s.temp}}</b></li>
+              <li><b>{{s.steer}}</b></li>
+              <li><b>{{s.pedals}}</b></li>
+            </ol>
+            <p class="veh-note">{{veh.note}}</p>
+          </div>
+          <div class="arch-notes reveal">
             <div><h3>{{kart.n1h}}</h3><p>{{kart.n1}}</p></div>
             <div><h3>{{kart.n2h}}</h3><p>{{kart.n2}}</p></div>
             <div><h3>{{kart.n3h}}</h3><p>{{kart.n3}}</p></div>
