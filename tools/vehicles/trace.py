@@ -29,11 +29,21 @@ LEVELS = [205, 160, 115, 72, 36]  # a layer holds every pixel darker than its le
 # flop: mirror the photograph so that the vehicle faces right.
 # gamma: above 1 darkens the middle tones.
 # wipe: areas to smooth before tracing, as fractions of the picture (left, top, right, bottom).
-#       Used for a face behind a windscreen and for a name on a side pod.
+#       Used for a face behind a windscreen, and for names, makers and sponsors.
 JOBS = {
     "moto": {"flop": True, "gamma": 1.15},
     "car": {"gamma": 1.1, "wipe": [(0.28, 0.10, 0.62, 0.36)]},
-    "kart": {"gamma": 1.0, "wipe": [(0.10, 0.60, 0.24, 0.74)]},
+    "kart": {
+        "gamma": 0.9,
+        "wipe": [  # the maker's name, wherever it appears
+            (0.63, 0.26, 0.78, 0.44),  # number panel
+            (0.14, 0.51, 0.30, 0.69),  # side pod
+            (0.52, 0.10, 0.64, 0.20),  # steering wheel
+            (0.49, 0.35, 0.61, 0.53),  # fuel tank
+            (0.84, 0.74, 0.99, 0.89),  # front bumper
+            (0.60, 0.64, 0.73, 0.73),  # floor tray
+        ],
+    },
 }
 
 
@@ -59,7 +69,7 @@ def trace(source, flop=False, gamma=1.0, wipe=()):
     grey = image.convert("L")
     for left, top, right, bottom in wipe:
         box = (round(left * image.width), round(top * image.height), round(right * image.width), round(bottom * image.height))
-        grey.paste(grey.crop(box).filter(ImageFilter.MedianFilter(21)).filter(ImageFilter.GaussianBlur(6)), box)
+        grey.paste(grey.crop(box).filter(ImageFilter.MedianFilter(27)).filter(ImageFilter.GaussianBlur(7)), box)
     grey = grey.filter(ImageFilter.MedianFilter(5))
 
     # Stretch the tones of the vehicle over the whole range, so a black bike and a silver car
@@ -81,7 +91,11 @@ def trace(source, flop=False, gamma=1.0, wipe=()):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for name, options in JOBS.items():
-        svg, size = trace(SRC / f"{name}.png", **options)
+        source = SRC / f"{name}.png"
+        if not source.exists():  # the kart cut-out is not in the repository
+            print(f"{name}: no cut-out, drawing left as it is")
+            continue
+        svg, size = trace(source, **options)
         (OUT / f"{name}.svg").write_text(svg, encoding="utf-8")
         print(f"{name}: {size[0]} x {size[1]}, {len(svg) // 1024} KB")
 
