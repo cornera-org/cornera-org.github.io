@@ -1222,7 +1222,7 @@ main {
     width: 100%;
     justify-content: space-between;
   }
-  .nav a:first-child {
+  .nav > a:first-child {
     display: none;
   }
 }
