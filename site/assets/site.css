@@ -644,6 +644,10 @@ section {
   font-size: 16px;
   color: #c9c9cc;
 }
+.light .arch-notes p,
+.white .arch-notes p {
+  color: #55565b;
+}
 
 /* companions */
 .cards {
