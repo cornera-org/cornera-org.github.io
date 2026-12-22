@@ -1322,169 +1322,37 @@ main {
 .veh-fig {
   margin: 0;
 }
-.veh {
+.veh-pic {
+  position: relative;
+}
+.veh-pic img {
   display: block;
   width: 100%;
   height: auto;
 }
-.veh .ground {
-  fill: rgba(12, 12, 13, 0.1);
+.veh-pins {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
-.veh .o {
-  stroke: var(--ink);
-  stroke-width: 2;
-  stroke-linejoin: round;
-}
-.veh .detail,
-.veh .crease {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  opacity: 0.55;
-}
-.veh .crease {
-  opacity: 0.28;
-}
-.veh .shine {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 3;
-  stroke-linecap: round;
-  opacity: 0.6;
-}
-.veh .tyre {
-  fill: #141416;
-}
-.veh .tyre-edge {
-  fill: none;
-  stroke: #303136;
-  stroke-width: 2;
-}
-.veh .tread {
-  fill: #26272b;
-}
-.veh .arch {
-  fill: #0e0e10;
-}
-.veh .rim {
-  fill: none;
-  stroke: #2f3035;
-  stroke-width: 5;
-}
-.veh .spoke {
-  stroke: #2f3035;
-  stroke-width: 4;
-  stroke-linecap: round;
-}
-.veh .hub {
-  fill: #2f3035;
-}
-.veh .disc {
-  fill: #c6c9cf;
-  stroke: #6f7279;
-  stroke-width: 1.5;
-}
-.veh .disc-holes {
-  fill: none;
-  stroke: #8a8d94;
-  stroke-width: 2;
-  stroke-dasharray: 2 5;
-}
-.veh .caliper {
-  fill: #b3261e;
-  stroke: var(--ink);
-  stroke-width: 1;
-}
-.veh .chain {
-  fill: none;
-  stroke: #4c4d52;
-  stroke-width: 2;
-  stroke-dasharray: 3 3;
-}
-.veh .fork-lo,
-.veh .fork-hi,
-.veh .guard,
-.veh .bar,
-.veh .tube,
-.veh .axle,
-.veh .tie,
-.veh .pedal,
-.veh .wheel-ring {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.veh .fork-lo {
-  stroke: #b8bbc2;
-  stroke-width: 8;
-}
-.veh .fork-hi {
-  stroke: #c9a24a;
-  stroke-width: 12;
-}
-.veh .guard {
-  stroke: #2b2c30;
-  stroke-width: 7;
-}
-.veh .bar {
-  stroke: var(--ink);
-  stroke-width: 6;
-}
-.veh .tube {
-  stroke: #3c3d42;
-  stroke-width: 7;
-}
-.veh .axle {
-  stroke: #8d9097;
-  stroke-width: 8;
-}
-.veh .tie {
-  stroke: #6f7279;
-  stroke-width: 3;
-}
-.veh .pedal {
-  stroke: var(--ink);
-  stroke-width: 6;
-}
-.veh .wheel-ring {
-  stroke: var(--ink);
-  stroke-width: 8;
-}
-.veh .tank {
-  fill: rgba(255, 255, 255, 0.8);
-}
-.veh .lamp {
-  fill: #fff6cf;
-  stroke: var(--ink);
-  stroke-width: 1.5;
-}
-.veh .lamp-rear {
-  fill: #c8102e;
-  stroke: var(--ink);
-  stroke-width: 1.5;
-}
-.veh .pillar {
-  fill: none;
-  stroke: #c9cbd0;
-  stroke-width: 4;
-}
-.veh .handle {
-  fill: var(--ink);
-  opacity: 0.6;
-}
-.veh .screen {
-  fill: #fff;
-}
-.veh .pin circle {
+.veh-pins .pin circle {
   fill: var(--orange);
   stroke: #fff;
-  stroke-width: 3;
+  stroke-width: 4;
 }
-.veh .pin text {
-  font: 800 14px var(--display);
+.veh-pins .pin text {
+  font: 800 21px var(--display);
   fill: var(--ink);
   text-anchor: middle;
+}
+.veh-credit {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--muted-light);
+}
+.veh-credit a {
+  color: inherit;
 }
 .legend.compact {
   gap: 10px;
