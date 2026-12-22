@@ -1227,3 +1227,22 @@ main {
     animation: none;
   }
 }
+
+/* one big figure under a section intro */
+.bigstat {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 28px;
+}
+.section-head .bigstat b {
+  font: 900 italic clamp(44px, 6vw, 72px) / 1 var(--display);
+  letter-spacing: -0.03em;
+  color: var(--orange);
+  white-space: nowrap;
+}
+.section-head .bigstat span {
+  font-size: 17px;
+  color: #c9c9cc;
+  max-width: 17em;
+}
