@@ -99,7 +99,7 @@
     "s.steer": "Steering angle",
     "veh.note": "GPS and motion are built in. The other sensors connect through the two ports on the back.",
     "kart.eyebrow": "Karting",
-    "kart.h": "No loom. No ECU. Just the kart.",
+    "kart.h": "On its own, or wired for more.",
     "kart.p": "A kart has no dashboard to plug into, and the MT-4 does not need one. The battery, the GPS and the motion sensors are all inside the case.",
     "kart.n1h": "Nothing to wire",
     "kart.n1": "A rechargeable battery inside, charged over USB-C. Charge it, fit it and go.",

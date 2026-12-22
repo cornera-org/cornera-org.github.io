@@ -99,7 +99,7 @@
     "s.steer": "Angle de volant",
     "veh.note": "Le GPS et les capteurs de mouvement sont intégrés. Les autres capteurs se branchent sur les deux connecteurs à l’arrière.",
     "kart.eyebrow": "Karting",
-    "kart.h": "Pas de faisceau. Pas de boîtier. Juste le kart.",
+    "kart.h": "Autonome, ou câblé pour aller plus loin.",
     "kart.p": "Un kart n’a pas de tableau de bord auquel se brancher, et le MT-4 n’en a pas besoin. La batterie, le GPS et les capteurs de mouvement sont dans le boîtier.",
     "kart.n1h": "Rien à câbler",
     "kart.n1": "Une batterie rechargeable à l’intérieur, chargée en USB-C. Chargez-le, fixez-le et roulez.",
