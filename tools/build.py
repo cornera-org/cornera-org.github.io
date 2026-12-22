@@ -28,7 +28,7 @@ import shutil
 import sys
 from pathlib import Path
 
-SITE_URL = "https://cornera-org.github.io"
+SITE_URL = "https://cornera.net"
 LANGUAGES = ("en", "fr", "de", "it", "es")
 ROOT = Path(__file__).resolve().parent.parent
 PLACEHOLDER = re.compile(r"\{\{([^{}]+)\}\}")

@@ -1,6 +1,6 @@
 # cornera-org.github.io
 
-The Cornera website, served by GitHub Pages at <https://cornera-org.github.io/>.
+The Cornera website, served by GitHub Pages at <https://cornera.net/> (custom domain set in the repository's Pages settings).
 It presents the MT-4 lap timer and datalogger, in English, French, German,
 Italian and Spanish.
 
@@ -60,3 +60,24 @@ does not. Update it, and the specifications, when the product changes.
 ## Fonts
 
 Montserrat and Open Sans are licensed under the SIL Open Font License 1.1.
+
+## The 3D model on the hardware page
+
+`site/assets/viewer.js` is built from `viewer/viewer.js` (three.js, bundled with esbuild). After changing
+the source:
+
+```sh
+cd viewer
+npm install
+npm run build
+```
+
+Both the source and the built file are committed, so the site build itself needs only Python.
+
+`site/assets/model/mt4.glb` is the enclosure assembly exported from SolidCraft as GLB (millimetres, Z up,
+front at negative Y). The viewer finds the parts by name: `Frame`, `Backplate`, `Glass`, `LCD`, `Keypad`
+and the screws. The screen, the lights, the light sensor, the USB-C socket and the rear connectors are
+not in the CAD file; `viewer.js` draws them at their positions in the assembly. The camera view for each
+part is in the `VIEWS` table at the top of that file.
+
+Without WebGL the page shows the flat drawing instead.
