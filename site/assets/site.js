@@ -176,9 +176,15 @@
     let frameAt = MODES.rpm.read(Number(range.value));
     const paint = (now) => {
       const f = frameAt(now);
+      // Write a light's style only when it changes: restyling eight glowing lights
+      // twenty times a second made phones fall behind on the colour.
       strip.forEach((led, i) => {
-        led.classList.toggle("on", i < f.count);
-        led.style.setProperty("--c", f.colour);
+        const colour = i < f.count ? f.colour : "";
+        if (led.dataset.c === colour) return;
+        led.dataset.c = colour;
+        led.classList.toggle("on", colour !== "");
+        led.style.background = colour;
+        led.style.boxShadow = colour ? `0 0 14px ${colour}, 0 0 42px ${colour}` : "";
       });
     };
     const update = () => {

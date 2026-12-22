@@ -451,13 +451,6 @@ section {
   border-radius: 50%;
   background: #17171a;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-  transition: background 0.05s;
-}
-.led-strip i.on {
-  background: var(--c);
-  box-shadow:
-    0 0 14px var(--c),
-    0 0 42px var(--c);
 }
 .tabs {
   display: flex;
