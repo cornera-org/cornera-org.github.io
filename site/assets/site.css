@@ -801,6 +801,7 @@ section {
   justify-content: space-between;
 }
 .site-footer nav {
+  flex-wrap: wrap;
   display: flex;
   gap: 24px;
 }
@@ -1254,6 +1255,7 @@ main {
 }
 .ready .stage {
   aspect-ratio: 4 / 3;
+  min-height: 0; /* with the ratio, a minimum height would force a width wider than a phone */
   background: radial-gradient(closest-side, rgba(12, 12, 13, 0.1), transparent 75%);
 }
 .ready .stage > svg {
@@ -1360,5 +1362,41 @@ main {
 @media (max-width: 900px) {
   .vehicle .wrap {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- nothing may be wider than a phone screen ---------- */
+.shift .wrap > *,
+.anatomy .wrap > * {
+  min-width: 0;
+}
+@media (max-width: 520px) {
+  .led-demo {
+    padding: 30px 18px 24px;
+  }
+  .led-strip {
+    margin: -24px -18px 2px;
+  }
+  .tabs {
+    gap: 6px;
+    flex-wrap: wrap; /* a long label takes its own row instead of breaking mid-word */
+  }
+  .tabs button {
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    padding: 10px 8px;
+    flex: 1 1 auto;
+  }
+  .led-demo output {
+    font-size: 28px;
+  }
+}
+@media (max-width: 350px) {
+  .nav {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .lang-picker summary {
+    padding: 6px 7px;
   }
 }
