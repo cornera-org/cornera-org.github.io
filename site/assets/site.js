@@ -98,6 +98,8 @@
     return { gear: 2, rpm: 7000, gx: 0, gy: 0 };
   }
 
+  window.mt4sim = { sample, rpmFrame }; // shared with the 3D viewer
+
   if (dLap) {
     const start = performance.now();
     const offset = 62418; // start mid-lap

@@ -1,0 +1,12 @@
+{
+  "name": "mt4-viewer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild viewer.js --bundle --minify --format=esm --target=es2020 --outfile=../site/assets/viewer.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "0.188.0"
+  }
+}

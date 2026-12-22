@@ -19,17 +19,24 @@
         </div>
       </section>
 
-      <section class="white anatomy">
+      <section class="white anatomy" id="viewer3d" data-model="{{@root}}assets/model/mt4.glb">
         <div class="wrap">
+          <div class="stage reveal" data-stage>
 {{>anatomy}}
-          <ol class="legend reveal">
-            <li><span><b>{{hw.l1h}}</b>{{hw.l1}}</span></li>
-            <li><span><b>{{hw.l2h}}</b>{{hw.l2}}</span></li>
-            <li><span><b>{{hw.l3h}}</b>{{hw.l3}}</span></li>
-            <li><span><b>{{hw.l4h}}</b>{{hw.l4}}</span></li>
-            <li><span><b>{{hw.l5h}}</b>{{hw.l5}}</span></li>
-            <li><span><b>{{hw.l6h}}</b>{{hw.l6}}</span></li>
-          </ol>
+          </div>
+          <div class="reveal">
+            <p class="viewer-hint">{{hw.hint}}</p>
+            <ol class="legend parts">
+            <li><button type="button" data-part="display" aria-pressed="false"><b>{{hw.l1h}}</b>{{hw.l1}}</button></li>
+            <li><button type="button" data-part="lights" aria-pressed="false"><b>{{hw.l2h}}</b>{{hw.l2}}</button></li>
+            <li><button type="button" data-part="sensor" aria-pressed="false"><b>{{hw.l3h}}</b>{{hw.l3}}</button></li>
+            <li><button type="button" data-part="keys" aria-pressed="false"><b>{{hw.l4h}}</b>{{hw.l4}}</button></li>
+            <li><button type="button" data-part="usb" aria-pressed="false"><b>{{hw.l5h}}</b>{{hw.l5}}</button></li>
+            <li><button type="button" data-part="glass" aria-pressed="false"><b>{{hw.l6h}}</b>{{hw.l6}}</button></li>
+            <li><button type="button" data-part="connectors" aria-pressed="false"><b>{{hw.l7h}}</b>{{hw.l7}}</button></li>
+            <li><button type="button" data-part="case" aria-pressed="false"><b>{{hw.l8h}}</b>{{hw.l8}}</button></li>
+            </ol>
+          </div>
         </div>
       </section>
 
@@ -72,5 +79,6 @@
 {{>cta}}
     </main>
 {{>footer}}
+    <script type="module" src="{{@root}}assets/viewer.js"></script>
   </body>
 </html>
