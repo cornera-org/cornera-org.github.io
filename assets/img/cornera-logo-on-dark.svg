@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Cornera E5-M mark, for dark backgrounds -->
+  <g transform="translate(60 60) skewX(-7) translate(-58 -60)">
+    <path id="top" d="M 95 18 H 46 L 19 45 V 60.1 L 38 53.5 V 52.87 L 53.87 37 H 95 Z" fill="#f2f2f0"/>
+    <path id="bottom" d="M 19 66.5 V 75 L 46 102 H 96 V 83 H 53.87 L 38 67.13 V 59.9 Z" fill="#ff5a1f"/>
+  </g>
+</svg>

@@ -1,0 +1,208 @@
+// Cornera site: the simulated lap on the hero device, the LED bar demo and scroll reveals.
+(() => {
+  "use strict";
+  const LEDS = 8;
+  const GREEN = "#20d05a";
+  const YELLOW = "#ffd60a";
+  const RED = "#ff3b30";
+  const BLUE = "#2f7bff";
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Same rules as the device's LED bar: one colour for the whole bar,
+  // yellow past 60% of the rev range, red past 85%, flashing at 5 Hz past 90%.
+  function rpmFrame(portion, now) {
+    if (portion <= 0) return { count: 0, colour: GREEN };
+    const p = Math.min(portion, 1);
+    if (p > 0.9 && !reduced) {
+      return Math.floor(now / 100) % 2 === 0 ? { count: LEDS, colour: RED } : { count: 0, colour: RED };
+    }
+    const colour = p > 0.85 ? RED : p > 0.6 ? YELLOW : GREEN;
+    return { count: p < 1 ? Math.ceil(p * LEDS) : LEDS, colour };
+  }
+  // One light per 100 ms against the best lap; nothing inside +/-100 ms.
+  function lapFrame(deltaMs) {
+    const abs = Math.abs(deltaMs);
+    if (abs < 100) return { count: 0, colour: GREEN };
+    return { count: Math.min(Math.floor(abs / 100), LEDS), colour: deltaMs > 0 ? RED : GREEN };
+  }
+  function mix(a, b, t) {
+    const pa = a.match(/\w\w/g).map((h) => parseInt(h, 16));
+    const pb = b.match(/\w\w/g).map((h) => parseInt(h, 16));
+    return "#" + pa.map((v, i) => Math.round(v + (pb[i] - v) * t).toString(16).padStart(2, "0")).join("");
+  }
+  // Blue when cold, green in the window, red when hot. Example thresholds: 55, 90, 110 C on six lights.
+  function tempFrame(c) {
+    const cold = 55, ok = 90, hot = 110;
+    let colour;
+    if (c <= cold) colour = BLUE;
+    else if (c < ok) colour = mix(BLUE, GREEN, (c - cold) / (ok - cold));
+    else if (c < hot) colour = mix(GREEN, RED, (c - ok) / (hot - ok));
+    else colour = RED;
+    return { count: 6, colour };
+  }
+
+  // ---------- hero device ----------
+  const heroLeds = [...document.querySelectorAll("#hero-leds circle")].reverse(); // fills from the bottom
+  const el = (id) => document.getElementById(id);
+  const dLap = el("d-lap"), dGear = el("d-gear"), dBest = el("d-best"), dLaps = el("d-laps");
+  const dDelta = el("d-delta"), dG = el("d-g"), dClock = el("d-clock");
+
+  function paintHero(frame) {
+    heroLeds.forEach((led, i) => {
+      const on = i < frame.count;
+      led.setAttribute("fill", on ? frame.colour : "transparent");
+      led.style.filter = on ? `drop-shadow(0 0 1.6px ${frame.colour})` : "";
+    });
+  }
+  const fmtLap = (ms) => {
+    const m = Math.floor(ms / 60000);
+    const s = Math.floor((ms % 60000) / 1000);
+    const t = Math.floor(ms % 1000);
+    return `${m}:${String(s).padStart(2, "0")}.${String(t).padStart(3, "0")}`;
+  };
+
+  // A short loop of throttle, braking and a corner: [seconds, gear, rpm from, rpm to, long g, lat g].
+  const SCRIPT = [
+    [1.5, 2, 7200, 13400, 0.55, 0.1],
+    [1.7, 3, 10400, 13500, 0.45, 0.0],
+    [2.0, 4, 11000, 13600, 0.35, -0.05],
+    [2.3, 5, 11500, 13300, 0.22, 0.0],
+    [0.55, 4, 11800, 9800, -1.0, 0.05],
+    [0.55, 3, 11000, 8600, -1.05, 0.2],
+    [0.7, 2, 9800, 6800, -0.7, 0.7],
+    [1.6, 2, 6800, 7200, 0.05, 1.05],
+  ];
+  const LOOP = SCRIPT.reduce((sum, s) => sum + s[0], 0);
+  const RPM_MIN = 4000, RPM_MAX = 14000, LAP_MS = 102386;
+
+  function sample(t) {
+    let rest = t % LOOP;
+    for (const [dur, gear, from, to, gx, gy] of SCRIPT) {
+      if (rest < dur) {
+        const k = rest / dur;
+        return { gear, rpm: from + (to - from) * k, gx, gy };
+      }
+      rest -= dur;
+    }
+    return { gear: 2, rpm: 7000, gx: 0, gy: 0 };
+  }
+
+  if (dLap) {
+    const start = performance.now();
+    const offset = 62418; // start mid-lap
+    let best = LAP_MS, gx = 0, gy = 0, lastText = 0;
+    const wall = new Date();
+    const tick = (now) => {
+      const elapsed = now - start;
+      const total = elapsed + offset;
+      const lapIndex = Math.floor(total / LAP_MS);
+      const s = sample(elapsed / 1000);
+      paintHero(rpmFrame((s.rpm - RPM_MIN) / (RPM_MAX - RPM_MIN), now));
+      gx += (s.gx - gx) * 0.08;
+      gy += (s.gy - gy) * 0.08;
+      dG.setAttribute("cx", (715 + gy * 47).toFixed(1));
+      dG.setAttribute("cy", (337 + gx * 47).toFixed(1));
+      if (now - lastText > 45) {
+        lastText = now;
+        dLap.textContent = fmtLap(total % LAP_MS);
+        dGear.textContent = s.gear;
+        dLaps.textContent = 6 + lapIndex;
+        if (lapIndex > 0) best = LAP_MS - 240;
+        dBest.textContent = fmtLap(best);
+        const delta = -0.24 + 0.17 * Math.sin(elapsed / 5200);
+        dDelta.textContent = (delta < 0 ? "−" : "+") + Math.abs(delta).toFixed(2);
+        const c = new Date(wall.getTime() + elapsed);
+        dClock.textContent = c.toTimeString().slice(0, 8);
+      }
+      requestAnimationFrame(tick);
+    };
+    if (reduced) paintHero({ count: 6, colour: YELLOW });
+    else requestAnimationFrame(tick);
+  }
+
+  // ---------- LED bar demo ----------
+  const demo = el("led-demo");
+  if (demo) {
+    const strip = [...demo.querySelectorAll(".led-strip i")];
+    const range = el("led-range"), out = el("led-out"), label = el("led-label"), hint = el("led-hint");
+    const buttons = [...demo.querySelectorAll(".tabs button")];
+    let mode = "rpm";
+    const MODES = {
+      rpm: {
+        label: "Engine speed",
+        start: 620,
+        read(v) {
+          const rpm = Math.round((4000 + v * 10) / 50) * 50;
+          const portion = (rpm - 4000) / 10000;
+          out.textContent = rpm.toLocaleString("en").replace(/,/g, " ") + " rpm";
+          hint.textContent =
+            portion > 0.9 ? "Past 90% of the range: shift now." : "Example range: 4 000 to 14 000 rpm. You set yours on the device.";
+          return (now) => rpmFrame(portion, now);
+        },
+      },
+      lap: {
+        label: "Against your best lap",
+        start: 300,
+        read(v) {
+          const ms = Math.round((v - 500) * 2);
+          out.textContent = (ms < 0 ? "−" : "+") + (Math.abs(ms) / 1000).toFixed(2) + " s";
+          hint.textContent = Math.abs(ms) < 100 ? "Within a tenth: the bar stays dark." : ms < 0 ? "Ahead of your best lap." : "Behind your best lap.";
+          return () => lapFrame(ms);
+        },
+      },
+      temp: {
+        label: "Coolant temperature",
+        start: 560,
+        read(v) {
+          const c = Math.round(30 + v * 0.1);
+          out.textContent = c + " °C";
+          hint.textContent = "Example thresholds: cold 55 °C, in the window 90 °C, hot 110 °C, on six lights.";
+          return () => tempFrame(c);
+        },
+      },
+    };
+    let frameAt = MODES.rpm.read(Number(range.value));
+    const paint = (now) => {
+      const f = frameAt(now);
+      strip.forEach((led, i) => {
+        led.classList.toggle("on", i < f.count);
+        led.style.setProperty("--c", f.colour);
+      });
+    };
+    const update = () => {
+      frameAt = MODES[mode].read(Number(range.value));
+      paint(performance.now());
+    };
+    buttons.forEach((b) =>
+      b.addEventListener("click", () => {
+        mode = b.dataset.mode;
+        buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        label.textContent = MODES[mode].label;
+        range.value = MODES[mode].start;
+        update();
+      }),
+    );
+    range.addEventListener("input", update);
+    range.value = MODES.rpm.start;
+    update();
+    if (!reduced) setInterval(() => paint(performance.now()), 50);
+  }
+
+  // ---------- reveal on scroll ----------
+  const targets = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    targets.forEach((t) => t.classList.add("in"));
+  } else {
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            io.unobserve(e.target);
+          }
+        }),
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    targets.forEach((t) => io.observe(t));
+  }
+})();
