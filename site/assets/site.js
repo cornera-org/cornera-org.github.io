@@ -42,7 +42,7 @@
     return "#" + pa.map((v, i) => Math.round(v + (pb[i] - v) * t).toString(16).padStart(2, "0")).join("");
   }
   // Blue when cold, green in the window, red when hot. Example thresholds: 55, 90, 110 C on six lights.
-  function tempFrame(c) {
+  function tempFrame(c, now) {
     const cold = 55, ok = 90, hot = 110;
     let colour;
     if (c <= cold) colour = BLUE;
@@ -51,7 +51,10 @@
     else colour = RED;
     // As on the device: the bar grows from one light when cold to all of them when hot.
     const portion = Math.min(Math.max((c - cold) / (hot - cold), 0), 1);
-    return { count: Math.max(1, Math.ceil(portion * LEDS)), colour };
+    const count = Math.max(1, Math.ceil(portion * LEDS));
+    // Too cold or too hot: the bar blinks twice a second.
+    if ((c <= cold || c >= hot) && !reduced && Math.floor(now / 250) % 2 === 1) return { count: 0, colour };
+    return { count, colour };
   }
 
   // ---------- hero device ----------
@@ -203,7 +206,7 @@
           const c = Math.round(30 + v * 0.1);
           out.textContent = c + " °C";
           hint.textContent = T.tempHint;
-          return () => tempFrame(c);
+          return (now) => tempFrame(c, now);
         },
       },
     };
