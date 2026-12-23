@@ -253,6 +253,8 @@
     "prog.contact": "¿Tienes alguna pregunta o quieres seguir el proyecto?",
     "e404.h": "Página no encontrada",
     "e404.p": "Esta página no existe.",
-    "e404.b": "Volver al MT-4"
+    "e404.b": "Volver al MT-4",
+    "prog.photo": "El prototipo actual en el banco, en una carcasa de pruebas impresa en 3D.",
+    "prog.photoAlt": "Foto del prototipo del MT-4 en una carcasa verde impresa en 3D, con el panel de vueltas sin ninguna vuelta registrada."
   }
 }

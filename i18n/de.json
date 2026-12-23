@@ -253,6 +253,8 @@
     "prog.contact": "Hast du eine Frage oder willst du das Projekt verfolgen?",
     "e404.h": "Seite nicht gefunden",
     "e404.p": "Diese Seite gibt es nicht.",
-    "e404.b": "Zurück zum MT-4"
+    "e404.b": "Zurück zum MT-4",
+    "prog.photo": "Der aktuelle Prototyp auf der Werkbank, in einem 3D-gedruckten Testgehäuse.",
+    "prog.photoAlt": "Foto des MT-4-Prototyps in einem grünen 3D-gedruckten Gehäuse, mit dem Runden-Dashboard ohne aufgezeichnete Runde."
   }
 }

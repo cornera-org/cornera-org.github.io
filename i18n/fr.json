@@ -253,6 +253,8 @@
     "prog.contact": "Une question, ou envie de suivre le projet ?",
     "e404.h": "Page introuvable",
     "e404.p": "Cette page n’existe pas.",
-    "e404.b": "Retour au MT-4"
+    "e404.b": "Retour au MT-4",
+    "prog.photo": "Le prototype actuel sur l’établi, dans un boîtier d’essai imprimé en 3D.",
+    "prog.photoAlt": "Photo du prototype du MT-4 dans un boîtier vert imprimé en 3D, affichant le tableau de bord sans tour enregistré."
   }
 }

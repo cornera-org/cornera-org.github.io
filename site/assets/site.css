@@ -1471,3 +1471,21 @@ main {
     gap: 8px 20px;
   }
 }
+
+/* ---------- photo of the prototype on the progress page ---------- */
+.proto {
+  margin: 0 auto 56px;
+  max-width: 860px;
+}
+.proto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+.proto figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  text-align: center;
+  opacity: 0.7;
+}

@@ -253,6 +253,8 @@
     "prog.contact": "Have a question, or want to follow the project?",
     "e404.h": "Page not found",
     "e404.p": "This page does not exist.",
-    "e404.b": "Back to the MT-4"
+    "e404.b": "Back to the MT-4",
+    "prog.photo": "The current prototype on the bench, in a 3D-printed test case.",
+    "prog.photoAlt": "A photo of the MT-4 prototype in a green 3D-printed case, showing the lap dashboard with no lap recorded yet."
   }
 }
