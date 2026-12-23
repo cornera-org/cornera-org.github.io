@@ -49,7 +49,9 @@
     else if (c < ok) colour = mix(BLUE, GREEN, (c - cold) / (ok - cold));
     else if (c < hot) colour = mix(GREEN, RED, (c - ok) / (hot - ok));
     else colour = RED;
-    return { count: 6, colour };
+    // As on the device: the bar grows from one light when cold to all of them when hot.
+    const portion = Math.min(Math.max((c - cold) / (hot - cold), 0), 1);
+    return { count: Math.max(1, Math.ceil(portion * LEDS)), colour };
   }
 
   // ---------- hero device ----------
