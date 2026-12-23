@@ -1400,3 +1400,64 @@ main {
     padding: 6px 7px;
   }
 }
+
+/* ---------- screenshots from the phone app ---------- */
+.appview {
+  background: #0c0c0d;
+}
+.app-wide,
+.app-shots figure {
+  margin: 0;
+}
+.app-wide img,
+.app-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule-dark);
+  background: #0a0a0b;
+}
+.app-wide img {
+  border-radius: 22px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+.app-shots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 260px));
+  justify-content: center;
+  gap: clamp(18px, 4vw, 56px);
+  margin-top: 56px;
+}
+.app-shots img {
+  border-radius: 26px;
+}
+.app-shots figcaption {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--paper);
+}
+.app-note {
+  margin-top: 34px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted-dark);
+}
+@media (max-width: 720px) {
+  .app-wide img {
+    border-radius: 12px;
+  }
+  /* three phone screens side by side would be too small: swipe through them instead */
+  .app-shots {
+    grid-template-columns: repeat(3, 68%);
+    justify-content: start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    padding-bottom: 6px;
+  }
+  .app-shots figure {
+    scroll-snap-align: center;
+  }
+}
