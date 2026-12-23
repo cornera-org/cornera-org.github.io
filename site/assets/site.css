@@ -1559,8 +1559,53 @@ main {
 .arch-notes.sdk {
   grid-template-columns: minmax(0, 560px);
 }
-.specs.wide div {
-  grid-template-columns: 210px 1fr;
+.mods {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 40px;
+}
+.mod {
+  border-top: 1px solid var(--rule-light);
+  padding: 26px 0 30px;
+  min-width: 0;
+}
+.mod svg {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: var(--orange-deep);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-bottom: 14px;
+}
+.mod h3 {
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+.mod ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 7px;
+  font-size: 15.5px;
+  color: #44454a;
+}
+.mod li {
+  padding-left: 22px;
+  position: relative;
+}
+.mod li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 11px;
+  height: 4px;
+  background: var(--orange);
+  transform: skewX(-24deg);
 }
 .cards.three {
   grid-template-columns: repeat(3, 1fr);
@@ -1608,9 +1653,9 @@ main {
   .cards.three {
     grid-template-columns: 1fr;
   }
-  .specs.wide div {
-    grid-template-columns: 1fr;
-    gap: 4px;
+  .mods {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 28px;
   }
 }
 @media (max-width: 640px) {
@@ -1623,5 +1668,10 @@ main {
   .nav {
     flex-wrap: wrap;
     gap: 6px 12px;
+  }
+}
+@media (max-width: 560px) {
+  .mods {
+    grid-template-columns: 1fr;
   }
 }
