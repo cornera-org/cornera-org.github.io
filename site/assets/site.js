@@ -52,8 +52,8 @@
     // As on the device: the bar grows from one light when cold to all of them when hot.
     const portion = Math.min(Math.max((c - cold) / (hot - cold), 0), 1);
     const count = Math.max(1, Math.ceil(portion * LEDS));
-    // Too cold or too hot: the bar blinks twice a second.
-    if ((c <= cold || c >= hot) && !reduced && Math.floor(now / 250) % 2 === 1) return { count: 0, colour };
+    // Too cold or too hot: the bar blinks once a second.
+    if ((c <= cold || c >= hot) && !reduced && Math.floor(now / 500) % 2 === 1) return { count: 0, colour };
     return { count, colour };
   }
 
