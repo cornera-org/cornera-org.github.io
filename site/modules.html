@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="{{@lang}}">
+  <head>
+    <title>{{mod.title}}</title>
+    <meta name="description" content="{{mod.desc}}" />
+    <meta property="og:title" content="{{mod.title}}" />
+    <meta property="og:description" content="{{mod.desc}}" />
+{{>head}}
+  </head>
+  <body>
+{{>header}}
+    <main id="main">
+      <section class="page-head">
+        <div class="wrap">
+          <span class="eyebrow">{{nav.modules}}</span>
+          <h1>{{mod.h}}</h1>
+          <p>{{mod.p}}</p>
+        </div>
+      </section>
+
+      <section class="inside">
+        <div class="wrap">
+          <div class="arch-notes first reveal">
+            <div><h3>{{mod.n1h}}</h3><p>{{mod.n1}}</p></div>
+            <div><h3>{{mod.n2h}}</h3><p>{{mod.n2}}</p></div>
+            <div><h3>{{mod.n3h}}</h3><p>{{mod.n3}}</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="white">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">{{mods.eyebrow}}</span>
+            <h2>{{mods.h}}</h2>
+          </div>
+          <dl class="specs wide reveal">
+            <div><dt>{{mods.k1}}</dt><dd>{{mods.v1}}</dd></div>
+            <div><dt>{{mods.k2}}</dt><dd>{{mods.v2}}</dd></div>
+            <div><dt>{{mods.k3}}</dt><dd>{{mods.v3}}</dd></div>
+            <div><dt>{{mods.k4}}</dt><dd>{{mods.v4}}</dd></div>
+            <div><dt>{{mods.k5}}</dt><dd>{{mods.v5}}</dd></div>
+            <div><dt>{{mods.k6}}</dt><dd>{{mods.v6}}</dd></div>
+            <div><dt>{{mods.k7}}</dt><dd>{{mods.v7}}</dd></div>
+            <div><dt>{{mods.k8}}</dt><dd>{{mods.v8}}</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="light">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">{{kits.eyebrow}}</span>
+            <h2>{{kits.h}}</h2>
+            <p>{{kits.p}}</p>
+          </div>
+          <div class="cards three reveal">
+            <article class="card">
+              <h3>{{kits.kart}}</h3>
+              <ul>
+                <li>{{kits.kart1}}</li>
+                <li>{{kits.kart2}}</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>{{kits.car}}</h3>
+              <ul>
+                <li>{{kits.car1}}</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>{{kits.moto}}</h3>
+              <ul>
+                <li>{{kits.moto1}}</li>
+                <li>{{kits.moto2}}</li>
+              </ul>
+            </article>
+          </div>
+          <div class="arch-notes sdk reveal">
+            <div><h3>{{sdk.h}}</h3><p>{{sdk.p}}</p></div>
+          </div>
+          <p class="fineprint">{{mod.note}}</p>
+        </div>
+      </section>
+{{>cta}}
+    </main>
+{{>footer}}
+  </body>
+</html>
