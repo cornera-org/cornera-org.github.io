@@ -1,7 +1,7 @@
 # cornera-org.github.io
 
 The Cornera website, served by GitHub Pages at <https://cornera.net/> (custom domain set in the repository's Pages settings).
-It presents the MT-4 lap timer and datalogger, in English, French, German,
+It presents the Mako lap timer and datalogger, in English, French, German,
 Italian and Spanish.
 
 ## Build and preview
@@ -19,7 +19,7 @@ it on every push to `main` and publishes `_site/`.
 - `site/*.html`: the pages (home, hardware, technology, progress, 404). They
   hold no text, only `{{keys}}`.
 - `site/_partials/`: the shared head, header, footer, call to action and the
-  drawings of the MT-4 front (inline SVG in millimetres, from the enclosure
+  drawings of the Mako front (inline SVG in millimetres, from the enclosure
   drawings).
 - `i18n/<lang>.json`: the text. `en.json` is the reference.
 - `site/assets/site.css`, `site/assets/site.js`: styles, the simulated lap on
@@ -54,7 +54,7 @@ in English in every language, as on the device.
 
 ## Keeping it honest
 
-The MT-4 is in development. The progress page lists what runs today and what
+The Mako is in development. The progress page lists what runs today and what
 does not. Update it, and the specifications, when the product changes.
 
 ## Fonts

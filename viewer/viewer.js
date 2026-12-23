@@ -1,4 +1,4 @@
-// The MT-4 in 3D on the hardware page. Source of site/assets/viewer.js (npm run build).
+// The Mako in 3D on the hardware page. Source of site/assets/viewer.js (npm run build).
 //
 // The enclosure comes from the CAD assembly (site/assets/model/mt4.glb: frame, backplate, glass, LCD,
 // keypads and screws). The display, the lights and the connectors are drawn here, in the assembly's
