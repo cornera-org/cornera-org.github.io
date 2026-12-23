@@ -1461,3 +1461,13 @@ main {
     scroll-snap-align: center;
   }
 }
+.section-head .bigstat span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+@media (max-width: 420px) {
+  .bigstat {
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+}

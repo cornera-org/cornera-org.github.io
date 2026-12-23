@@ -206,13 +206,14 @@ export function start(root) {
     shape.absellipse(half, 0, r, r, -Math.PI / 2, Math.PI / 2);
     return shape;
   };
-  const usbRing = capsule(2.84, 1.63); // 8.94 x 3.26 outside
-  usbRing.holes.push(capsule(2.84, 1.3));
+  // The opening in the frame is 8.64 x 3.16 mm, centred at x 59, z 7.93. The shell sits just inside it.
+  const usbRing = capsule(2.72, 1.55); // 8.54 x 3.1 outside
+  usbRing.holes.push(capsule(2.72, 1.25));
   const usb = new Group();
   usb.rotation.x = Math.PI / 2; // the extrusion runs towards the front
-  usb.position.set(59, 0.6, 8.4);
+  usb.position.set(59, 0.6, 7.93);
   usb.add(new Mesh(new ExtrudeGeometry(usbRing, { depth: USB_DEPTH, bevelEnabled: false, curveSegments: 16 }), usbMat));
-  const usbBack = new Mesh(new ExtrudeGeometry(capsule(2.84, 1.3), { depth: 0.2, bevelEnabled: false }), dark);
+  const usbBack = new Mesh(new ExtrudeGeometry(capsule(2.72, 1.25), { depth: 0.2, bevelEnabled: false }), dark);
   usbBack.position.z = 1;
   const tongue = new Mesh(new BoxGeometry(6.7, 0.7, 4.4), new MeshStandardMaterial({ color: "#26262a", roughness: 0.5 }));
   tongue.position.z = USB_DEPTH - 0.8 - 2.2;
