@@ -1489,3 +1489,65 @@ main {
   text-align: center;
   opacity: 0.7;
 }
+
+/* ---------- comparison table ---------- */
+.cmp-scroll {
+  overflow-x: auto;
+}
+.cmp {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.cmp th,
+.cmp td {
+  padding: 14px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid var(--rule-light);
+}
+.cmp thead th,
+.cmp thead td {
+  border-top: 0;
+  font: 800 14px var(--display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cmp tbody th {
+  font-weight: 700;
+  width: 26%;
+}
+.cmp .us {
+  background: var(--ink);
+  color: var(--paper);
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+.cmp thead .us {
+  color: var(--orange);
+  border-radius: 10px 10px 0 0;
+}
+.cmp tbody tr:last-child .us {
+  border-radius: 0 0 10px 10px;
+}
+.cmp td::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 9px;
+  background: #b9b9b4;
+}
+.cmp thead td::before {
+  content: none;
+}
+.cmp td.y::before {
+  background: #20a84c;
+}
+.cmp td.n::before {
+  background: #d9412f;
+}
+.cmp td.m {
+  color: #55565b;
+}
