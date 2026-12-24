@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="{{@lang}}">
+  <head>
+    <title>{{studio.title}}</title>
+    <meta name="description" content="{{studio.desc}}" />
+    <meta property="og:title" content="{{studio.title}}" />
+    <meta property="og:description" content="{{studio.desc}}" />
+{{>head}}
+  </head>
+  <body>
+{{>header}}
+    <main id="main">
+      <section class="page-head">
+        <div class="wrap">
+          <span class="eyebrow">{{std.eyebrow}}</span>
+          <h1>{{studio.h}}</h1>
+          <p>{{studio.p}}</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://github.com/cornera-org/studio/releases"><span>{{studio.get}}</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="inside studio">
+        <div class="wrap">
+          <a class="studio-shot reveal" href="{{@root}}assets/img/studio/overview.webp">
+            <img src="{{@root}}assets/img/studio/overview.webp" width="1920" height="1200" alt="{{studio.alt1}}" />
+          </a>
+          <div class="arch-notes reveal">
+            <div><h3>{{studio.n1h}}</h3><p>{{studio.n1}}</p></div>
+            <div><h3>{{studio.n2h}}</h3><p>{{studio.n2}}</p></div>
+            <div><h3>{{studio.n3h}}</h3><p>{{studio.n3}}</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="session studio">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">{{studio.eyebrow}}</span>
+            <h2>{{studio.fh}}</h2>
+          </div>
+          <div class="studio-feature reveal">
+            <div>
+              <h3>{{studio.f1h}}</h3>
+              <ul>
+                <li>{{studio.f1a}}</li>
+                <li>{{studio.f1b}}</li>
+                <li>{{studio.f1c}}</li>
+              </ul>
+            </div>
+            <a class="studio-shot" href="{{@root}}assets/img/studio/compare.webp">
+              <img src="{{@root}}assets/img/studio/compare.webp" width="1600" height="1000" loading="lazy" alt="{{studio.alt2}}" />
+            </a>
+          </div>
+          <div class="studio-feature flip reveal">
+            <div>
+              <h3>{{studio.f2h}}</h3>
+              <ul>
+                <li>{{studio.f2a}}</li>
+                <li>{{studio.f2b}}</li>
+                <li>{{studio.f2c}}</li>
+              </ul>
+            </div>
+            <a class="studio-shot" href="{{@root}}assets/img/studio/corners.webp">
+              <img src="{{@root}}assets/img/studio/corners.webp" width="1600" height="1000" loading="lazy" alt="{{studio.alt3}}" />
+            </a>
+          </div>
+          <div class="studio-feature reveal">
+            <div>
+              <h3>{{studio.f3h}}</h3>
+              <ul>
+                <li>{{studio.f3a}}</li>
+                <li>{{studio.f3b}}</li>
+                <li>{{studio.f3c}}</li>
+              </ul>
+            </div>
+            <a class="studio-shot" href="{{@root}}assets/img/studio/chassis.webp">
+              <img src="{{@root}}assets/img/studio/chassis.webp" width="1600" height="1000" loading="lazy" alt="{{studio.alt4}}" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="white">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <h2>{{studio.moreH}}</h2>
+          </div>
+          <ul class="studio-more reveal">
+            <li>{{studio.m1}}</li>
+            <li>{{studio.m2}}</li>
+            <li>{{studio.m3}}</li>
+            <li>{{studio.m4}}</li>
+            <li>{{studio.m5}}</li>
+            <li>{{studio.m6}}</li>
+          </ul>
+          <p class="fineprint">{{studio.note}}</p>
+          <div class="actions studio-get reveal">
+            <a class="btn btn-primary" href="https://github.com/cornera-org/studio/releases"><span>{{studio.get}}</span></a>
+          </div>
+        </div>
+      </section>
+{{>cta}}
+    </main>
+{{>footer}}
+  </body>
+</html>

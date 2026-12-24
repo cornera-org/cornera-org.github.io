@@ -16,7 +16,7 @@ it on every push to `main` and publishes `_site/`.
 
 ## Layout
 
-- `site/*.html`: the pages (home, hardware, technology, progress, 404). They
+- `site/*.html`: the pages (home, hardware, sensors, studio, technology, progress, 404). They
   hold no text, only `{{keys}}`.
 - `site/_partials/`: the shared head, header, footer, call to action and the
   drawings of the Mako front (inline SVG in millimetres, from the enclosure
@@ -51,6 +51,14 @@ build/host/ui_test <existing-output-directory>
 That writes one raw 800 × 480 BGRA file per screen. Convert the ones you need
 to PNG and replace the files in `site/assets/img/screens/`. The screens stay
 in English in every language, as on the device.
+
+## Updating the Cornera Studio captures
+
+In the `studio` repository, `just web <empty folder>` serves the interface at
+<http://127.0.0.1:1421>. Add the example session, open it, and capture the
+Overview (with Satellite on), Compare, Corners and Chassis worksheets in a
+1440 × 900 window at double density. Save them as WebP in
+`site/assets/img/studio/`: `overview.webp` 1920 wide, the others 1600 wide.
 
 ## Keeping it honest
 
