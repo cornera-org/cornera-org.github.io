@@ -90,7 +90,7 @@
     "car.p": "Der Mako ist Fahreranzeige und Datenlogger zugleich. Ein OBD-Modul wird in die Diagnosebuchse des Autos gesteckt und liest Drehzahl, Geschwindigkeit, Temperaturen und Gaspedalstellung aus dem Steuergerät.",
     "car.alt": "Ein Sportcoupé von vorn rechts, mit nummerierten Sensorpositionen.",
     "kart.alt": "Ein Rennkart von schräg oben und vorn, mit nummerierten Sensorpositionen.",
-    "s.mt4d": "GPS, Bewegungssensoren und Akku sind eingebaut",
+    "s.makod": "GPS, Bewegungssensoren und Akku sind eingebaut",
     "s.rpm": "Motordrehzahl",
     "s.speed": "Raddrehzahl",
     "s.susp": "Federweg",

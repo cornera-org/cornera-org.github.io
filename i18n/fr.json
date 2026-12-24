@@ -90,7 +90,7 @@
     "car.p": "Le Mako sert à la fois d’afficheur pour le pilote et d’enregistreur. Un module OBD se branche sur la prise diagnostic de la voiture et lit le régime, la vitesse, les températures et l’accélérateur depuis le calculateur.",
     "car.alt": "Un coupé sportif vu de trois quarts avant, avec l’emplacement numéroté des capteurs.",
     "kart.alt": "Un kart de course vu de trois quarts avant, de dessus, avec l’emplacement numéroté des capteurs.",
-    "s.mt4d": "GPS, capteurs de mouvement et batterie intégrés",
+    "s.makod": "GPS, capteurs de mouvement et batterie intégrés",
     "s.rpm": "Régime moteur",
     "s.speed": "Vitesse de roue",
     "s.susp": "Débattement de suspension",

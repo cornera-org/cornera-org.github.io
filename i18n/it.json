@@ -90,7 +90,7 @@
     "car.p": "Il Mako fa sia da display per il pilota sia da datalogger. Un modulo OBD si collega alla presa diagnostica dell'auto e legge giri, velocità, temperature e acceleratore dalla centralina.",
     "car.alt": "Una coupé sportiva vista di tre quarti anteriore, con le posizioni numerate dei sensori.",
     "kart.alt": "Un kart da gara visto dall'alto e di tre quarti anteriore, con le posizioni numerate dei sensori.",
-    "s.mt4d": "GPS, sensori di movimento e batteria sono integrati",
+    "s.makod": "GPS, sensori di movimento e batteria sono integrati",
     "s.rpm": "Giri motore",
     "s.speed": "Velocità ruota",
     "s.susp": "Escursione sospensioni",

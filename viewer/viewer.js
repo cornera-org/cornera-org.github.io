@@ -1,6 +1,6 @@
 // The Mako in 3D on the hardware page. Source of site/assets/viewer.js (npm run build).
 //
-// The enclosure comes from the CAD assembly (site/assets/model/mt4.glb: frame, backplate, glass, LCD,
+// The enclosure comes from the CAD assembly (site/assets/model/mako.glb: frame, backplate, glass, LCD,
 // keypads and screws). The display, the lights and the connectors are drawn here, in the assembly's
 // millimetres: X to the right, Z up, the front at negative Y. The glass front is at Y -5.6; what shows
 // through its clear fields is drawn just in front of it.
@@ -97,7 +97,7 @@ export function start(root) {
   const screenTex = new CanvasTexture(screen);
   screenTex.colorSpace = SRGBColorSpace;
   screenTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const sim = window.mt4sim;
+  const sim = window.makosim;
   const fmt = (ms) => `${Math.floor(ms / 60000)}:${String(Math.floor((ms % 60000) / 1000)).padStart(2, "0")}.${String(Math.floor(ms % 1000)).padStart(3, "0")}`;
   function drawScreen(now, highlight) {
     const s = sim ? sim.sample(now / 1000) : { gear: 4, gx: 0, gy: 0 };

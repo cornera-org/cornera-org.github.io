@@ -107,7 +107,7 @@
     return { gear: 2, rpm: 7000, gx: 0, gy: 0 };
   }
 
-  window.mt4sim = { sample, rpmFrame }; // shared with the 3D viewer
+  window.makosim = { sample, rpmFrame }; // shared with the 3D viewer
 
   // Runs `frame` on every animation frame, but only while `target` is on screen and the tab
   // is showing. Loops that ran for the whole page kept phones too busy to follow the controls.

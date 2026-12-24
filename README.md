@@ -41,7 +41,7 @@ To add a language, add `i18n/<code>.json` and the code to `LANGUAGES` in
 
 ## Updating the screen captures
 
-In the `mt4-gui` repository:
+In the `mako-gui` repository:
 
 ```sh
 make test
@@ -74,7 +74,7 @@ npm run build
 
 Both the source and the built file are committed, so the site build itself needs only Python.
 
-`site/assets/model/mt4.glb` is the enclosure assembly exported from SolidCraft as GLB (millimetres, Z up,
+`site/assets/model/mako.glb` is the enclosure assembly exported from SolidCraft as GLB (millimetres, Z up,
 front at negative Y). The viewer finds the parts by name: `Frame`, `Backplate`, `Glass`, `LCD`, `Keypad`
 and the screws. The screen, the lights, the light sensor, the USB-C socket and the rear connectors are
 not in the CAD file; `viewer.js` draws them at their positions in the assembly. The camera view for each

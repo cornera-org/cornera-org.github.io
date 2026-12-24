@@ -90,7 +90,7 @@
     "car.p": "The Mako works as both the driver display and the logger. An OBD module plugs into the car's diagnostic port and reads revs, speed, temperatures and throttle from the ECU.",
     "car.alt": "A sports coupé seen from the front right, with numbered sensor positions.",
     "kart.alt": "A racing kart seen from above and in front, with numbered sensor positions.",
-    "s.mt4d": "GPS, motion sensors and battery are built in",
+    "s.makod": "GPS, motion sensors and battery are built in",
     "s.rpm": "Engine revs",
     "s.speed": "Wheel speed",
     "s.susp": "Suspension travel",
