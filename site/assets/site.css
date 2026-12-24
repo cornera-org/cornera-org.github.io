@@ -1211,9 +1211,6 @@ main {
     width: 100%;
     justify-content: space-between;
   }
-  .nav > a:first-child {
-    display: none;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .ticker div {
@@ -1423,7 +1420,8 @@ main {
 }
 .app-shots {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 260px));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 260px);
   justify-content: center;
   gap: clamp(18px, 4vw, 56px);
   margin-top: 56px;
@@ -1448,9 +1446,9 @@ main {
   .app-wide img {
     border-radius: 12px;
   }
-  /* three phone screens side by side would be too small: swipe through them instead */
+  /* phone screens side by side would be too small: swipe through them instead */
   .app-shots {
-    grid-template-columns: repeat(3, 68%);
+    grid-auto-columns: 68%;
     justify-content: start;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -1778,5 +1776,65 @@ main {
   }
   .studio-shot img {
     border-radius: 8px;
+  }
+}
+
+/* ---------- menu: a row of links, folded behind a button on a phone ---------- */
+.nav-links {
+  display: contents;
+}
+.nav-toggle {
+  display: none;
+  padding: 5px 7px;
+  background: none;
+  border: 1px solid var(--rule-dark);
+  color: var(--paper);
+  cursor: pointer;
+}
+.nav-toggle svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+@media (max-width: 640px) {
+  /* only once the script is there to open it; without it the links stay in a row */
+  .has-toggle .wrap {
+    flex-wrap: nowrap;
+  }
+  .has-toggle .nav {
+    width: auto;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  .has-toggle .nav-toggle {
+    display: block;
+  }
+  .has-toggle .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    padding: 6px var(--gutter, 24px) 14px;
+    background: var(--ink);
+    border-bottom: 1px solid var(--rule-dark);
+    font-size: 17px;
+  }
+  .has-toggle.open .nav-links {
+    display: flex;
+  }
+  .has-toggle .nav-links a {
+    padding: 13px 0;
+    border-top: 1px solid var(--rule-dark);
+  }
+  .has-toggle .nav-links a:first-child {
+    border-top: 0;
+  }
+  .has-toggle .nav-links a[aria-current="page"] {
+    box-shadow: none;
+    color: var(--orange);
   }
 }

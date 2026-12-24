@@ -327,6 +327,24 @@
     onScroll();
   }
 
+  // ---------- menu: on a phone the links fold behind a button ----------
+  const header = document.querySelector(".site-header");
+  const toggle = header && header.querySelector(".nav-toggle");
+  if (toggle) {
+    header.classList.add("has-toggle");
+    const setOpen = (open) => {
+      header.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    };
+    toggle.addEventListener("click", () => setOpen(!header.classList.contains("open")));
+    document.addEventListener("click", (e) => {
+      if (!header.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setOpen(false);
+    });
+  }
+
   // ---------- language: remember a choice, and offer the visitor's own language once ----------
   const here = document.documentElement.lang;
   const others = readJson("i18n-suggest");

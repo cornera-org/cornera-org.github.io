@@ -6,13 +6,18 @@
           Cornera
         </a>
         <nav class="nav" aria-label="{{ui.menu}}">
-          <a href="./"{{@nav:index}}>Mako</a>
-          <a href="hardware.html"{{@nav:hardware}}>{{nav.hardware}}</a>
-          <a href="modules.html"{{@nav:modules}}>{{nav.modules}}</a>
-          <a href="studio.html"{{@nav:studio}}>{{nav.studio}}</a>
-          <a href="technology.html"{{@nav:technology}}>{{nav.tech}}</a>
-          <a href="progress.html"{{@nav:progress}}>{{nav.progress}}</a>
+          <div class="nav-links" id="nav-links">
+            <a href="./"{{@nav:index}}>Mako</a>
+            <a href="hardware.html"{{@nav:hardware}}>{{nav.hardware}}</a>
+            <a href="modules.html"{{@nav:modules}}>{{nav.modules}}</a>
+            <a href="studio.html"{{@nav:studio}}>{{nav.studio}}</a>
+            <a href="technology.html"{{@nav:technology}}>{{nav.tech}}</a>
+            <a href="progress.html"{{@nav:progress}}>{{nav.progress}}</a>
+          </div>
           {{@picker}}
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="{{ui.menu}}">
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5.500h14M3 10h14M3 14.500h14" /></svg>
+          </button>
         </nav>
       </div>
       <div class="revbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
