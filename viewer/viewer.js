@@ -53,6 +53,7 @@ const VIEWS = {
 
 export function start(root) {
   const stage = root.querySelector("[data-stage]");
+  const resetBtn = root.querySelector("[data-reset]");
   const buttons = [...root.querySelectorAll("[data-part]")];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -304,7 +305,11 @@ export function start(root) {
   };
   let move = null;
   let selected = null;
+  let moved = false;
   let idle = !reduced;
+  const syncReset = () => {
+    if (resetBtn) resetBtn.hidden = !(selected || moved);
+  };
   function go(name, instant) {
     const to = pose(name);
     if (instant || reduced) {
@@ -336,8 +341,17 @@ export function start(root) {
     selected = selected === name ? null : name;
     idle = false;
     buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.part === selected)));
+    syncReset();
     go(selected || "home");
   }
+  resetBtn?.addEventListener("click", () => {
+    selected = null;
+    moved = false;
+    idle = !reduced;
+    buttons.forEach((b) => b.setAttribute("aria-pressed", "false"));
+    syncReset();
+    go("home");
+  });
   // On a phone the list sits below the model, so bring the model back into view after a pick.
   const showStage = () => {
     const r = stage.getBoundingClientRect();
@@ -380,7 +394,11 @@ export function start(root) {
   canvas.addEventListener("pointerup", (e) => {
     const still = down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6;
     down = null;
-    if (!still) return;
+    if (!still) {
+      moved = true;
+      syncReset();
+      return;
+    }
     const name = pick(e);
     if (name) select(name);
   });

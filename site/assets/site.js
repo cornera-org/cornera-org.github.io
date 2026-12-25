@@ -280,9 +280,12 @@
   const datalog = el("datalog");
   if (datalog) {
     const path = el("track-path"), done = el("track-done"), dot = el("track-dot");
+    const toggleBtn = el("trace-toggle");
     const length = path.getTotalLength();
     const N = 240;
     const series = { rpm: [], gear: [], g: [] };
+    const vals = {};
+    datalog.querySelectorAll("[data-val]").forEach((node) => (vals[node.dataset.val] = node));
     let g = 0;
     for (let i = 0; i < N; i++) {
       const s = sample((i / N) * LOOP);
@@ -292,13 +295,24 @@
       series.g.push(0.5 + g / 2.4);
     }
     const lines = {};
-    datalog.querySelectorAll(".trace svg").forEach((svg) => {
+    const traceSvgs = [...datalog.querySelectorAll(".trace svg")];
+    traceSvgs.forEach((svg) => {
       const values = series[svg.dataset.ch];
       const d = values.map((v, i) => `${i ? "L" : "M"}${((i / (N - 1)) * 600).toFixed(1)} ${(64 - v * 58).toFixed(1)}`).join("");
       svg.querySelector("path").setAttribute("d", d);
       lines[svg.dataset.ch] = svg.querySelector("line");
     });
-    const place = (k) => {
+    let k = 0.62;
+    let paused = reduced;
+    let lastNow = 0;
+    const syncToggle = () => {
+      if (!toggleBtn) return;
+      toggleBtn.textContent = paused ? (T.play || "Play") : (T.pause || "Pause");
+      toggleBtn.setAttribute("aria-pressed", String(paused));
+    };
+    const fmtG = (v) => (v >= 0 ? "+" : "−") + Math.abs(v).toLocaleString(numberLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " g";
+    const place = (pos) => {
+      k = ((pos % 1) + 1) % 1;
       const p = path.getPointAtLength(k * length);
       dot.setAttribute("cx", p.x.toFixed(1));
       dot.setAttribute("cy", p.y.toFixed(1));
@@ -312,11 +326,49 @@
         line.setAttribute("x1", (k * 600).toFixed(1));
         line.setAttribute("x2", (k * 600).toFixed(1));
       });
+      const s = sample(k * LOOP);
+      if (vals.rpm) vals.rpm.textContent = (Math.round(s.rpm / 50) * 50).toLocaleString(numberLocale) + " " + T.rpmUnit;
+      if (vals.gear) vals.gear.textContent = String(s.gear);
+      if (vals.g) vals.g.textContent = fmtG(s.gx);
     };
-    if (reduced) place(0.62);
-    else {
-      animateWhileVisible(datalog, (now) => place(((now / 1000) % LOOP) / LOOP));
-    }
+    const scrub = (svg, clientX) => {
+      const r = svg.getBoundingClientRect();
+      if (!r.width) return;
+      place(Math.min(Math.max((clientX - r.left) / r.width, 0), 0.9999));
+    };
+    traceSvgs.forEach((svg) => {
+      let dragging = false;
+      svg.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        paused = true;
+        lastNow = 0;
+        syncToggle();
+        svg.setPointerCapture?.(e.pointerId);
+        scrub(svg, e.clientX);
+      });
+      svg.addEventListener("pointermove", (e) => {
+        if (dragging) scrub(svg, e.clientX);
+      });
+      svg.addEventListener("pointerup", () => (dragging = false));
+      svg.addEventListener("pointercancel", () => (dragging = false));
+    });
+    toggleBtn?.addEventListener("click", () => {
+      paused = !paused;
+      lastNow = 0;
+      syncToggle();
+    });
+    syncToggle();
+    place(k);
+    animateWhileVisible(datalog, (now) => {
+      if (paused) {
+        lastNow = 0;
+        return;
+      }
+      if (!lastNow) lastNow = now;
+      const dt = Math.min((now - lastNow) / 1000, 0.1);
+      lastNow = now;
+      place(k + dt / LOOP);
+    });
   }
 
   // ---------- rev bar: how far down the page you are, shown the way the device shows revs ----------

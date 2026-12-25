@@ -118,10 +118,13 @@
               </svg>
             </div>
             <div class="traces">
-              <div class="trace"><span>{{sess.ch1}}</span><svg viewBox="0 0 600 70" preserveAspectRatio="none" data-ch="rpm"><path fill="none" stroke="#ff5a1f" stroke-width="2" vector-effect="non-scaling-stroke" /><line y1="0" y2="70" stroke="#f2f2f0" stroke-width="1" vector-effect="non-scaling-stroke" /></svg></div>
-              <div class="trace"><span>{{sess.ch2}}</span><svg viewBox="0 0 600 70" preserveAspectRatio="none" data-ch="gear"><path fill="none" stroke="#f2f2f0" stroke-width="2" vector-effect="non-scaling-stroke" /><line y1="0" y2="70" stroke="#f2f2f0" stroke-width="1" vector-effect="non-scaling-stroke" /></svg></div>
-              <div class="trace"><span>{{sess.ch3}}</span><svg viewBox="0 0 600 70" preserveAspectRatio="none" data-ch="g"><path fill="none" stroke="#20d05a" stroke-width="2" vector-effect="non-scaling-stroke" /><line y1="0" y2="70" stroke="#f2f2f0" stroke-width="1" vector-effect="non-scaling-stroke" /></svg></div>
-              <p class="fineprint">{{sess.note}}</p>
+              <div class="trace"><div class="trace-head"><span>{{sess.ch1}}</span><output data-val="rpm"></output></div><svg viewBox="0 0 600 70" preserveAspectRatio="none" data-ch="rpm"><path fill="none" stroke="#ff5a1f" stroke-width="2" vector-effect="non-scaling-stroke" /><line y1="0" y2="70" stroke="#f2f2f0" stroke-width="1" vector-effect="non-scaling-stroke" /></svg></div>
+              <div class="trace"><div class="trace-head"><span>{{sess.ch2}}</span><output data-val="gear"></output></div><svg viewBox="0 0 600 70" preserveAspectRatio="none" data-ch="gear"><path fill="none" stroke="#f2f2f0" stroke-width="2" vector-effect="non-scaling-stroke" /><line y1="0" y2="70" stroke="#f2f2f0" stroke-width="1" vector-effect="non-scaling-stroke" /></svg></div>
+              <div class="trace"><div class="trace-head"><span>{{sess.ch3}}</span><output data-val="g"></output></div><svg viewBox="0 0 600 70" preserveAspectRatio="none" data-ch="g"><path fill="none" stroke="#20d05a" stroke-width="2" vector-effect="non-scaling-stroke" /><line y1="0" y2="70" stroke="#f2f2f0" stroke-width="1" vector-effect="non-scaling-stroke" /></svg></div>
+              <div class="trace-bar">
+                <button type="button" class="trace-toggle" id="trace-toggle" aria-pressed="false"></button>
+                <p class="fineprint">{{sess.scrub}} · {{sess.note}}</p>
+              </div>
             </div>
           </div>
         </div>
@@ -167,7 +170,7 @@
             <p>{{std.p}}</p>
           </div>
           <a class="studio-shot reveal" href="studio.html">
-            <img src="{{@root}}assets/img/studio/overview.webp" width="1920" height="1200" loading="lazy" alt="{{studio.alt1}}" />
+            <img src="{{@root}}assets/img/studio/{{@studioImg}}overview.webp" width="1920" height="1200" loading="lazy" alt="{{studio.alt1}}" />
           </a>
           <div class="actions studio-get reveal">
             <a class="btn btn-primary" href="studio.html"><span>{{std.b}}</span></a>
@@ -301,9 +304,10 @@
             <article class="card">
               <div class="card-icon dark" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="9" />
-                  <circle cx="12" cy="12" r="2.2" />
-                  <path d="M3.4 10.2 9.9 11.4M20.6 10.2 14.1 11.4M12 14.2V21" />
+                  <path d="M4.6 18.2h14.8a8.5 8.5 0 0 0 2.1-8.5 8.5 8.5 0 0 0-19 0 8.5 8.5 0 0 0 2.1 8.5z" />
+                  <circle cx="12" cy="12" r="1.8" />
+                  <path d="M3.8 11.4h6.4M13.8 11.4h6.4M12 13.8v4.4" />
+                  <path d="M9.6 6.2h.01M12 5.6h.01M14.4 6.2h.01" stroke="#ff5a1f" stroke-width="2" />
                 </svg>
               </div>
               <h3>{{sim.h}}</h3>

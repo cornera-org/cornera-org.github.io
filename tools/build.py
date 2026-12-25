@@ -16,6 +16,7 @@ Page sources are in site/*.html and use these placeholders:
     {{@js}}           JSON of every "js.*" string, for site.js
     {{@suggest}}      JSON of the "view this page in <language>" prompts, for lang.js
     {{@e404}}         JSON of non-English 404 messages, for root 404.html
+    {{@studioImg}}    language subfolder prefix for Studio screenshots ("" or "fr/", ...)
     {{@nav:page}}     ' aria-current="page"' when the page being built is page.html
 
 The build stops if a language lacks a key that a page uses, or holds a key that English lacks.
@@ -64,6 +65,65 @@ def relative(current, target, page):
     return f"{up}{'' if target == 'en' else target + '/'}{slug}" or "./"
 
 
+def strip_tags(text):
+    return html.unescape(re.sub(r"<[^>]+>", "", text))
+
+
+def json_ld(code, page, languages):
+    s = languages[code]["strings"]
+    if page == "index.html":
+        faqs = [
+            {
+                "@type": "Question",
+                "name": strip_tags(s[f"faq.q{i}"]),
+                "acceptedAnswer": {"@type": "Answer", "text": strip_tags(s[f"faq.a{i}"])},
+            }
+            for i in range(1, 10)
+        ]
+        data = {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "Organization",
+                    "name": "Cornera",
+                    "url": f"{SITE_URL}/",
+                    "logo": f"{SITE_URL}/assets/img/app-icon.png",
+                    "email": "support@cornera.net",
+                    "sameAs": ["https://github.com/cornera-org"],
+                },
+                {
+                    "@type": "Product",
+                    "name": "Cornera Mako",
+                    "description": strip_tags(s["home.desc"]),
+                    "image": f"{SITE_URL}/assets/img/og.png",
+                    "brand": {"@type": "Brand", "name": "Cornera"},
+                },
+                {
+                    "@type": "FAQPage",
+                    "mainEntity": faqs,
+                },
+            ],
+        }
+        return f'<script type="application/ld+json">{script_json(data)}</script>'
+    if page == "studio.html":
+        data = {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            "name": "Cornera Studio",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Linux, Windows, macOS, Web",
+            "description": strip_tags(s["studio.desc"]),
+            "url": url(code, "studio.html"),
+            "downloadUrl": "https://github.com/cornera-org/studio/releases",
+            "image": f"{SITE_URL}/assets/img/og-studio.png",
+            "isAccessibleForFree": True,
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+            "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        }
+        return f'<script type="application/ld+json">{script_json(data)}</script>'
+    return ""
+
+
 def head(code, page, languages):
     og_img = "og-studio.png" if page == "studio.html" else "og.png"
     og_alt = languages[code]["strings"]["studio.title" if page == "studio.html" else "home.title"]
@@ -77,6 +137,9 @@ def head(code, page, languages):
     lines.append('<meta property="og:image:width" content="1200" />')
     lines.append('<meta property="og:image:height" content="630" />')
     lines.append(f'<meta property="og:image:alt" content="{html.escape(og_alt, quote=True)}" />')
+    ld = json_ld(code, page, languages)
+    if ld:
+        lines.append(ld)
     return "\n    ".join(lines)
 
 
@@ -134,6 +197,8 @@ def render(source, code, page, languages, partials):
                     if other != "en"
                 }
             )
+        if token == "@studioImg":
+            return "" if code == "en" else f"{code}/"
         if token.startswith("@nav:"):
             return ' aria-current="page"' if page == token[5:] + ".html" else ""
         if token not in strings:
