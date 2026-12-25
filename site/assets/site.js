@@ -264,7 +264,15 @@
     label.textContent = MODES.rpm.label;
     range.value = MODES.rpm.start;
     update();
-    if (!reduced) setInterval(() => paint(performance.now()), 50);
+    let lastLed = 0;
+    if (!reduced) {
+      animateWhileVisible(demo, (now) => {
+        if (now - lastLed >= 50) {
+          lastLed = now;
+          paint(now);
+        }
+      });
+    }
     addEventListener("resize", () => paint(performance.now()));
   }
 
@@ -341,7 +349,10 @@
       if (!header.contains(e.target)) setOpen(false);
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape" && header.classList.contains("open")) {
+        setOpen(false);
+        toggle.focus();
+      }
     });
   }
 
@@ -378,7 +389,7 @@
     const close = document.createElement("button");
     close.type = "button";
     close.textContent = "×";
-    close.setAttribute("aria-label", "×");
+    close.setAttribute("aria-label", T.close || "Close");
     const remember = (value) => {
       try {
         localStorage.setItem("lang", value);
@@ -391,6 +402,46 @@
     });
     bar.append(text, go, close);
     document.body.append(bar);
+  }
+
+  // ---------- Studio screenshot lightbox ----------
+  const lightboxLinks = document.querySelectorAll("a[data-lightbox]");
+  if (lightboxLinks.length && typeof HTMLDialogElement !== "undefined") {
+    let dialog, pic, caption;
+    const ensureDialog = () => {
+      if (dialog) return;
+      dialog = document.createElement("dialog");
+      dialog.className = "lightbox";
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "lightbox-close";
+      closeBtn.textContent = "×";
+      closeBtn.setAttribute("aria-label", T.close || "Close");
+      closeBtn.addEventListener("click", () => dialog.close());
+      const fig = document.createElement("figure");
+      fig.style.margin = "0";
+      pic = document.createElement("img");
+      caption = document.createElement("figcaption");
+      fig.append(pic, caption);
+      dialog.append(closeBtn, fig);
+      dialog.addEventListener("click", (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+      document.body.append(dialog);
+    };
+    lightboxLinks.forEach((a) => {
+      a.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        const thumb = a.querySelector("img");
+        if (!thumb) return;
+        e.preventDefault();
+        ensureDialog();
+        pic.src = a.href;
+        pic.alt = thumb.alt;
+        caption.textContent = thumb.alt;
+        dialog.showModal();
+      });
+    });
   }
 
   // ---------- reveal on scroll ----------

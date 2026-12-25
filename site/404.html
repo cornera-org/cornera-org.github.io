@@ -15,11 +15,31 @@
       <section class="page-head" style="min-height: 100vh">
         <div class="wrap">
           <span class="eyebrow">404</span>
-          <h1>{{e404.h}}</h1>
-          <p>{{e404.p}}</p>
-          <div class="actions"><a class="btn btn-primary" href="/"><span>{{e404.b}}</span></a></div>
+          <h1 id="e404-h">{{e404.h}}</h1>
+          <p id="e404-p">{{e404.p}}</p>
+          <div class="actions"><a class="btn btn-primary" id="e404-b" href="/"><span>{{e404.b}}</span></a></div>
         </div>
       </section>
     </main>
+    <script type="application/json" id="i18n-404">{{@e404}}</script>
+    <script>
+      (() => {
+        try {
+          const map = JSON.parse(document.getElementById("i18n-404").textContent);
+          const fromPath = location.pathname.match(/^\/(fr|de|it|es)(?:\/|$)/);
+          let stored = null;
+          try { stored = localStorage.getItem("lang"); } catch {}
+          const nav = (navigator.languages || [navigator.language || ""]).map((l) => l.slice(0, 2).toLowerCase());
+          const code = (fromPath && fromPath[1]) || (stored && map[stored] ? stored : nav.find((l) => l === "en" || map[l]));
+          const entry = code && map[code];
+          if (!entry) return;
+          document.documentElement.lang = code;
+          document.getElementById("e404-h").textContent = entry.h;
+          document.getElementById("e404-p").textContent = entry.p;
+          document.querySelector("#e404-b span").textContent = entry.b;
+          document.getElementById("e404-b").href = "/" + code + "/";
+        } catch {}
+      })();
+    </script>
   </body>
 </html>

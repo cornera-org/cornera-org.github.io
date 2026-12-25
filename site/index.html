@@ -130,7 +130,10 @@
       <section class="session appview" id="app">
         <div class="wrap">
           <div class="section-head reveal">
-            <span class="eyebrow">{{appv.eyebrow}}</span>
+            <div class="app-head-row">
+              <img class="app-badge" src="{{@root}}assets/img/app-icon.png" width="56" height="56" alt="" loading="lazy" />
+              <span class="eyebrow">{{appv.eyebrow}}</span>
+            </div>
             <h2>{{appv.h}}</h2>
             <p>{{appv.p}}</p>
           </div>
@@ -147,6 +150,11 @@
               <figcaption>{{appv.c3}}</figcaption>
             </figure>
           </div>
+          <ul class="app-points reveal">
+            <li>{{app.li1}}</li>
+            <li>{{app.li2}}</li>
+            <li>{{app.li3}}</li>
+          </ul>
           <p class="app-note">{{appv.note}}</p>
         </div>
       </section>
@@ -276,14 +284,19 @@
           </div>
           <div class="cards reveal">
             <article class="card">
-              <img class="card-icon" src="{{@root}}assets/img/app-icon.png" width="72" height="72" alt="" />
-              <h3>{{app.h}}</h3>
-              <p>{{app.p}}</p>
+              <div class="card-icon dark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
+                </svg>
+              </div>
+              <h3>{{oss.h}}</h3>
+              <p>{{oss.p}}</p>
               <ul>
-                <li>{{app.li1}}</li>
-                <li>{{app.li2}}</li>
-                <li>{{app.li3}}</li>
+                <li>{{oss.li1}}</li>
+                <li>{{oss.li2}}</li>
+                <li>{{oss.li3}}</li>
               </ul>
+              <a class="card-link" href="https://github.com/cornera-org">{{oss.link}} →</a>
             </article>
             <article class="card">
               <div class="card-icon dark" aria-hidden="true">

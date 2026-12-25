@@ -26,9 +26,7 @@
   --paper: #f2f2f0;
   --white: #ffffff;
   --orange: #ff5a1f;
-  --orange-deep: #d9430c;
-  --green: #0b7f35;
-  --red: #d0021b;
+  --orange-deep: #c43a08;
   --muted-dark: #9a9aa0;
   --muted-light: #5b5b60;
   --rule-dark: rgba(255, 255, 255, 0.12);
@@ -887,6 +885,9 @@ section {
   .status-chip i {
     animation: none;
   }
+  .ready .stage canvas {
+    animation: none;
+  }
 }
 
 /* ---------- additions: navigation, language menu, rev bar ---------- */
@@ -1039,7 +1040,7 @@ main {
   counter-increment: sec;
 }
 .section-head::before {
-  content: "0" counter(sec);
+  content: counter(sec, decimal-leading-zero);
   position: absolute;
   right: 100%;
   top: -0.1em;
@@ -1197,7 +1198,7 @@ main {
     font-size: 14px;
   }
 }
-@media (max-width: 640px) {
+@media (max-width: 860px) {
   .site-header .wrap {
     height: auto;
     padding: 10px 0;
@@ -1667,7 +1668,7 @@ main {
     gap: 0 28px;
   }
 }
-@media (max-width: 640px) {
+@media (max-width: 860px) {
   .nav {
     gap: 12px;
     font-size: 13px;
@@ -1798,9 +1799,11 @@ main {
   stroke-width: 1.8;
   stroke-linecap: round;
 }
-@media (max-width: 640px) {
+@media (max-width: 860px) {
   /* only once the script is there to open it; without it the links stay in a row */
   .has-toggle .wrap {
+    height: 64px;
+    padding: 0;
     flex-wrap: nowrap;
   }
   .has-toggle .nav {
@@ -1847,4 +1850,147 @@ main {
 .white .btn-ghost:hover,
 .light .btn-ghost:hover {
   border-color: var(--ink);
+}
+
+/* ---------- 3D canvas fade-in ---------- */
+@keyframes stage-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.ready .stage canvas {
+  animation: stage-in 0.35s ease;
+}
+
+/* ---------- links in prose ---------- */
+.faq p a,
+.fineprint a {
+  font-weight: 600;
+  text-underline-offset: 2px;
+}
+
+/* ---------- app section icon and highlights ---------- */
+.app-head-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.app-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 13px;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.7);
+  flex-shrink: 0;
+}
+.app-points {
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 28px;
+}
+.app-points li {
+  border-top: 3px solid var(--orange);
+  padding-top: 14px;
+  font-size: 16px;
+  color: #c9c9cc;
+}
+@media (max-width: 720px) {
+  .app-points {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 36px;
+  }
+}
+
+/* ---------- companion card link ---------- */
+.card-link {
+  display: inline-block;
+  margin-top: 20px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--orange-deep);
+  text-decoration: none;
+}
+.card-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Studio screenshot lightbox ---------- */
+a[data-lightbox] {
+  cursor: zoom-in;
+}
+a[data-lightbox] img {
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+a[data-lightbox]:hover img {
+  border-color: var(--orange);
+}
+dialog.lightbox {
+  max-width: 96vw;
+  max-height: 94vh;
+  padding: 50px 18px 16px;
+  margin: auto;
+  border: 1px solid var(--rule-dark);
+  border-radius: 14px;
+  background: var(--ink-2);
+  color: var(--paper);
+  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.78);
+}
+dialog.lightbox::backdrop {
+  background: rgba(6, 6, 8, 0.86);
+  backdrop-filter: blur(4px);
+}
+dialog.lightbox img {
+  display: block;
+  max-width: calc(94vw - 36px);
+  max-height: calc(88vh - 96px);
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+  border: 1px solid var(--rule-dark);
+}
+dialog.lightbox figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #c9c9cc;
+  text-align: center;
+  max-width: 72ch;
+  margin-inline: auto;
+}
+dialog.lightbox .lightbox-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--rule-dark);
+  border-radius: 50%;
+  background: var(--ink-3);
+  color: var(--paper);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+dialog.lightbox .lightbox-close:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+@media (max-width: 640px) {
+  dialog.lightbox {
+    padding: 46px 12px 12px;
+  }
+  dialog.lightbox img {
+    max-width: calc(96vw - 24px);
+    max-height: calc(86vh - 92px);
+  }
 }

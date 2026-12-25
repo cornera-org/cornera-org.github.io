@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://cornera.net/sitemap.xml

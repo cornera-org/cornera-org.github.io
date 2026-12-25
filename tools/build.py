@@ -15,6 +15,7 @@ Page sources are in site/*.html and use these placeholders:
     {{@picker}}       the language menu
     {{@js}}           JSON of every "js.*" string, for site.js
     {{@suggest}}      JSON of the "view this page in <language>" prompts, for lang.js
+    {{@e404}}         JSON of non-English 404 messages, for root 404.html
     {{@nav:page}}     ' aria-current="page"' when the page being built is page.html
 
 The build stops if a language lacks a key that a page uses, or holds a key that English lacks.
@@ -64,12 +65,18 @@ def relative(current, target, page):
 
 
 def head(code, page, languages):
+    og_img = "og-studio.png" if page == "studio.html" else "og.png"
+    og_alt = languages[code]["strings"]["studio.title" if page == "studio.html" else "home.title"]
     lines = [f'<link rel="canonical" href="{url(code, page)}" />']
     for other, data in languages.items():
         lines.append(f'<link rel="alternate" hreflang="{data["meta"]["htmlLang"]}" href="{url(other, page)}" />')
     lines.append(f'<link rel="alternate" hreflang="x-default" href="{url("en", page)}" />')
     lines.append(f'<meta property="og:url" content="{url(code, page)}" />')
     lines.append(f'<meta property="og:locale" content="{languages[code]["meta"]["ogLocale"]}" />')
+    lines.append(f'<meta property="og:image" content="{SITE_URL}/assets/img/{og_img}" />')
+    lines.append('<meta property="og:image:width" content="1200" />')
+    lines.append('<meta property="og:image:height" content="630" />')
+    lines.append(f'<meta property="og:image:alt" content="{html.escape(og_alt, quote=True)}" />')
     return "\n    ".join(lines)
 
 
@@ -119,6 +126,14 @@ def render(source, code, page, languages, partials):
                     if other != code
                 }
             )
+        if token == "@e404":
+            return script_json(
+                {
+                    other: {"h": data["strings"]["e404.h"], "p": data["strings"]["e404.p"], "b": data["strings"]["e404.b"]}
+                    for other, data in languages.items()
+                    if other != "en"
+                }
+            )
         if token.startswith("@nav:"):
             return ' aria-current="page"' if page == token[5:] + ".html" else ""
         if token not in strings:
@@ -140,13 +155,17 @@ def build(output):
     (output / ".nojekyll").write_text("")
 
     used = set()
+    written = 0
     for page in pages:
         source = (site / page).read_text(encoding="utf-8")
-        for code in languages:
+        # GitHub Pages only serves the root /404.html, so localize it client-side.
+        targets = ("en",) if page == "404.html" else languages
+        for code in targets:
             target = output / page if code == "en" else output / code / page
             target.parent.mkdir(parents=True, exist_ok=True)
             text = render(source, code, page, languages, partials)
             target.write_text(text, encoding="utf-8")
+            written += 1
         used.update(t.strip() for t in PLACEHOLDER.findall(source))
     for partial in partials.values():
         used.update(t.strip() for t in PLACEHOLDER.findall(partial))
@@ -162,7 +181,7 @@ def build(output):
     (output / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{entries}</urlset>\n'
     )
-    return len(pages) * len(languages)
+    return written
 
 
 def main():
