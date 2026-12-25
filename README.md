@@ -22,9 +22,9 @@ it on every push to `main` and publishes `_site/`.
   drawings of the Mako front (inline SVG in millimetres, from the enclosure
   drawings).
 - `i18n/<lang>.json`: the text. `en.json` is the reference.
-- `site/assets/site.css`, `site/assets/site.js`: styles, the simulated lap on
-  the hero device, the LED bar demo and the session illustration. The LED
-  rules match the device's logger.
+- `site/assets/site.css`, `site/assets/site.js`, `site/assets/lap-data.js`: styles, the simulated lap on
+  the hero device, the LED bar demo and the session section (driven by anonymous real lap data from
+  Le Mans Bugatti in `lap-data.js`). The LED rules match the device's logger.
 - `site/assets/img/screens/`: captures of the real interface, 800 × 480.
 - `tools/build.py`: writes English at the root and each other language under
   `/<lang>/`, with the language menu, `hreflang` links and `sitemap.xml`. Its

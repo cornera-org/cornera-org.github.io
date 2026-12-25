@@ -1178,8 +1178,40 @@ main {
   padding: 34px;
 }
 .track svg {
+  display: block;
   width: 100%;
+  max-width: 320px;
   height: auto;
+  margin-inline: auto;
+  cursor: pointer;
+  touch-action: none;
+}
+.track-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 12px;
+  max-width: 320px;
+  margin: 10px auto 0;
+  font-variant-numeric: tabular-nums;
+}
+.track-name {
+  font: 700 12px var(--display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-dark);
+  white-space: nowrap;
+}
+.track-live {
+  font-family: "Open Sans Condensed", var(--body);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--muted-dark);
+  white-space: nowrap;
+}
+.track-live output {
+  color: var(--paper);
 }
 .traces {
   display: grid;
@@ -2180,6 +2212,12 @@ dialog.lightbox .lightbox-close:hover {
 .trace svg {
   cursor: ew-resize;
   touch-action: none;
+}
+.trace-zero {
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  vector-effect: non-scaling-stroke;
 }
 .trace-bar {
   display: flex;

@@ -279,30 +279,25 @@
   // ---------- session illustration: a marker round the circuit and three traces ----------
   const datalog = el("datalog");
   if (datalog) {
+    const trackSvg = el("track-svg");
     const path = el("track-path"), done = el("track-done"), dot = el("track-dot");
     const toggleBtn = el("trace-toggle");
-    const length = path.getTotalLength();
-    const N = 240;
-    const series = { rpm: [], gear: [], g: [] };
+    const lap = window.MAKO_LAP;
     const vals = {};
     datalog.querySelectorAll("[data-val]").forEach((node) => (vals[node.dataset.val] = node));
-    let g = 0;
-    for (let i = 0; i < N; i++) {
-      const s = sample((i / N) * LOOP);
-      g += (s.gx - g) * 0.35;
-      series.rpm.push((s.rpm - 6000) / 8000);
-      series.gear.push((s.gear - 1.5) / 4);
-      series.g.push(0.5 + g / 2.4);
-    }
     const lines = {};
     const traceSvgs = [...datalog.querySelectorAll(".trace svg")];
-    traceSvgs.forEach((svg) => {
-      const values = series[svg.dataset.ch];
-      const d = values.map((v, i) => `${i ? "L" : "M"}${((i / (N - 1)) * 600).toFixed(1)} ${(64 - v * 58).toFixed(1)}`).join("");
-      svg.querySelector("path").setAttribute("d", d);
-      lines[svg.dataset.ch] = svg.querySelector("line");
-    });
-    let k = 0.62;
+    const fmtG = (v) => (v >= 0 ? "+" : "−") + Math.abs(v).toLocaleString(numberLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " g";
+    const fmtTime = (sec) => {
+      const m = Math.floor(sec / 60);
+      const s = sec - m * 60;
+      const whole = Math.floor(s);
+      const tenths = Math.floor((s - whole) * 10);
+      return `${m}:${String(whole).padStart(2, "0")}.${tenths}`;
+    };
+    const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
+
+    let k = lap ? 0.65 : 0.62;
     let paused = reduced;
     let lastNow = 0;
     const syncToggle = () => {
@@ -310,27 +305,151 @@
       toggleBtn.textContent = paused ? (T.play || "Play") : (T.pause || "Pause");
       toggleBtn.setAttribute("aria-pressed", String(paused));
     };
-    const fmtG = (v) => (v >= 0 ? "+" : "−") + Math.abs(v).toLocaleString(numberLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " g";
-    const place = (pos) => {
-      k = ((pos % 1) + 1) % 1;
-      const p = path.getPointAtLength(k * length);
-      dot.setAttribute("cx", p.x.toFixed(1));
-      dot.setAttribute("cy", p.y.toFixed(1));
-      let d = "";
-      for (let i = 0; i <= 60; i++) {
-        const q = path.getPointAtLength(((k * i) / 60) * length);
-        d += `${i ? "L" : "M"}${q.x.toFixed(1)} ${q.y.toFixed(1)}`;
+
+    let place;
+    let lapDur;
+    let playSpeed = 1;
+
+    if (lap && lap.x?.length) {
+      const N = lap.x.length;
+      const xs = lap.x.map((v) => v / 10);
+      const ys = lap.y.map((v) => v / 10);
+      const coords = xs.map((x, i) => `${x.toFixed(1)} ${ys[i].toFixed(1)}`);
+      const rpms = lap.rpm.map((v) => v * 10);
+      const gears = [...lap.gear].map((ch) => Number(ch));
+      const gs = lap.g.map((v) => v / 100);
+      const spds = lap.spd;
+      lapDur = lap.dur;
+      playSpeed = 4;
+
+      const xAt = (i) => ((i / N) * 600).toFixed(1);
+      const yRpm = (v) => (64 - clamp((v - 5500) / 8500, 0, 1) * 58).toFixed(1);
+      const yGear = (v) => (62 - ((clamp(v, 1, 6) - 1) / 5) * 54).toFixed(1);
+      const yG = (v) => (35 - clamp(v / 1.4, -1, 1) * 29).toFixed(1);
+
+      const gearParts = [`M0.0 ${yGear(gears[0])}`];
+      for (let i = 1; i < N; i++) {
+        if (gears[i] !== gears[i - 1]) {
+          gearParts.push(`H${xAt(i)}V${yGear(gears[i])}`);
+        }
       }
-      done.setAttribute("d", d);
-      Object.values(lines).forEach((line) => {
-        line.setAttribute("x1", (k * 600).toFixed(1));
-        line.setAttribute("x2", (k * 600).toFixed(1));
+      gearParts.push("H600.0");
+
+      const pathData = {
+        rpm: rpms.map((v, i) => `${i ? "L" : "M"}${((i / (N - 1)) * 600).toFixed(1)} ${yRpm(v)}`).join(""),
+        gear: gearParts.join(""),
+        g: gs.map((v, i) => `${i ? "L" : "M"}${((i / (N - 1)) * 600).toFixed(1)} ${yG(v)}`).join(""),
+      };
+
+      traceSvgs.forEach((svg) => {
+        svg.querySelector("path").setAttribute("d", pathData[svg.dataset.ch]);
+        lines[svg.dataset.ch] = svg.querySelector("line.trace-cursor") || svg.querySelector("line");
       });
-      const s = sample(k * LOOP);
-      if (vals.rpm) vals.rpm.textContent = (Math.round(s.rpm / 50) * 50).toLocaleString(numberLocale) + " " + T.rpmUnit;
-      if (vals.gear) vals.gear.textContent = String(s.gear);
-      if (vals.g) vals.g.textContent = fmtG(s.gx);
-    };
+
+      place = (pos) => {
+        k = ((pos % 1) + 1) % 1;
+        const fi = k * N;
+        const i0 = Math.floor(fi) % N;
+        const i1 = (i0 + 1) % N;
+        const f = fi - Math.floor(fi);
+        const px = xs[i0] + (xs[i1] - xs[i0]) * f;
+        const py = ys[i0] + (ys[i1] - ys[i0]) * f;
+        dot.setAttribute("cx", px.toFixed(1));
+        dot.setAttribute("cy", py.toFixed(1));
+        done.setAttribute("d", `M${coords.slice(0, i0 + 1).join("L")}L${px.toFixed(1)} ${py.toFixed(1)}`);
+        const cx = (k * 600).toFixed(1);
+        Object.values(lines).forEach((line) => {
+          line.setAttribute("x1", cx);
+          line.setAttribute("x2", cx);
+        });
+        const rpm = rpms[i0] + (rpms[i1] - rpms[i0]) * f;
+        const g = gs[i0] + (gs[i1] - gs[i0]) * f;
+        const spd = spds[i0] + (spds[i1] - spds[i0]) * f;
+        if (vals.rpm) vals.rpm.textContent = (Math.round(rpm / 50) * 50).toLocaleString(numberLocale) + " " + T.rpmUnit;
+        if (vals.gear) vals.gear.textContent = String(gears[i0]);
+        if (vals.g) vals.g.textContent = fmtG(g);
+        if (vals.speed) vals.speed.textContent = Math.round(spd).toLocaleString(numberLocale) + " km/h";
+        if (vals.time) vals.time.textContent = fmtTime(k * lapDur);
+      };
+
+      if (trackSvg) {
+        const scrubTrack = (e) => {
+          const ctm = trackSvg.getScreenCTM?.();
+          if (!ctm) return;
+          const pt = trackSvg.createSVGPoint();
+          pt.x = e.clientX;
+          pt.y = e.clientY;
+          const local = pt.matrixTransform(ctm.inverse());
+          let bestIdx = -1, bestD2 = 28 * 28;
+          for (let i = 0; i < N; i++) {
+            const dx = local.x - xs[i];
+            const dy = local.y - ys[i];
+            const d2 = dx * dx + dy * dy;
+            if (d2 < bestD2) {
+              bestD2 = d2;
+              bestIdx = i;
+            }
+          }
+          if (bestIdx >= 0) {
+            paused = true;
+            lastNow = 0;
+            syncToggle();
+            place(bestIdx / N);
+          }
+        };
+        let draggingTrack = false;
+        trackSvg.addEventListener("pointerdown", (e) => {
+          draggingTrack = true;
+          trackSvg.setPointerCapture?.(e.pointerId);
+          scrubTrack(e);
+        });
+        trackSvg.addEventListener("pointermove", (e) => {
+          if (draggingTrack) scrubTrack(e);
+        });
+        trackSvg.addEventListener("pointerup", () => (draggingTrack = false));
+        trackSvg.addEventListener("pointercancel", () => (draggingTrack = false));
+      }
+    } else {
+      const length = path.getTotalLength();
+      const N = 240;
+      const series = { rpm: [], gear: [], g: [] };
+      lapDur = LOOP;
+      let g = 0;
+      for (let i = 0; i < N; i++) {
+        const s = sample((i / N) * LOOP);
+        g += (s.gx - g) * 0.35;
+        series.rpm.push((s.rpm - 6000) / 8000);
+        series.gear.push((s.gear - 1.5) / 4);
+        series.g.push(0.5 + g / 2.4);
+      }
+      traceSvgs.forEach((svg) => {
+        const values = series[svg.dataset.ch];
+        const d = values.map((v, i) => `${i ? "L" : "M"}${((i / (N - 1)) * 600).toFixed(1)} ${(64 - v * 58).toFixed(1)}`).join("");
+        svg.querySelector("path").setAttribute("d", d);
+        lines[svg.dataset.ch] = svg.querySelector("line.trace-cursor") || svg.querySelector("line");
+      });
+      place = (pos) => {
+        k = ((pos % 1) + 1) % 1;
+        const p = path.getPointAtLength(k * length);
+        dot.setAttribute("cx", p.x.toFixed(1));
+        dot.setAttribute("cy", p.y.toFixed(1));
+        let d = "";
+        for (let i = 0; i <= 60; i++) {
+          const q = path.getPointAtLength(((k * i) / 60) * length);
+          d += `${i ? "L" : "M"}${q.x.toFixed(1)} ${q.y.toFixed(1)}`;
+        }
+        done.setAttribute("d", d);
+        Object.values(lines).forEach((line) => {
+          line.setAttribute("x1", (k * 600).toFixed(1));
+          line.setAttribute("x2", (k * 600).toFixed(1));
+        });
+        const s = sample(k * LOOP);
+        if (vals.rpm) vals.rpm.textContent = (Math.round(s.rpm / 50) * 50).toLocaleString(numberLocale) + " " + T.rpmUnit;
+        if (vals.gear) vals.gear.textContent = String(s.gear);
+        if (vals.g) vals.g.textContent = fmtG(s.gx);
+      };
+    }
+
     const scrub = (svg, clientX) => {
       const r = svg.getBoundingClientRect();
       if (!r.width) return;
@@ -367,7 +486,7 @@
       if (!lastNow) lastNow = now;
       const dt = Math.min((now - lastNow) / 1000, 0.1);
       lastNow = now;
-      place(k + dt / LOOP);
+      place(k + (dt * playSpeed) / lapDur);
     });
   }
 
