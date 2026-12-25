@@ -45,7 +45,7 @@
     "disp.p2h": "Selección clara",
     "disp.p2": "El elemento seleccionado se muestra en negro sólido, así ves qué está seleccionado sin tener que fijarte en la pantalla.",
     "disp.p3h": "Botones de verdad",
-    "disp.p3": "Cuatro teclas físicas quedan justo debajo de sus etiquetas en pantalla, así que las encuentras al tacto.",
+    "disp.p3": "Cuatro teclas físicas quedan justo debajo de sus etiquetas en pantalla, así que las encuentras al tacto. En pista las etiquetas se recogen hasta que pulsas una tecla.",
     "disp.s1h": "Panel de vuelta",
     "disp.s1": "Muestra el tiempo de vuelta, el delta, la mejor vuelta, el número de vueltas, la marcha y las fuerzas g.",
     "disp.s1alt": "El panel de vuelta antes de una tanda: tiempo de vuelta, delta, mejor vuelta, vueltas, marcha y un indicador de fuerzas g.",

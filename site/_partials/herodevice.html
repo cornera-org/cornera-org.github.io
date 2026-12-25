@@ -12,7 +12,10 @@
                 <circle cx="8" cy="51" r="1.875" />
               </g>
               <!-- The lap dashboard, redrawn to the 800 x 480 layout of the device interface. -->
-              <svg x="15.5" y="8" width="87" height="52.5" viewBox="0 0 800 480" preserveAspectRatio="none">
+              <svg x="15.5" y="8" width="87" height="52.5" viewBox="0 0 800 480" preserveAspectRatio="none" overflow="hidden">
+                <defs>
+                  <clipPath id="hero-screen-clip"><rect width="800" height="480" /></clipPath>
+                </defs>
                 <rect width="800" height="480" fill="#fff" />
                 <rect width="800" height="36" />
                 <text x="16" y="25" fill="#fff" font-family="Open Sans, sans-serif" font-weight="700" font-size="20" id="d-clock">14:32:08</text>
@@ -23,50 +26,64 @@
                   <rect x="428" y="15" width="7" height="7" rx="3.5" />
                   <path d="M620.5 9.5 603.5 16.6l7.6 2.3 2.3 7.6z" />
                 </g>
-                <rect x="628" y="36" width="2" height="396" />
-                <rect y="236" width="800" height="2" />
-                <rect y="336" width="628" height="2" />
-                <rect x="313" y="338" width="2" height="94" />
+                <rect x="628" y="36" width="2" height="444" />
+                <rect y="246" width="800" height="2" />
+                <rect y="352" width="628" height="2" />
+                <rect x="313" y="354" width="2" height="126" />
                 <g font-family="Open Sans, sans-serif" font-weight="700" font-size="16" letter-spacing="1">
                   <text x="20" y="64">LAP TIME</text>
                   <text x="646" y="64">GEAR</text>
-                  <text x="20" y="364">BEST</text>
-                  <text x="334" y="364">LAPS</text>
-                  <text x="646" y="264">G</text>
+                  <text x="20" y="378">BEST</text>
+                  <text x="334" y="378">LAPS</text>
+                  <text x="646" y="274">G</text>
                 </g>
                 <g font-family="Open Sans Condensed, Arial Narrow, sans-serif" font-weight="700">
-                  <text x="16" y="208" font-size="156" id="d-lap">1:02.418</text>
-                  <text x="714" y="208" font-size="170" text-anchor="middle" id="d-gear">4</text>
-                  <text x="19" y="414" font-size="50" id="d-best">1:42.386</text>
-                  <text x="333" y="414" font-size="50" id="d-laps">6</text>
+                  <text x="16" y="214" font-size="156" id="d-lap">1:02.418</text>
+                  <text x="714" y="214" font-size="170" text-anchor="middle" id="d-gear">4</text>
+                  <text x="19" y="430" font-size="50" id="d-best">1:42.386</text>
+                  <text x="333" y="430" font-size="50" id="d-laps">6</text>
                 </g>
-                <rect y="238" width="628" height="98" fill="#0b7f35" />
-                <text x="20" y="282" fill="#fff" font-family="Open Sans, sans-serif" font-weight="700" font-size="16" letter-spacing="1">DELTA</text>
-                <text x="20" y="308" fill="#fff" font-family="Open Sans, sans-serif" font-size="20">vs best lap</text>
-                <text x="608" y="318" fill="#fff" font-family="Open Sans Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="88" text-anchor="end" id="d-delta">−0.24</text>
+                <rect y="248" width="628" height="104" fill="#0b7f35" />
+                <text x="20" y="294" fill="#fff" font-family="Open Sans, sans-serif" font-weight="700" font-size="16" letter-spacing="1">DELTA</text>
+                <text x="20" y="322" fill="#fff" font-family="Open Sans, sans-serif" font-size="20">vs best lap</text>
+                <text x="608" y="332" fill="#fff" font-family="Open Sans Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="88" text-anchor="end" id="d-delta">−0.24</text>
                 <g fill="none" stroke="#000" stroke-width="2">
-                  <circle cx="715" cy="337" r="71" />
-                  <circle cx="715" cy="337" r="47" stroke-width="1" />
-                  <circle cx="715" cy="337" r="24" stroke-width="1" />
-                  <path d="M644 337h142M715 266v142" stroke-width="1" />
+                  <circle cx="715" cy="353" r="71" />
+                  <circle cx="715" cy="353" r="47" stroke-width="1" />
+                  <circle cx="715" cy="353" r="24" stroke-width="1" />
+                  <path d="M644 353h142M715 282v142" stroke-width="1" />
                 </g>
-                <circle cx="715" cy="337" r="8" fill="#d0021b" id="d-g" />
-                <rect y="432" width="800" height="48" />
-                <g fill="#fff">
-                  <rect x="4" y="440" width="82" height="32" rx="6" />
-                  <rect x="134" y="440" width="82" height="32" rx="6" />
-                  <rect x="584" y="440" width="82" height="32" rx="6" />
-                  <rect x="714" y="440" width="82" height="32" rx="6" />
+                <circle cx="715" cy="353" r="8" fill="#d0021b" id="d-g" />
+                <g clip-path="url(#hero-screen-clip)">
+                  <g fill="#fff">
+                    <rect x="-2" y="440" width="104" height="48" rx="10" />
+                    <rect x="127" y="440" width="104" height="48" rx="10" />
+                    <rect x="569" y="440" width="104" height="48" rx="10" />
+                    <rect x="698" y="440" width="104" height="48" rx="10" />
+                  </g>
+                  <g fill="#000">
+                    <rect x="0" y="442" width="100" height="46" rx="8" />
+                    <rect x="129" y="442" width="100" height="46" rx="8" />
+                    <rect x="571" y="442" width="100" height="46" rx="8" />
+                    <rect x="700" y="442" width="100" height="46" rx="8" />
+                  </g>
                 </g>
-                <g fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M49 449l-7 7 7 7" />
-                  <path d="M171 449l7 7-7 7" />
-                  <path d="M760 449.5a7.5 7.5 0 1 0 1.5 11.5M758 446.5l3.5 3.5-4.5 2" />
+                <g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M25 455l-6 6 6 6" />
+                  <path d="M201 455l6 6-6 6" />
                 </g>
-                <g transform="translate(625 456)">
-                  <circle r="7.2" fill="none" stroke="#000" stroke-width="4.2" stroke-dasharray="3.4 2.25" />
-                  <circle r="5.4" />
-                  <circle r="2.4" fill="#fff" />
+                <g transform="translate(590 461)">
+                  <circle r="5.2" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2.4 1.68" />
+                  <circle r="3.8" fill="#fff" />
+                  <circle r="1.7" fill="#000" />
+                </g>
+                <path d="M724 468v-14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+                <path d="M724 454h10l-2.5 4 2.5 4h-10z" fill="#fff" />
+                <g fill="#fff" font-family="Open Sans, sans-serif" font-weight="700" font-size="16">
+                  <text x="32" y="467">PREV</text>
+                  <text x="150" y="467">NEXT</text>
+                  <text x="603" y="467">MENU</text>
+                  <text x="739" y="467">SESS</text>
                 </g>
               </svg>
               <use href="#mako-sheen" width="118" height="76" style="pointer-events: none" />

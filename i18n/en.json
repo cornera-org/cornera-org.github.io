@@ -45,7 +45,7 @@
     "disp.p2h": "Clear selection",
     "disp.p2": "The selected item is shown in solid black, so you can see what is selected without studying the screen.",
     "disp.p3h": "Real buttons",
-    "disp.p3": "Four physical keys sit under their labels on the screen, so you can find them by feel.",
+    "disp.p3": "Four physical keys sit under their labels on the screen, so you can find them by feel. On the track, the labels tuck away until you press a key.",
     "disp.s1h": "Lap dashboard",
     "disp.s1": "Shows lap time, delta, best lap, lap count, gear and g-force.",
     "disp.s1alt": "The lap dashboard before a session: lap time, delta, best lap, laps, gear and a g-force gauge.",

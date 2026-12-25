@@ -152,7 +152,7 @@
       gx += (s.gx - gx) * 0.08;
       gy += (s.gy - gy) * 0.08;
       dG.setAttribute("cx", (715 + gy * 47).toFixed(1));
-      dG.setAttribute("cy", (337 + gx * 47).toFixed(1));
+      dG.setAttribute("cy", (353 + gx * 47).toFixed(1));
       if (now - lastText > 45) {
         lastText = now;
         dLap.textContent = fmtLap(total % LAP_MS);

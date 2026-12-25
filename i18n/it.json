@@ -45,7 +45,7 @@
     "disp.p2h": "Selezione chiara",
     "disp.p2": "La voce selezionata diventa nera piena, così vedi subito cosa è selezionato senza studiare lo schermo.",
     "disp.p3h": "Tasti veri",
-    "disp.p3": "Quattro tasti fisici si trovano sotto le rispettive etichette sullo schermo, così li trovi al tatto.",
+    "disp.p3": "Quattro tasti fisici si trovano sotto le rispettive etichette sullo schermo, così li trovi al tatto. In pista le etichette si ritraggono finché non premi un tasto.",
     "disp.s1h": "Schermata giro",
     "disp.s1": "Mostra tempo sul giro, delta, miglior giro, numero di giri, marcia e forza g.",
     "disp.s1alt": "La schermata giro prima di una sessione: tempo sul giro, delta, miglior giro, giri, marcia e indicatore delle forze g.",

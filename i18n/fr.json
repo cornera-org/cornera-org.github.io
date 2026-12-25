@@ -45,7 +45,7 @@
     "disp.p2h": "Une sélection nette",
     "disp.p2": "L’élément sélectionné passe en noir plein : vous voyez ce qui est sélectionné sans avoir à scruter l’écran.",
     "disp.p3h": "De vrais boutons",
-    "disp.p3": "Quatre touches physiques sont placées sous leurs libellés à l’écran : vous les trouvez au toucher.",
+    "disp.p3": "Quatre touches physiques sont placées sous leurs libellés à l’écran : vous les trouvez au toucher. En piste, les libellés s’effacent jusqu’à ce que vous appuyiez sur une touche.",
     "disp.s1h": "Tableau de bord",
     "disp.s1": "Affiche le temps au tour, l’écart, le meilleur tour, le nombre de tours, le rapport et les g.",
     "disp.s1alt": "Le tableau de bord avant une session : temps au tour, écart, meilleur tour, tours, rapport et un indicateur de force g.",
