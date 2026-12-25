@@ -1838,3 +1838,13 @@ main {
     color: var(--orange);
   }
 }
+
+.white .btn-ghost,
+.light .btn-ghost {
+  border-color: var(--rule-light);
+  color: var(--ink);
+}
+.white .btn-ghost:hover,
+.light .btn-ghost:hover {
+  border-color: var(--ink);
+}
