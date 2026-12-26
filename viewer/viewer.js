@@ -164,73 +164,25 @@ export function start(root) {
     ctx.beginPath();
     ctx.arc(715 + s.gy * 47, 353 + s.gx * 47, 8, 0, 7);
     ctx.fill();
-    // Bezel-rising softkey tabs, drawn after dividers so B3 breaks x = 628.
-    ctx.save();
+    // Collapsed softkey alignment pips, drawn after dividers so B3 breaks x = 628.
     ctx.fillStyle = "#fff";
-    for (const x of [0, 129, 571, 700]) {
+    for (const x of [20, 149, 591, 720]) {
       ctx.beginPath();
-      ctx.roundRect(x - 2, 440, 104, 48, 10);
+      ctx.roundRect(x, 466, 60, 22, 8);
       ctx.fill();
     }
     ctx.fillStyle = "#000";
-    for (const x of [0, 129, 571, 700]) {
+    for (const x of [22, 151, 593, 722]) {
       ctx.beginPath();
-      ctx.roundRect(x, 442, 100, 46, 8);
+      ctx.roundRect(x, 468, 56, 18, 6);
       ctx.fill();
     }
-    ctx.strokeStyle = "#fff";
-    ctx.lineWidth = 2.4;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    ctx.beginPath();
-    ctx.moveTo(25, 455);
-    ctx.lineTo(19, 461);
-    ctx.lineTo(25, 467);
-    ctx.moveTo(201, 455);
-    ctx.lineTo(207, 461);
-    ctx.lineTo(201, 467);
-    ctx.stroke();
-    // Gear icon for MENU at (590, 461)
-    ctx.save();
-    ctx.translate(590, 461);
-    ctx.lineCap = "butt";
-    ctx.lineWidth = 3;
-    ctx.setLineDash([2.4, 1.68]);
-    ctx.beginPath();
-    ctx.arc(0, 0, 5.2, 0, 7);
-    ctx.stroke();
-    ctx.setLineDash([]);
     ctx.fillStyle = "#fff";
-    ctx.beginPath();
-    ctx.arc(0, 0, 3.8, 0, 7);
-    ctx.fill();
-    ctx.fillStyle = "#000";
-    ctx.beginPath();
-    ctx.arc(0, 0, 1.7, 0, 7);
-    ctx.fill();
-    ctx.restore();
-    // Flag icon for SESS
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(724, 468);
-    ctx.lineTo(724, 454);
-    ctx.stroke();
-    ctx.fillStyle = "#fff";
-    ctx.beginPath();
-    ctx.moveTo(724, 454);
-    ctx.lineTo(734, 454);
-    ctx.lineTo(731.5, 458);
-    ctx.lineTo(734, 462);
-    ctx.lineTo(724, 462);
-    ctx.closePath();
-    ctx.fill();
-    ctx.font = '700 16px "Open Sans", sans-serif';
-    ctx.textAlign = "left";
-    ctx.fillText("PREV", 32, 467);
-    ctx.fillText("NEXT", 150, 467);
-    ctx.fillText("MENU", 603, 467);
-    ctx.fillText("SESS", 739, 467);
-    ctx.restore();
+    for (const x of [42, 171, 613, 742]) {
+      ctx.beginPath();
+      ctx.roundRect(x, 473, 16, 3, 1.5);
+      ctx.fill();
+    }
     if (highlight > 0) {
       ctx.strokeStyle = `rgba(255,90,31,${highlight})`;
       ctx.lineWidth = 14;
