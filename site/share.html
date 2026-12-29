@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{@lang}}">
+  <head>
+    <title>{{share.h}} · Cornera</title>
+    <meta name="robots" content="noindex" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="darkreader-lock" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/site.css" />
+  </head>
+  <body>
+    <main id="main">
+      <section class="page-head" style="min-height: 100vh">
+        <div class="wrap">
+          <a class="eyebrow" href="/">Cornera</a>
+          <h1 id="t-h">{{share.h}}</h1>
+          <p id="t-p">{{share.p}}</p>
+          <div class="actions"><a class="btn btn-primary" id="open" hidden><span id="t-b">{{share.b}}</span></a></div>
+        </div>
+      </section>
+    </main>
+    <script type="application/json" id="i18n">{{@every:share}}</script>
+    <script src="/assets/translate.js"></script>
+    <script>
+      // The code stays in the browser: what follows # is not sent to any server.
+      const show = () => {
+        const code = location.hash.slice(1).toUpperCase();
+        const open = document.getElementById("open");
+        open.hidden = !/^[A-Z0-9]{16}$/.test(code);
+        open.href = `net.cornera.app.client://s/${code}`;
+      };
+      addEventListener("hashchange", show);
+      show();
+    </script>
+  </body>
+</html>

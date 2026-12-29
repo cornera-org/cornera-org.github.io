@@ -16,7 +16,8 @@ it on every push to `main` and publishes `_site/`.
 
 ## Layout
 
-- `site/*.html`: the pages (home, hardware, sensors, studio, technology, progress, 404). They
+- `site/*.html`: the pages (home, hardware, sensors, studio, technology, progress, 404, and `share.html`,
+  written to `/s/`: where a link to a shared session opens the app). They
   hold no text, only `{{keys}}`.
 - `site/_partials/`: the shared head, header, footer, call to action and the
   drawings of the Mako front (inline SVG in millimetres, from the enclosure

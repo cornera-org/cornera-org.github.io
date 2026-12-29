@@ -247,6 +247,9 @@ p {
     color 0.15s,
     border-color 0.15s;
 }
+.btn[hidden] {
+  display: none;
+}
 .btn span {
   display: inline-block;
   transform: skewX(7deg);

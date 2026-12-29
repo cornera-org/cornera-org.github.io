@@ -15,7 +15,7 @@ Page sources are in site/*.html and use these placeholders:
     {{@picker}}       the language menu
     {{@js}}           JSON of every "js.*" string, for site.js
     {{@suggest}}      JSON of the "view this page in <language>" prompts, for lang.js
-    {{@e404}}         JSON of non-English 404 messages, for root 404.html
+    {{@every:x}}      JSON of the strings x.h, x.p and x.b in the other languages
     {{@studioImg}}    language subfolder prefix for Studio screenshots ("" or "fr/", ...)
     {{@nav:page}}     ' aria-current="page"' when the page being built is page.html
 
@@ -34,6 +34,9 @@ SITE_URL = "https://cornera.net"
 LANGUAGES = ("en", "fr", "de", "it", "es")
 ROOT = Path(__file__).resolve().parent.parent
 PLACEHOLDER = re.compile(r"\{\{([^{}]+)\}\}")
+# Pages with one address for all languages, which translate themselves in the
+# browser: where each is written.
+ONCE = {"404.html": "404.html", "share.html": "s/index.html"}
 
 
 def load_languages():
@@ -189,10 +192,10 @@ def render(source, code, page, languages, partials):
                     if other != code
                 }
             )
-        if token == "@e404":
+        if token.startswith("@every:"):
             return script_json(
                 {
-                    other: {"h": data["strings"]["e404.h"], "p": data["strings"]["e404.p"], "b": data["strings"]["e404.b"]}
+                    other: {k: data["strings"][f"{token[7:]}.{k}"] for k in "hpb"}
                     for other, data in languages.items()
                     if other != "en"
                 }
@@ -223,10 +226,9 @@ def build(output):
     written = 0
     for page in pages:
         source = (site / page).read_text(encoding="utf-8")
-        # GitHub Pages only serves the root /404.html, so localize it client-side.
-        targets = ("en",) if page == "404.html" else languages
+        targets = ("en",) if page in ONCE else languages
         for code in targets:
-            target = output / page if code == "en" else output / code / page
+            target = output / ONCE.get(page, page) if code == "en" else output / code / page
             target.parent.mkdir(parents=True, exist_ok=True)
             text = render(source, code, page, languages, partials)
             target.write_text(text, encoding="utf-8")
@@ -241,7 +243,7 @@ def build(output):
     if unused:
         raise SystemExit(f"i18n: strings no page uses: {unused}")
 
-    listed = [p for p in pages if p != "404.html"]
+    listed = [p for p in pages if p not in ONCE]
     entries = "".join(f"<url><loc>{url(code, page)}</loc></url>" for page in listed for code in languages)
     (output / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{entries}</urlset>\n'
