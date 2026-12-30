@@ -788,6 +788,22 @@ section {
   color: #2c2c30;
   font-size: 16px;
 }
+/* the privacy policy: one row under the other */
+.policy {
+  padding: 64px 0;
+}
+.policy h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 800;
+  margin: 0 0 24px;
+}
+.policy .specs {
+  grid-template-columns: 1fr;
+  max-width: 900px;
+}
+.policy .specs div {
+  grid-template-columns: 220px 1fr;
+}
 .fineprint {
   margin-top: 30px;
   font-size: 14px;
@@ -929,7 +945,8 @@ section {
   .arch-core .arch-col {
     grid-template-columns: 1fr;
   }
-  .specs div {
+  .specs div,
+  .policy .specs div {
     grid-template-columns: 1fr;
     gap: 4px;
   }
