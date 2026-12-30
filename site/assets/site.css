@@ -1724,6 +1724,14 @@ main {
   margin-bottom: 40px;
   background: var(--paper);
 }
+.mod-new.flip {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  margin: 12px 0 0;
+}
+.mod-new.flip .mod {
+  order: -1;
+  padding: 26px 0 30px clamp(22px, 4vw, 56px);
+}
 .mod-new img {
   display: block;
   width: 100%;
@@ -1735,22 +1743,23 @@ main {
 }
 .tag {
   display: inline-block;
-  margin-bottom: 12px;
+  margin-top: 18px;
   padding: 3px 9px;
   border: 1px solid currentColor;
   color: var(--orange-deep);
   font-size: 12.5px;
   font-weight: 700;
 }
-.mod svg {
-  width: 44px;
-  height: 44px;
-  fill: none;
-  stroke: var(--orange-deep);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  margin-bottom: 14px;
+.mods .mod {
+  border-top: 0;
+  padding-top: 0;
+}
+.mods .mod img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 18px;
+  background: var(--paper);
 }
 .kit-icon {
   display: block;
@@ -1794,8 +1803,57 @@ main {
   background: var(--orange);
   transform: skewX(-24deg);
 }
-.cards.three {
-  grid-template-columns: repeat(3, 1fr);
+.kits {
+  display: grid;
+  gap: 28px;
+}
+.kit {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 24px;
+}
+.kit .kit-icon,
+.kit h3 {
+  margin: 0;
+}
+.kit-pics {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+.kit-pics figure {
+  margin: 0;
+}
+.kit-pics img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--paper);
+}
+.kit-pics figcaption {
+  margin-top: 16px;
+  color: #44454a;
+}
+.kit-pics.one figure {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: inherit;
+  align-items: center;
+  gap: 28px;
+}
+@media (max-width: 760px) {
+  .kit {
+    padding: 28px 22px;
+  }
+  .kit-pics,
+  .kit-pics.one figure {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kit-pics.one figure {
+    gap: 0;
+  }
 }
 .veh-note a {
   white-space: nowrap;
@@ -1837,9 +1895,6 @@ main {
   color: #44454a;
 }
 @media (max-width: 900px) {
-  .cards.three {
-    grid-template-columns: 1fr;
-  }
   .mods {
     grid-template-columns: 1fr 1fr;
     gap: 0 28px;
@@ -1858,11 +1913,14 @@ main {
   }
 }
 @media (max-width: 760px) {
-  .mod-new {
+  .mod-new,
+  .mod-new.flip {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
-  .mod-new .mod {
+  .mod-new .mod,
+  .mod-new.flip .mod {
+    order: 0;
     padding: 20px 22px 26px;
   }
 }
@@ -2316,4 +2374,303 @@ dialog.lightbox .lightbox-close:hover {
 }
 .status-col a:hover {
   color: var(--orange);
+}
+
+/* ---------- live video page ---------- */
+.page-head .tag {
+  color: var(--orange);
+}
+.live-head {
+  padding-bottom: 44px;
+  border-bottom: 0;
+}
+.live-demo {
+  padding: 0 0 96px;
+}
+.player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--rule-dark);
+  border-radius: 14px;
+  background: #15161f;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  container-type: inline-size;
+}
+.player canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* sizes follow the player, not the window: 1cqw is a hundredth of its width */
+.ov {
+  position: absolute;
+  inset: 0;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+  transition: opacity 0.25s;
+}
+.ov > * {
+  position: absolute;
+}
+.ov b {
+  display: block;
+  font: 700 4cqw/1 "Open Sans Condensed", var(--body);
+}
+.ov small {
+  display: block;
+  font: 700 max(9px, 1.15cqw)/1.2 var(--display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.ov-lap {
+  top: 4cqw;
+  left: 4cqw;
+  padding-left: 1.6cqw;
+  border-left: 0.5cqw solid var(--orange);
+}
+.ov-lap b {
+  margin-top: 0.4cqw;
+  font-size: 5.6cqw;
+}
+.ov-map {
+  top: 3.4cqw;
+  right: 4cqw;
+  width: 11.5cqw;
+  overflow: visible;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.6));
+}
+.ov-map path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 7;
+  stroke-linejoin: round;
+}
+.ov-map circle {
+  fill: var(--orange);
+  stroke: #fff;
+  stroke-width: 4;
+}
+.ov-lean {
+  right: 4cqw;
+  bottom: 3.6cqw;
+  display: grid;
+  justify-items: center;
+}
+.ov-lean svg {
+  width: 13cqw;
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.45);
+  stroke-width: 5;
+}
+.ov-lean #ov-lean-arc {
+  stroke: var(--orange);
+  stroke-width: 8;
+}
+.ov-lean #ov-needle {
+  stroke: #fff;
+  stroke-width: 3;
+}
+.ov-lean b {
+  margin-top: 0.4cqw;
+}
+.ov-main {
+  left: 4cqw;
+  bottom: 3.6cqw;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  align-items: end;
+  gap: 1.2cqw 3cqw;
+}
+.ov-revs {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.4cqw;
+}
+.ov-revs i {
+  width: 1.7cqw;
+  height: 1.5cqw;
+  background: rgba(255, 255, 255, 0.28);
+  transform: skewX(-20deg);
+}
+.ov-revs i.on {
+  background: #20d05a;
+}
+.ov-revs i.on:nth-child(n + 8) {
+  background: #ffd60a;
+}
+.ov-revs i.on:nth-child(n + 11) {
+  background: #ff3b30;
+}
+.ov-speed b {
+  min-width: 1.5em;
+  font-size: 9cqw;
+}
+.ov-gear b {
+  font-size: 9cqw;
+}
+.player[data-overlay="off"] .ov {
+  opacity: 0;
+}
+.player[data-overlay="small"] :is(.ov-map, .ov-lean, .ov-gear, .ov-revs) {
+  display: none;
+}
+.player-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-top: 18px;
+}
+.player-bar .tabs {
+  margin: 0;
+}
+.player-bar .tabs button {
+  padding: 8px 16px;
+  font-size: 13px;
+}
+.player-bar .fineprint {
+  margin: 0 0 0 auto;
+  color: var(--muted-dark);
+}
+/* camera, Mako, module and browser in a row, with what joins them in between */
+.chain {
+  display: grid;
+  grid-template-columns: 1fr 92px 1fr 92px 1fr 92px 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chain svg {
+  width: 100%;
+  max-width: 132px;
+  height: 99px;
+  margin-bottom: 18px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.chain .accent {
+  stroke: var(--orange-deep);
+  stroke-width: 3;
+}
+.chain h3 {
+  margin-bottom: 6px;
+  font-size: 20px;
+  font-weight: 800;
+}
+.chain p {
+  padding-right: 8px;
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: #44454a;
+}
+.chain .link {
+  display: grid;
+  align-content: center;
+  gap: 7px;
+  height: 99px;
+  padding-right: 18px;
+}
+.chain .link span {
+  font: 700 13px var(--display);
+  text-align: center;
+}
+.chain i,
+.chain-key i {
+  display: block;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--orange) 0 10px, transparent 10px 15px);
+}
+.chain i.d,
+.chain-key i.d {
+  background-image: repeating-linear-gradient(90deg, #0b7f35 0 4px, transparent 4px 15px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chain i {
+    animation: chain-flow 0.8s linear infinite;
+  }
+}
+@keyframes chain-flow {
+  to {
+    background-position: 15px 0;
+  }
+}
+.chain-key {
+  display: flex;
+  gap: 26px;
+  margin-top: 34px;
+  font-size: 14px;
+  color: #44454a;
+}
+.chain-key span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.chain-key i {
+  width: 40px;
+}
+.mod .card-link {
+  margin-top: 16px;
+}
+@media (max-width: 860px) {
+  .chain {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .chain li:not(.link) {
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    column-gap: 20px;
+  }
+  .chain svg {
+    grid-row: 1 / 3;
+    height: 63px;
+    margin: 0;
+  }
+  .chain h3 {
+    align-self: end;
+  }
+  .chain .link {
+    grid-template-columns: 34px 34px 1fr;
+    align-items: center;
+    height: 62px;
+    padding: 0;
+  }
+  .chain .link span {
+    order: 3;
+    padding-left: 36px;
+    text-align: left;
+  }
+  .chain .link i {
+    transform: rotate(90deg);
+  }
+  .chain .link i:only-of-type {
+    grid-column: 1 / 3;
+    width: 34px;
+    justify-self: center;
+  }
+  .chain .link i.d {
+    margin-left: -10px;
+  }
+  .chain .link i.v:not(:only-of-type) {
+    margin-left: 10px;
+  }
+}
+@media (max-width: 560px) {
+  .player-bar .fineprint {
+    margin-left: 0;
+  }
+  .player-bar .tabs {
+    flex: 1;
+  }
+  .player-bar .tabs button {
+    padding: 8px 6px;
+    font-size: 12px;
+  }
 }

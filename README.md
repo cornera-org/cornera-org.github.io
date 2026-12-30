@@ -16,7 +16,7 @@ it on every push to `main` and publishes `_site/`.
 
 ## Layout
 
-- `site/*.html`: the pages (home, hardware, sensors, studio, technology, progress, 404, and `share.html`,
+- `site/*.html`: the pages (home, hardware, sensors, live video, studio, technology, progress, 404, and `share.html`,
   written to `/s/`: where a link to a shared session opens the app). They
   hold no text, only `{{keys}}`.
 - `site/_partials/`: the shared head, header, footer, call to action and the
@@ -26,6 +26,8 @@ it on every push to `main` and publishes `_site/`.
 - `site/assets/site.css`, `site/assets/site.js`, `site/assets/lap-data.js`: styles, the simulated lap on
   the hero device, the LED bar demo and the session section (driven by anonymous real lap data from
   Le Mans Bugatti in `lap-data.js`). The LED rules match the device's logger.
+- `site/assets/live.js`: the live video page: a drawn onboard picture from the same lap data, with the overlay
+  as HTML on top.
 - `site/assets/img/screens/`: captures of the real interface, 800 × 480.
 - `tools/build.py`: writes English at the root and each other language under
   `/<lang>/`, with the language menu, `hreflang` links and `sitemap.xml`. Its
