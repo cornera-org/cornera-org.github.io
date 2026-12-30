@@ -1699,6 +1699,32 @@ main {
   padding: 26px 0 30px;
   min-width: 0;
 }
+.mod-new {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  margin-bottom: 40px;
+  background: var(--paper);
+}
+.mod-new img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mod-new .mod {
+  border-top: 0;
+  padding-right: 28px;
+}
+.tag {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 3px 9px;
+  border: 1px solid currentColor;
+  color: var(--orange-deep);
+  font-size: 12.5px;
+  font-weight: 700;
+}
 .mod svg {
   width: 44px;
   height: 44px;
@@ -1812,6 +1838,15 @@ main {
   .nav {
     flex-wrap: wrap;
     gap: 6px 12px;
+  }
+}
+@media (max-width: 760px) {
+  .mod-new {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .mod-new .mod {
+    padding: 20px 22px 26px;
   }
 }
 @media (max-width: 560px) {
