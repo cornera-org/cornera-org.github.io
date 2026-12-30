@@ -513,7 +513,7 @@
     "priv.k1k": "Vos données",
     "priv.k1v": "Jusqu’à ce que vous les supprimiez. Sessions, véhicules et événements se suppriment à tout moment dans l’application.",
     "priv.k2k": "Compte entier",
-    "priv.k2v": "Dans l’application, sous Plus → votre nom → Supprimer le compte. Tout son contenu disparaît aussitôt. Sans l’application, écrivez à <a href=\"mailto:support@cornera.net?subject=Delete%20my%20account\">support@cornera.net</a> depuis l’adresse du compte : nous le faisons sous 30 jours.",
+    "priv.k2v": "Dans l’application, sous Plus → votre nom → Supprimer le compte. Il est désactivé tout de suite, puis supprimé avec tout son contenu après 30 jours. Connectez-vous avant pour le rétablir. Sans l’application, écrivez à <a href=\"mailto:support@cornera.net?subject=Delete%20my%20account\">support@cornera.net</a> depuis l’adresse du compte : nous le faisons sous 30 jours.",
     "priv.k3k": "Rapports de plantage",
     "priv.k3v": "90 jours.",
     "priv.rightH": "Vos droits",

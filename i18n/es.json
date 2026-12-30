@@ -513,7 +513,7 @@
     "priv.k1k": "Tus datos",
     "priv.k1v": "Hasta que los borres. Puedes borrar sesiones, vehículos y eventos en la app cuando quieras.",
     "priv.k2k": "Cuenta entera",
-    "priv.k2v": "En la app, en More → tu nombre → Delete account. Todo su contenido se borra al momento. Sin la app, escribe a <a href=\"mailto:support@cornera.net?subject=Delete%20my%20account\">support@cornera.net</a> desde la dirección de la cuenta: lo hacemos en un plazo de 30 días.",
+    "priv.k2v": "En la app, en More → tu nombre → Delete account. Se desactiva al momento y se borra con todo su contenido después de 30 días. Inicia sesión antes para recuperarla. Sin la app, escribe a <a href=\"mailto:support@cornera.net?subject=Delete%20my%20account\">support@cornera.net</a> desde la dirección de la cuenta: lo hacemos en un plazo de 30 días.",
     "priv.k3k": "Informes de fallos",
     "priv.k3v": "90 días.",
     "priv.rightH": "Tus derechos",

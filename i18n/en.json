@@ -513,7 +513,7 @@
     "priv.k1k": "Your data",
     "priv.k1v": "Until you delete it. You can delete sessions, vehicles and events in the app at any time.",
     "priv.k2k": "Whole account",
-    "priv.k2v": "In the app, under More → your name → Delete account. Everything in it goes at once. Without the app, write to <a href=\"mailto:support@cornera.net?subject=Delete%20my%20account\">support@cornera.net</a> from the address of the account: we do it within 30 days.",
+    "priv.k2v": "In the app, under More → your name → Delete account. It is disabled at once and deleted with everything in it after 30 days. Sign in before then to restore it. Without the app, write to <a href=\"mailto:support@cornera.net?subject=Delete%20my%20account\">support@cornera.net</a> from the address of the account: we do it within 30 days.",
     "priv.k3k": "Crash reports",
     "priv.k3v": "90 days.",
     "priv.rightH": "Your rights",
