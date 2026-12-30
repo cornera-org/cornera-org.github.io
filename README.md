@@ -16,7 +16,7 @@ it on every push to `main` and publishes `_site/`.
 
 ## Layout
 
-- `site/*.html`: the pages (home, hardware, sensors, live video, studio, technology, progress, 404, and `share.html`,
+- `site/*.html`: the pages (home, hardware, sensors, live video, live track map, studio, technology, progress, 404, and `share.html`,
   written to `/s/`: where a link to a shared session opens the app). They
   hold no text, only `{{keys}}`.
 - `site/_partials/`: the shared head, header, footer, call to action and the

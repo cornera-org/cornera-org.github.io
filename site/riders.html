@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="{{@lang}}">
+  <head>
+    <title>{{riders.title}}</title>
+    <meta name="description" content="{{riders.desc}}" />
+    <meta property="og:title" content="{{riders.title}}" />
+    <meta property="og:description" content="{{riders.desc}}" />
+{{>head}}
+  </head>
+  <body>
+{{>header}}
+    <main id="main">
+      <section class="page-head live-head">
+        <div class="wrap">
+          <span class="eyebrow">{{riders.eyebrow}}</span>
+          <h1>{{riders.h}}</h1>
+          <p>{{riders.p}}</p>
+          <span class="tag">{{riders.dev}}</span>
+        </div>
+      </section>
+
+      <section class="live-demo">
+        <div class="wrap">
+          <figure class="riders-main">
+            <img src="{{@root}}assets/img/screens/map-riders.png" width="800" height="480" alt="{{riders.alt}}" />
+            <figcaption class="riders-key"><span><i class="y"></i>{{riders.you}}</span><span><i class="g"></i>{{riders.group}}</span><span><i class="o"></i>{{riders.others}}</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="white">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">{{riders.viewE}}</span>
+            <h2>{{riders.viewH}}</h2>
+          </div>
+          <div class="screens reveal">
+            <figure>
+              <div class="shot"><img src="{{@root}}assets/img/screens/map-follow.png" width="800" height="480" loading="lazy" alt="{{riders.s1alt}}" /></div>
+              <figcaption><b>{{riders.s1h}}</b>{{riders.s1}}</figcaption>
+            </figure>
+            <figure>
+              <div class="shot"><img src="{{@root}}assets/img/screens/map-sector.png" width="800" height="480" loading="lazy" alt="{{riders.s2alt}}" /></div>
+              <figcaption><b>{{riders.s2h}}</b>{{riders.s2}}</figcaption>
+            </figure>
+            <figure>
+              <div class="shot"><img src="{{@root}}assets/img/screens/lap-time.png" width="800" height="480" loading="lazy" alt="{{riders.s3alt}}" /></div>
+              <figcaption><b>{{riders.s3h}}</b>{{riders.s3}}</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="light">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">{{riders.meshE}}</span>
+            <h2>{{riders.meshH}}</h2>
+            <span class="tag">{{mods.concept}}</span>
+          </div>
+          <svg class="mesh reveal" viewBox="20 20 730 440" role="img" aria-label="{{riders.meshAlt}}">
+            <path class="edge" d="M528.5 422.7L513.8 422.2L498.6 421.7L482.7 421.3L466.2 420.8L449.1 420.3L431.7 419.6L413.9 419L396 417.9L377.6 416.6L359 414.5L340.5 412L322.1 408.2L304 403.6L287.2 398L272 392L258.7 385.1L247 377.5L237 369.1L228.7 359.7L221.7 349.8L216 340.1L211.1 331L206.8 322.8L202.7 315.8L198.6 310L194 305.8L189.1 302.9L183.8 302.2L178 302.7L171.7 303.9L165.3 303.2L159.5 300.6L154.1 296.2L148.8 290.2L143.7 282.7L138.4 274L132.9 264.4L126.8 254.2L119.9 244.1L111.7 234.7L102.5 225.9L92.6 217.7L83.6 210.1L75.5 203L69 195.8L63.9 188.1L60.9 180.1L60 172.2L60.9 164.9L63.9 158.6L68.4 153.3L74.5 149.2L81.7 146.8L89.5 146.3L97.9 147.5L106.3 150.6L115 155.3L123.7 161.7L132.6 169.2L141.4 178.2L150.3 188.3L159.4 199.7L167.6 211.2L174.9 221.4L181.4 230.5L187.7 238.3L193.9 245.1L200 250.4L206.5 254L212.8 255.6L219 255.2L224.4 253L229.4 248.9L233 243.3L235.2 236.6L235.7 228.8L234.7 220.4L232.3 211.5L228 202.3L222.4 192.9L214.9 183.2L206.1 173.3L196.2 163.2L185.7 153.1L174.2 142.7L162.3 132.3L150.8 122.6L140.4 113.9L130.9 105.8L122.1 98.5L114.5 92.2L107.8 86.2L102.5 80.6L99.1 74.9L97.4 69.3L97.4 63.8L99.6 58.9L103.4 54.6L108.5 51.5L114.8 50.2L121.5 50.3L128.5 52.9L135.5 57L142.6 62.6L150.1 69.5L158.7 77.3L167.7 85.9L177.3 94.9L187.5 104.6L198.8 114.7L210.4 125.1L222.7 135.9L235.5 146.6L248.7 157.7L262.5 169L276.7 180.4L290.7 191.7L303.6 202L315.1 211.5L325.5 219.9L334.9 227.6L343.4 234.4L351.6 240.5L359.3 245.3L366.8 248.2L374.3 249.1L381.7 248.4L388.7 245.5L396 241.7L403.9 238.5L412.2 237.1L422 237.6L432.4 239.9L443.6 242.9L455.8 246.7L468.9 250.4L482.7 254.5L495.4 258.5L506.8 261.9L517.2 265L526.6 268L535 271.6L541.8 275.9L546.8 281.3L549.8 287.8L550.9 294.8L549.8 302.3L546.8 309.7L542.1 316.5L536.9 323L531.9 329.5L528.7 336L527.6 343L528.8 349.8L531.7 356.1L536.3 361.8L542.5 366.5L550.2 370.5L559.6 373.7L570.3 376.4L581.4 378.5L591.1 380.4L599.7 382.1L607 384.1L613 387L617.1 391L619.3 395.9L620 401.2L619 407L616.9 412.8L613.5 417.8L608.7 421.7L602.8 424.4L595.8 425.4L587.4 425.6L577.8 424.9L567.1 424.2L555.1 423.7L542 423.2Z" />
+            <path class="road" d="M528.5 422.7L513.8 422.2L498.6 421.7L482.7 421.3L466.2 420.8L449.1 420.3L431.7 419.6L413.9 419L396 417.9L377.6 416.6L359 414.5L340.5 412L322.1 408.2L304 403.6L287.2 398L272 392L258.7 385.1L247 377.5L237 369.1L228.7 359.7L221.7 349.8L216 340.1L211.1 331L206.8 322.8L202.7 315.8L198.6 310L194 305.8L189.1 302.9L183.8 302.2L178 302.7L171.7 303.9L165.3 303.2L159.5 300.6L154.1 296.2L148.8 290.2L143.7 282.7L138.4 274L132.9 264.4L126.8 254.2L119.9 244.1L111.7 234.7L102.5 225.9L92.6 217.7L83.6 210.1L75.5 203L69 195.8L63.9 188.1L60.9 180.1L60 172.2L60.9 164.9L63.9 158.6L68.4 153.3L74.5 149.2L81.7 146.8L89.5 146.3L97.9 147.5L106.3 150.6L115 155.3L123.7 161.7L132.6 169.2L141.4 178.2L150.3 188.3L159.4 199.7L167.6 211.2L174.9 221.4L181.4 230.5L187.7 238.3L193.9 245.1L200 250.4L206.5 254L212.8 255.6L219 255.2L224.4 253L229.4 248.9L233 243.3L235.2 236.6L235.7 228.8L234.7 220.4L232.3 211.5L228 202.3L222.4 192.9L214.9 183.2L206.1 173.3L196.2 163.2L185.7 153.1L174.2 142.7L162.3 132.3L150.8 122.6L140.4 113.9L130.9 105.8L122.1 98.5L114.5 92.2L107.8 86.2L102.5 80.6L99.1 74.9L97.4 69.3L97.4 63.8L99.6 58.9L103.4 54.6L108.5 51.5L114.8 50.2L121.5 50.3L128.5 52.9L135.5 57L142.6 62.6L150.1 69.5L158.7 77.3L167.7 85.9L177.3 94.9L187.5 104.6L198.8 114.7L210.4 125.1L222.7 135.9L235.5 146.6L248.7 157.7L262.5 169L276.7 180.4L290.7 191.7L303.6 202L315.1 211.5L325.5 219.9L334.9 227.6L343.4 234.4L351.6 240.5L359.3 245.3L366.8 248.2L374.3 249.1L381.7 248.4L388.7 245.5L396 241.7L403.9 238.5L412.2 237.1L422 237.6L432.4 239.9L443.6 242.9L455.8 246.7L468.9 250.4L482.7 254.5L495.4 258.5L506.8 261.9L517.2 265L526.6 268L535 271.6L541.8 275.9L546.8 281.3L549.8 287.8L550.9 294.8L549.8 302.3L546.8 309.7L542.1 316.5L536.9 323L531.9 329.5L528.7 336L527.6 343L528.8 349.8L531.7 356.1L536.3 361.8L542.5 366.5L550.2 370.5L559.6 373.7L570.3 376.4L581.4 378.5L591.1 380.4L599.7 382.1L607 384.1L613 387L617.1 391L619.3 395.9L620 401.2L619 407L616.9 412.8L613.5 417.8L608.7 421.7L602.8 424.4L595.8 425.4L587.4 425.6L577.8 424.9L567.1 424.2L555.1 423.7L542 423.2Z" />
+            <g class="links"><path class="t" d="M93 218L262 290" /><path class="t" d="M237 369L262 290" /><path class="t" d="M315 212L262 290" /><path class="t" d="M315 212L422 238" /><path class="t" d="M422 238L550 288" /><path class="t" d="M422 238L440 340" /><path class="t" d="M550 288L440 340" /><path class="p" d="M186 153L315 212" /><path class="p" d="M186 153L93 218" /><path class="p" d="M514 422L440 340" /><path class="t" d="M263 285L441 335" /><path class="p" d="M261 295L439 345" /><path class="t" d="M439 335L689 295" /><path class="p" d="M441 345L691 305" /></g>
+            <g transform="translate(262 290)"><circle class="pad" r="31" /><path d="M0 -8V20M-10 20H10" /><path class="accent" d="M-8 -3a11 11 0 0 1 0 -12M8 -3a11 11 0 0 0 0 -12M-14 2a20 20 0 0 1 0 -22M14 2a20 20 0 0 0 0 -22" /><circle class="dot" cy="-9" r="3" /></g>
+            <g transform="translate(440 340)"><circle class="pad" r="31" /><path d="M0 -8V20M-10 20H10" /><path class="accent" d="M-8 -3a11 11 0 0 1 0 -12M8 -3a11 11 0 0 0 0 -12M-14 2a20 20 0 0 1 0 -22M14 2a20 20 0 0 0 0 -22" /><circle class="dot" cy="-9" r="3" /></g>
+            <g transform="translate(690 300)"><path class="pad" d="M-36 -26H36V18H46L40 26H-40L-46 18H-36Z" /><path d="M-36 18H36" /><path class="accent" d="M-20 6c-6 -14 4 -20 14 -14s14 -10 22 -4s4 18 -8 16s-20 8 -28 2z" /></g>
+            <g transform="translate(237 369.1)" class="g"><circle r="17" /><text y="6">46</text></g><g transform="translate(315.1 211.5)" class="g"><circle r="17" /><text y="6">8</text></g><g transform="translate(549.8 287.8)" class="g"><circle r="17" /><text y="6">27</text></g><g transform="translate(92.6 217.7)" class="g"><circle r="17" /><text y="6">63</text></g><g transform="translate(185.7 153.1)" class="o"><circle r="17" /><text y="6">5</text></g><g transform="translate(513.8 422.2)" class="o"><circle r="17" /><text y="6">71</text></g>
+            <path class="you" transform="translate(422 237.6) rotate(7)" d="M22 0L-15 15L-7 0L-15 -15Z" />
+          </svg>
+          <p class="chain-key mesh-key reveal">
+            <span><svg viewBox="-24 -26 48 50" aria-hidden="true"><path d="M0 -8V20M-10 20H10" /><path class="accent" d="M-8 -3a11 11 0 0 1 0 -12M8 -3a11 11 0 0 0 0 -12M-14 2a20 20 0 0 1 0 -22M14 2a20 20 0 0 0 0 -22" /></svg>{{riders.base}}</span>
+            <span><svg viewBox="-48 -30 96 60" aria-hidden="true"><path d="M-36 -26H36V18H46L40 26H-40L-46 18H-36Z" /></svg>{{riders.pad}}</span>
+            <span><i></i>{{riders.tel}}</span>
+            <span><i class="d"></i>{{riders.pos}}</span>
+          </p>
+          <dl class="specs reveal">
+            <div><dt>{{riders.group}}</dt><dd>{{riders.v1}}</dd></div>
+            <div><dt>{{riders.others}}</dt><dd>{{riders.v2}}</dd></div>
+            <div><dt>{{riders.base}}</dt><dd>{{riders.v3}}</dd></div>
+            <div><dt>{{riders.k4}}</dt><dd>{{riders.v4}}</dd></div>
+            <div><dt>{{riders.k5}}</dt><dd>{{riders.v5}}</dd></div>
+          </dl>
+          <p class="fineprint">{{riders.note}}</p>
+        </div>
+      </section>
+{{>cta}}
+    </main>
+{{>footer}}
+  </body>
+</html>
