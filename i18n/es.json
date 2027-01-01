@@ -412,6 +412,7 @@
     "mods.b11b": "Ranura para tarjeta SIM y antena integrada",
     "mods.b11c": "Carcasa sellada fijada con tornillos o bridas",
     "mods.k11alt": "El módulo 4G, una caja plana y sellada, conectada por cable a la parte trasera del Mako.",
+    "mods.k11in": "El módulo 4G desmontado: trampilla, tapa, placa electrónica y base con el cable.",
     "mods.k12": "Hub",
     "mods.b12a": "Cuatro u ocho sensores",
     "mods.b12b": "Un solo cable al Mako",

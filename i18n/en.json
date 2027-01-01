@@ -412,6 +412,7 @@
     "mods.b11b": "SIM card slot and built-in antenna",
     "mods.b11c": "Sealed case held by screws or zip ties",
     "mods.k11alt": "The 4G module, a flat sealed box, connected to the back of the Mako by a cable.",
+    "mods.k11in": "The 4G module taken apart: hatch, lid, circuit board and base with the cable.",
     "mods.k12": "Hub",
     "mods.b12a": "Four or eight sensors",
     "mods.b12b": "One cable to the Mako",
