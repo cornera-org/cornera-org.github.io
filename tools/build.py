@@ -19,10 +19,14 @@ Page sources are in site/*.html and use these placeholders:
     {{@studioImg}}    language subfolder prefix for Studio screenshots ("" or "fr/", ...)
     {{@nav:page}}     ' aria-current="page"' when the page being built is page.html
 
+Styles and scripts get "?v=<hash of the file>", so a browser never shows a new page
+with an old copy.
+
 The build stops if a language lacks a key that a page uses, or holds a key that English lacks.
 """
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -34,6 +38,7 @@ SITE_URL = "https://cornera.net"
 LANGUAGES = ("en", "fr", "de", "it", "es")
 ROOT = Path(__file__).resolve().parent.parent
 PLACEHOLDER = re.compile(r"\{\{([^{}]+)\}\}")
+ASSET = re.compile(r'(?<=")((?:\.\./|/)?(assets/[\w./-]+\.(?:css|js)))(?=")')
 # Pages with one address for all languages, which translate themselves in the
 # browser: where each is written.
 ONCE = {"404.html": "404.html", "share.html": "s/index.html"}
@@ -211,6 +216,14 @@ def render(source, code, page, languages, partials):
     return PLACEHOLDER.sub(replace, source)
 
 
+def version_assets(text, site):
+    def replace(match):
+        digest = hashlib.sha256((site / match.group(2)).read_bytes()).hexdigest()[:10]
+        return f"{match.group(1)}?v={digest}"
+
+    return ASSET.sub(replace, text)
+
+
 def build(output):
     languages = load_languages()
     site = ROOT / "site"
@@ -231,7 +244,7 @@ def build(output):
             target = output / ONCE.get(page, page) if code == "en" else output / code / page
             target.parent.mkdir(parents=True, exist_ok=True)
             text = render(source, code, page, languages, partials)
-            target.write_text(text, encoding="utf-8")
+            target.write_text(version_assets(text, site), encoding="utf-8")
             written += 1
         used.update(t.strip() for t in PLACEHOLDER.findall(source))
     for partial in partials.values():

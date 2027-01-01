@@ -2674,3 +2674,135 @@ dialog.lightbox .lightbox-close:hover {
     font-size: 12px;
   }
 }
+
+/* ---------- live track map page ---------- */
+.riders-main {
+  max-width: 900px;
+  margin: 0;
+}
+.riders-main img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule-dark);
+}
+.riders-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin-top: 18px;
+  font-size: 15px;
+  color: #c9c9cc;
+}
+.riders-key span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.riders-key i {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--white);
+  border-radius: 50%;
+}
+.riders-key .y {
+  border: 0;
+  border-radius: 0;
+  background: #e0061f;
+  clip-path: polygon(50% 0, 100% 100%, 50% 78%, 0 100%);
+}
+.riders-key .g {
+  background: #000;
+}
+.riders-key .o {
+  background: var(--white);
+}
+.mesh {
+  display: block;
+  width: 100%;
+  max-width: 940px;
+  height: auto;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mesh .edge {
+  stroke-width: 17;
+}
+.mesh .road {
+  stroke: var(--white);
+  stroke-width: 12;
+}
+.mesh .links path {
+  stroke: var(--orange);
+  stroke-width: 4;
+  stroke-linecap: butt;
+  stroke-dasharray: 10 5;
+}
+.mesh .links .p {
+  stroke: #0b7f35;
+  stroke-dasharray: 4 11;
+}
+.mesh .pad {
+  fill: var(--paper);
+  stroke-width: 2.4;
+}
+.mesh circle.pad {
+  stroke: none;
+}
+.mesh .accent,
+.mesh-key .accent {
+  stroke: var(--orange-deep);
+  stroke-width: 3;
+}
+.mesh .dot {
+  fill: var(--ink);
+  stroke: none;
+}
+.mesh .g circle {
+  fill: #000;
+  stroke: var(--paper);
+}
+.mesh .o circle {
+  fill: var(--white);
+  stroke: #000;
+}
+.mesh text {
+  font: 700 17px var(--display);
+  text-anchor: middle;
+  fill: #000;
+  stroke: none;
+}
+.mesh .g text {
+  fill: var(--white);
+}
+.mesh .you {
+  fill: #e0061f;
+  stroke: #000;
+}
+.mesh-key {
+  flex-wrap: wrap;
+  gap: 12px 26px;
+  margin: 22px 0 48px;
+}
+.mesh-key svg {
+  width: 28px;
+  height: 26px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mesh .links path {
+    animation: mesh-flow 0.8s linear infinite;
+  }
+}
+@keyframes mesh-flow {
+  to {
+    stroke-dashoffset: -15;
+  }
+}
