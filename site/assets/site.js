@@ -1,4 +1,4 @@
-// Cornera site: the simulated lap on the hero device, the LED bar demo, the session illustration,
+// Cornera site: the recorded demo on the hero device, the LED bar demo, the session illustration,
 // the rev bar, the language prompt and scroll reveals. Page text comes from i18n/<lang>.json.
 (() => {
   "use strict";
@@ -60,8 +60,6 @@
   // ---------- hero device ----------
   const heroLeds = [...document.querySelectorAll("#hero-leds circle")].reverse(); // fills from the bottom
   const el = (id) => document.getElementById(id);
-  const dLap = el("d-lap"), dGear = el("d-gear"), dBest = el("d-best"), dLaps = el("d-laps");
-  const dDelta = el("d-delta"), dG = el("d-g"), dClock = el("d-clock");
 
   let heroDrawn = "";
   function paintHero(frame) {
@@ -74,12 +72,6 @@
       led.style.filter = on ? `drop-shadow(0 0 1.6px ${frame.colour})` : "";
     });
   }
-  const fmtLap = (ms) => {
-    const m = Math.floor(ms / 60000);
-    const s = Math.floor((ms % 60000) / 1000);
-    const t = Math.floor(ms % 1000);
-    return `${m}:${String(s).padStart(2, "0")}.${String(t).padStart(3, "0")}`;
-  };
 
   // A short loop of throttle, braking and a corner: [seconds, gear, rpm from, rpm to, long g, lat g].
   const SCRIPT = [
@@ -93,7 +85,6 @@
     [1.6, 2, 6800, 7200, 0.05, 1.05],
   ];
   const LOOP = SCRIPT.reduce((sum, s) => sum + s[0], 0);
-  const RPM_MIN = 4000, RPM_MAX = 14000, LAP_MS = 102386;
 
   function sample(t) {
     let rest = t % LOOP;
@@ -138,36 +129,31 @@
     document.addEventListener("visibilitychange", wake);
   }
 
-  if (dLap) {
-    const start = performance.now();
-    const offset = 62418; // start mid-lap
-    let best = LAP_MS, gx = 0, gy = 0, lastText = 0;
-    const wall = new Date();
-    const tick = (now) => {
-      const elapsed = now - start;
-      const total = elapsed + offset;
-      const lapIndex = Math.floor(total / LAP_MS);
-      const s = sample(elapsed / 1000);
-      paintHero(rpmFrame((s.rpm - RPM_MIN) / (RPM_MAX - RPM_MIN), now));
-      gx += (s.gx - gx) * 0.08;
-      gy += (s.gy - gy) * 0.08;
-      dG.setAttribute("cx", (715 + gy * 47).toFixed(1));
-      dG.setAttribute("cy", (353 + gx * 47).toFixed(1));
-      if (now - lastText > 45) {
-        lastText = now;
-        dLap.textContent = fmtLap(total % LAP_MS);
-        dGear.textContent = s.gear;
-        dLaps.textContent = 6 + lapIndex;
-        if (lapIndex > 0) best = LAP_MS - 240;
-        dBest.textContent = fmtLap(best);
-        const delta = -0.24 + 0.17 * Math.sin(elapsed / 5200);
-        dDelta.textContent = (delta < 0 ? "−" : "+") + Math.abs(delta).toFixed(2);
-        const c = new Date(wall.getTime() + elapsed);
-        dClock.textContent = c.toTimeString().slice(0, 8);
-      }
+  // The demo of the device, a recording of its screen with the lights that went with it. Plays only
+  // while it is on screen.
+  const heroVideo = el("hero-video");
+  if (heroVideo && window.makodemo) {
+    const { fps, lights } = window.makodemo;
+    const lightsAt = (seconds) => {
+      const picture = Math.floor(seconds * fps + 0.5);
+      let i = lights.length - 1;
+      while (i > 0 && lights[i][0] > picture) i--;
+      return { count: lights[i][1], colour: lights[i][2] };
     };
-    if (reduced) paintHero({ count: 6, colour: YELLOW });
-    else animateWhileVisible(dLap.closest("svg") || dLap, tick);
+    paintHero(lightsAt(0));
+    if (!reduced) {
+      const play = (on) => {
+        if (on && !document.hidden) heroVideo.play().catch(() => {}); // The poster stays if it may not.
+        else heroVideo.pause();
+      };
+      let seen = false;
+      new IntersectionObserver((entries) => {
+        seen = entries[entries.length - 1].isIntersecting;
+        play(seen);
+      }).observe(heroVideo);
+      document.addEventListener("visibilitychange", () => play(seen));
+      animateWhileVisible(heroVideo, () => paintHero(lightsAt(heroVideo.currentTime)));
+    }
   }
 
   // ---------- LED bar demo ----------

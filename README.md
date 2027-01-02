@@ -23,9 +23,11 @@ it on every push to `main` and publishes `_site/`.
   drawings of the Mako front (inline SVG in millimetres, from the enclosure
   drawings).
 - `i18n/<lang>.json`: the text. `en.json` is the reference.
-- `site/assets/site.css`, `site/assets/site.js`, `site/assets/lap-data.js`: styles, the simulated lap on
+- `site/assets/site.css`, `site/assets/site.js`, `site/assets/lap-data.js`: styles, the demo on
   the hero device, the LED bar demo and the session section (driven by anonymous real lap data from
   Le Mans Bugatti in `lap-data.js`). The LED rules match the device's logger.
+- `site/assets/video/demo.mp4`, `site/assets/demo-lights.js`: the demo of the Mako on the home page and the
+  lights that go with it.
 - `site/assets/live.js`: the live video page: a drawn onboard picture from the same lap data, with the overlay
   as HTML on top.
 - `site/assets/img/screens/`: captures of the real interface, 800 × 480.
@@ -54,6 +56,12 @@ build/host/ui_test <existing-output-directory>
 That writes one raw 800 × 480 BGRA file per screen. Convert the ones you need
 to PNG and replace the files in `site/assets/img/screens/`. The screens stay
 in English in every language, as on the device.
+
+## Updating the demo video
+
+In the `mako-gui` repository, `tools/demo-video/record.sh <folder of this repository>` records the demo of the
+Mako from its real logger and screen program and writes the video, its first picture and the lights. It takes
+about two minutes. The track comes from OpenStreetMap: keep the credit below the video.
 
 ## Updating the Cornera Studio captures
 
