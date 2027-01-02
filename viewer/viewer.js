@@ -108,17 +108,38 @@ export function start(root) {
   const poster = new Image();
   poster.src = root.dataset.poster;
   const video = document.createElement("video");
+  video.defaultMuted = true;
   video.muted = true;
   video.loop = true;
   video.playsInline = true;
   video.preload = "none";
   video.src = root.dataset.video;
+  video.tabIndex = -1;
+  video.setAttribute("aria-hidden", "true");
+  // Some browsers give black pictures of a video that is not in the page or not shown, so it is there, too small to see.
+  video.style.cssText = "position:absolute;left:0;top:0;width:2px;height:2px;opacity:0.01;pointer-events:none";
+  stage.append(video);
   const play = () => {
-    if (!reduced) video.play().catch(() => {}); // The first picture stays if it may not.
+    if (!reduced && video.paused) video.play().catch(() => {}); // The first picture stays if it may not.
   };
+  // A browser that holds the video back, to save power for example, allows it after a touch.
+  root.addEventListener("click", play);
+  // The demo never has a black picture: one means that the browser does not hand out the video yet.
+  const probe = document.createElement("canvas");
+  probe.width = 10;
+  probe.height = 6;
+  const probeCtx = probe.getContext("2d", { willReadFrequently: true });
+  let live = false; // pictures of the video arrive
+  function hasPicture() {
+    if (live || video.readyState < 2) return live;
+    probeCtx.clearRect(0, 0, 10, 6);
+    probeCtx.drawImage(video, 0, 0, 10, 6);
+    live = probeCtx.getImageData(0, 0, 10, 6).data.some((value, i) => i % 4 !== 3 && value > 60);
+    return live;
+  }
   let drawn = "";
   function drawScreen(highlight) {
-    const playing = video.readyState >= 2;
+    const playing = hasPicture();
     if (!playing && !poster.naturalWidth) return;
     const key = `${playing ? video.currentTime : "poster"} ${highlight}`;
     if (key === drawn) return;
@@ -413,7 +434,7 @@ export function start(root) {
     sensorMat.emissiveIntensity = glow("sensor") * 2;
     sensorRing.material.opacity = glow("sensor");
 
-    const lights = window.makodemo.at(video.currentTime);
+    const lights = window.makodemo.at(live ? video.currentTime : 0);
     leds.forEach((led, i) => led.material.color.set(i < lights.count ? lights.colour : "#16161a"));
     if (glow("lights")) leds.forEach((led, i) => led.material.color.set(Math.floor(now / 90) % 8 >= i ? "#ff5a1f" : "#3a1608"));
 
