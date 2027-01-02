@@ -20,7 +20,7 @@
         </div>
       </section>
 
-      <section class="white anatomy" id="viewer3d" data-model="{{@root}}assets/model/mako.glb">
+      <section class="white anatomy" id="viewer3d" data-model="{{@root}}assets/model/mako.glb" data-video="{{@root}}assets/video/demo.mp4" data-poster="{{@root}}assets/video/demo.webp">
         <div class="wrap">
           <div class="stage reveal" data-stage>
 {{>anatomy}}
@@ -38,6 +38,7 @@
             <li><button type="button" data-part="connectors" aria-pressed="false"><b>{{hw.l7h}}</b>{{hw.l7}}</button></li>
             <li><button type="button" data-part="case" aria-pressed="false"><b>{{hw.l8h}}</b>{{hw.l8}}</button></li>
             </ol>
+            <p class="caption viewer-credit">{{hero.caption}}</p>
           </div>
         </div>
       </section>
@@ -80,6 +81,7 @@
       </section>
 {{>cta}}
     </main>
+    <script src="{{@root}}assets/demo-lights.js" defer></script>
 {{>footer}}
     <script type="module" src="{{@root}}assets/viewer.js"></script>
   </body>

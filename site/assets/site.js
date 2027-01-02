@@ -98,8 +98,6 @@
     return { gear: 2, rpm: 7000, gx: 0, gy: 0 };
   }
 
-  window.makosim = { sample, rpmFrame }; // shared with the 3D viewer
-
   // Runs `frame` on every animation frame, but only while `target` is on screen and the tab
   // is showing. Loops that ran for the whole page kept phones too busy to follow the controls.
   function animateWhileVisible(target, frame) {
@@ -129,10 +127,10 @@
     document.addEventListener("visibilitychange", wake);
   }
 
-  // The demo of the device, a recording of its screen with the lights that went with it. Plays only
-  // while it is on screen.
+  // The demo of the device, a recording of its screen with the lights that went with it. The home page
+  // plays it here, the 3D viewer of the hardware page on its model. Plays only while it is on screen.
   const heroVideo = el("hero-video");
-  if (heroVideo && window.makodemo) {
+  if (window.makodemo) {
     const { fps, lights } = window.makodemo;
     const lightsAt = (seconds) => {
       const picture = Math.floor(seconds * fps + 0.5);
@@ -140,8 +138,9 @@
       while (i > 0 && lights[i][0] > picture) i--;
       return { count: lights[i][1], colour: lights[i][2] };
     };
+    window.makodemo.at = lightsAt;
     paintHero(lightsAt(0));
-    if (!reduced) {
+    if (heroVideo && !reduced) {
       const play = (on) => {
         if (on && !document.hidden) heroVideo.play().catch(() => {}); // The poster stays if it may not.
         else heroVideo.pause();

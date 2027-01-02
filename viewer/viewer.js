@@ -1,7 +1,7 @@
 // The Mako in 3D on the hardware page. Source of site/assets/viewer.js (npm run build).
 //
 // The enclosure comes from the CAD assembly (site/assets/model/mako.glb: frame, backplate, glass, LCD,
-// keypads, screws and rear connectors). The display, the lights and the USB-C socket are drawn here, in
+// keypads, screws and rear connectors). The display (the recorded demo, with its lights) and the USB-C socket are drawn here, in
 // the assembly's millimetres: X to the right, Z up, the front at negative Y. The glass front is at Y -5.6; what shows
 // through its clear fields is drawn just in front of it.
 import {
@@ -97,7 +97,7 @@ export function start(root) {
   const [caseMat] = mats.case, [glassMat] = mats.glass, [connMat] = mats.connectors, [usbMat] = mats.usb;
   glassMat.envMap = scene.environment; // set on the material so that its own envMapIntensity applies
 
-  // ---- the display, drawn like the device draws it ----
+  // ---- the display: the recorded demo of the device, or its first picture until the video plays ----
   const screen = document.createElement("canvas");
   screen.width = 800;
   screen.height = 480;
@@ -105,91 +105,25 @@ export function start(root) {
   const screenTex = new CanvasTexture(screen);
   screenTex.colorSpace = SRGBColorSpace;
   screenTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const sim = window.makosim;
-  const fmt = (ms) => `${Math.floor(ms / 60000)}:${String(Math.floor((ms % 60000) / 1000)).padStart(2, "0")}.${String(Math.floor(ms % 1000)).padStart(3, "0")}`;
-  function drawScreen(now, highlight) {
-    const s = sim ? sim.sample(now / 1000) : { gear: 4, gx: 0, gy: 0 };
-    const cond = '700 {}px "Open Sans Condensed", "Arial Narrow", sans-serif';
-    const cap = '700 16px "Open Sans", sans-serif';
-    ctx.fillStyle = "#fff";
-    ctx.fillRect(0, 0, 800, 480);
-    ctx.fillStyle = "#000";
-    ctx.fillRect(0, 0, 800, 36);
-    ctx.fillRect(628, 36, 2, 444);
-    ctx.fillRect(0, 246, 800, 2);
-    ctx.fillRect(0, 352, 628, 2);
-    ctx.fillRect(313, 354, 2, 126);
-    ctx.fillStyle = "#0b7f35";
-    ctx.fillRect(0, 248, 628, 104);
-    ctx.fillStyle = "#fff";
-    ctx.beginPath();
-    ctx.roundRect(365, 15, 22, 7, 3.5);
-    for (const x of [396, 412, 428]) ctx.roundRect(x, 15, 7, 7, 3.5);
-    ctx.fill();
-    ctx.font = '700 20px "Open Sans", sans-serif';
-    ctx.textAlign = "left";
-    ctx.fillText("14:32:08", 16, 25);
-    ctx.font = cap;
-    ctx.fillText("DELTA", 20, 294);
-    ctx.font = '400 20px "Open Sans", sans-serif';
-    ctx.fillText("vs best lap", 20, 322);
-    ctx.font = cond.replace("{}", 88);
-    ctx.textAlign = "right";
-    const delta = -0.24 + 0.17 * Math.sin(now / 5200);
-    ctx.fillText((delta < 0 ? "−" : "+") + Math.abs(delta).toFixed(2), 608, 332);
-    ctx.fillStyle = "#000";
-    ctx.textAlign = "left";
-    ctx.font = cap;
-    ctx.fillText("LAP TIME", 20, 64);
-    ctx.fillText("GEAR", 646, 64);
-    ctx.fillText("BEST", 20, 378);
-    ctx.fillText("LAPS", 334, 378);
-    ctx.fillText("G", 646, 274);
-    ctx.font = cond.replace("{}", 156);
-    ctx.fillText(fmt((62418 + now) % 102386), 16, 214);
-    ctx.font = cond.replace("{}", 50);
-    ctx.fillText("1:42.386", 19, 430);
-    ctx.fillText(String(6 + Math.floor((62418 + now) / 102386)), 333, 430);
-    ctx.font = cond.replace("{}", 170);
-    ctx.textAlign = "center";
-    ctx.fillText(String(s.gear), 714, 214);
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = "#000";
-    for (const [r, w] of [[71, 2], [47, 1], [24, 1]]) {
-      ctx.lineWidth = w;
-      ctx.beginPath();
-      ctx.arc(715, 353, r, 0, 7);
-      ctx.stroke();
-    }
-    ctx.beginPath();
-    ctx.moveTo(644, 353);
-    ctx.lineTo(786, 353);
-    ctx.moveTo(715, 282);
-    ctx.lineTo(715, 424);
-    ctx.stroke();
-    ctx.fillStyle = "#d0021b";
-    ctx.beginPath();
-    ctx.arc(715 + s.gy * 47, 353 + s.gx * 47, 8, 0, 7);
-    ctx.fill();
-    // Collapsed softkey alignment pips, drawn after dividers so B3 breaks x = 628.
-    ctx.fillStyle = "#fff";
-    for (const x of [20, 149, 591, 720]) {
-      ctx.beginPath();
-      ctx.roundRect(x, 466, 60, 22, 8);
-      ctx.fill();
-    }
-    ctx.fillStyle = "#000";
-    for (const x of [22, 151, 593, 722]) {
-      ctx.beginPath();
-      ctx.roundRect(x, 468, 56, 18, 6);
-      ctx.fill();
-    }
-    ctx.fillStyle = "#fff";
-    for (const x of [42, 171, 613, 742]) {
-      ctx.beginPath();
-      ctx.roundRect(x, 473, 16, 3, 1.5);
-      ctx.fill();
-    }
+  const poster = new Image();
+  poster.src = root.dataset.poster;
+  const video = document.createElement("video");
+  video.muted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.preload = "none";
+  video.src = root.dataset.video;
+  const play = () => {
+    if (!reduced) video.play().catch(() => {}); // The first picture stays if it may not.
+  };
+  let drawn = "";
+  function drawScreen(highlight) {
+    const playing = video.readyState >= 2;
+    if (!playing && !poster.naturalWidth) return;
+    const key = `${playing ? video.currentTime : "poster"} ${highlight}`;
+    if (key === drawn) return;
+    drawn = key;
+    ctx.drawImage(playing ? video : poster, 0, 0, 800, 480);
     if (highlight > 0) {
       ctx.strokeStyle = `rgba(255,90,31,${highlight})`;
       ctx.lineWidth = 14;
@@ -437,13 +371,14 @@ export function start(root) {
 
   let visible = false;
   let running = false;
-  let lastScreen = 0;
   const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
   function loop(now) {
     if (!visible || document.hidden || !root.classList.contains("ready")) {
       running = false;
+      video.pause();
       return;
     }
+    if (!running) play();
     running = true;
     requestAnimationFrame(loop);
 
@@ -478,14 +413,11 @@ export function start(root) {
     sensorMat.emissiveIntensity = glow("sensor") * 2;
     sensorRing.material.opacity = glow("sensor");
 
-    const frame = sim && !glow("lights") ? sim.rpmFrame((sim.sample(now / 1000).rpm - 4000) / 10000, now) : { count: 8, colour: "#ff5a1f" };
-    leds.forEach((led, i) => led.material.color.set(i < frame.count ? frame.colour : "#16161a"));
+    const lights = window.makodemo.at(video.currentTime);
+    leds.forEach((led, i) => led.material.color.set(i < lights.count ? lights.colour : "#16161a"));
     if (glow("lights")) leds.forEach((led, i) => led.material.color.set(Math.floor(now / 90) % 8 >= i ? "#ff5a1f" : "#3a1608"));
 
-    if (now - lastScreen > (reduced ? 1e9 : 66) || lastScreen === 0) {
-      lastScreen = now;
-      drawScreen(reduced ? 0 : now, glow("display"));
-    }
+    drawScreen(glow("display"));
     renderer.render(scene, camera);
   }
   new IntersectionObserver(([entry]) => {
@@ -493,7 +425,6 @@ export function start(root) {
     if (visible && !running) loop(performance.now());
   }).observe(root);
   document.addEventListener("visibilitychange", () => !document.hidden && visible && !running && loop(performance.now()));
-  document.fonts?.ready.then(() => (lastScreen = 0));
   return true;
 }
 
