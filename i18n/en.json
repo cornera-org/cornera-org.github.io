@@ -412,7 +412,7 @@
     "mods.b11b": "SIM card slot and built-in antenna",
     "mods.b11c": "Sealed case held by screws or zip ties",
     "mods.k11alt": "The telemetry module, a flat sealed box, connected to the back of the Mako by a cable.",
-    "mods.k11in": "The telemetry module taken apart: hatch, lid, circuit board and base with the cable.",
+    "mods.k11in": "The telemetry module taken apart: hatch, case, circuit board with the connector, and bottom plate.",
     "mods.k12": "Hub",
     "mods.b12a": "Four or eight sensors",
     "mods.b12b": "One cable to the Mako",
