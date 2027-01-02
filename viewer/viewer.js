@@ -1,8 +1,8 @@
 // The Mako in 3D on the hardware page. Source of site/assets/viewer.js (npm run build).
 //
 // The enclosure comes from the CAD assembly (site/assets/model/mako.glb: frame, backplate, glass, LCD,
-// keypads and screws). The display, the lights and the connectors are drawn here, in the assembly's
-// millimetres: X to the right, Z up, the front at negative Y. The glass front is at Y -5.6; what shows
+// keypads, screws and rear connectors). The display, the lights and the USB-C socket are drawn here, in
+// the assembly's millimetres: X to the right, Z up, the front at negative Y. The glass front is at Y -5.6; what shows
 // through its clear fields is drawn just in front of it.
 import {
   ACESFilmicToneMapping,
@@ -11,6 +11,7 @@ import {
   CircleGeometry,
   Color,
   CylinderGeometry,
+  DirectionalLight,
   Group,
   Mesh,
   MeshBasicMaterial,
@@ -35,7 +36,8 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 
 const ORANGE = new Color("#ff5a1f");
 const USB_DEPTH = 6.4; // mm, from the board to the opening
-const CENTRE = [59, 7, 38]; // middle of the enclosure, mm
+const BACK_DISC = 13; // mm, depth of the discs behind the rear connectors
+const CENTRE = [59, 7, 36]; // middle of the enclosure, mm
 
 // Where the camera goes for each part: the point it looks at (mm), the turn about the vertical axis
 // (0 is the front, pi the back), the tilt above the horizon and the distance (m).
@@ -43,12 +45,12 @@ const VIEWS = {
   home: { at: CENTRE, turn: -0.5, tilt: 0.16, dist: 0.25 },
   display: { at: [59, -5, 41], turn: 0.0, tilt: 0.04, dist: 0.15 },
   lights: { at: [18, -5, 42], turn: -0.55, tilt: 0.08, dist: 0.11 },
-  sensor: { at: [11, -5, 20], turn: -0.4, tilt: -0.05, dist: 0.07 },
-  keys: { at: [59, -6, 12], turn: 0.3, tilt: -0.22, dist: 0.165 },
-  usb: { at: [59, -6, 11], turn: -0.22, tilt: -0.12, dist: 0.075 },
-  glass: { at: [59, -5, 38], turn: 0.85, tilt: 0.3, dist: 0.2 },
-  connectors: { at: [59, 20, 60], turn: Math.PI - 0.4, tilt: 0.25, dist: 0.165 },
-  case: { at: [59, 14, 38], turn: Math.PI + 0.55, tilt: 0.22, dist: 0.22 },
+  sensor: { at: [11, -5, 17], turn: -0.4, tilt: -0.05, dist: 0.07 },
+  keys: { at: [59, -6, 9], turn: 0.3, tilt: -0.22, dist: 0.165 },
+  usb: { at: [59, -6, 8], turn: -0.22, tilt: -0.12, dist: 0.075 },
+  glass: { at: [59, -5, 40], turn: 0.85, tilt: 0.3, dist: 0.2 },
+  connectors: { at: [59, 20, 52], turn: Math.PI - 0.4, tilt: 0.25, dist: 0.2 },
+  case: { at: [59, 14, 36], turn: Math.PI + 0.55, tilt: 0.22, dist: 0.23 },
 };
 
 export function start(root) {
@@ -72,6 +74,9 @@ export function start(root) {
 
   const scene = new Scene();
   scene.environment = new PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const rear = new DirectionalLight("#fff", 1.6); // the room is dark behind the Mako
+  rear.position.set(-0.5, 0.7, -1);
+  scene.add(rear);
   const camera = new PerspectiveCamera(32, 1, 0.01, 5);
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
@@ -83,6 +88,8 @@ export function start(root) {
   // ---- materials ----
   const body = new MeshStandardMaterial({ color: "#2a2c30", metalness: 0.8, roughness: 0.42 });
   const paint = new MeshPhysicalMaterial({ color: "#040405", roughness: 0.2, clearcoat: 0.25, clearcoatRoughness: 0.15, envMapIntensity: 0.22 });
+  // The floor of the engraved logo: the same part, with the duller finish the cutter leaves.
+  const engraved = new MeshStandardMaterial({ color: "#5b5f66", metalness: 0.6, roughness: 0.6 });
   const rubber = new MeshStandardMaterial({ color: "#1a1a1c", roughness: 0.72 });
   const steel = new MeshStandardMaterial({ color: "#9aa0a8", metalness: 1, roughness: 0.3 });
   const dark = new MeshStandardMaterial({ color: "#0a0a0b", roughness: 0.6 });
@@ -210,8 +217,8 @@ export function start(root) {
     leds.push(part(facingFront(led, 8, -5.63, 25 + i * 5), "lights"));
   }
   const sensorMat = new MeshStandardMaterial({ color: "#101014", roughness: 0.2, emissive: ORANGE, emissiveIntensity: 0 });
-  part(facingFront(new Mesh(new CircleGeometry(1.6, 28), sensorMat), 8, -5.63, 18.4), "sensor");
-  const sensorRing = part(facingFront(new Mesh(new RingGeometry(2.3, 2.9, 40), new MeshBasicMaterial({ color: ORANGE, transparent: true, opacity: 0, toneMapped: false })), 8, -5.66, 18.4), "sensor");
+  part(facingFront(new Mesh(new CircleGeometry(1.6, 28), sensorMat), 8, -5.63, 15.5), "sensor");
+  const sensorRing = part(facingFront(new Mesh(new RingGeometry(2.3, 2.9, 40), new MeshBasicMaterial({ color: ORANGE, transparent: true, opacity: 0, toneMapped: false })), 8, -5.66, 15.5), "sensor");
 
   // USB-C: a steel shell open at the front, with the tongue and its contacts inside.
   const capsule = (half, r) => {
@@ -220,12 +227,12 @@ export function start(root) {
     shape.absellipse(half, 0, r, r, -Math.PI / 2, Math.PI / 2);
     return shape;
   };
-  // The opening in the frame is 8.64 x 3.16 mm, centred at x 59, z 7.93. The shell sits just inside it.
+  // The opening in the frame is 8.64 x 3.16 mm, centred at x 59, z 5.3. The shell sits just inside it.
   const usbRing = capsule(2.72, 1.55); // 8.54 x 3.1 outside
   usbRing.holes.push(capsule(2.72, 1.25));
   const usb = new Group();
   usb.rotation.x = Math.PI / 2; // the extrusion runs towards the front
-  usb.position.set(59, 0.6, 7.93);
+  usb.position.set(59, 0.6, 5.3);
   usb.add(new Mesh(new ExtrudeGeometry(usbRing, { depth: USB_DEPTH, bevelEnabled: false, curveSegments: 16 }), usbMat));
   const usbBack = new Mesh(new ExtrudeGeometry(capsule(2.72, 1.25), { depth: 0.2, bevelEnabled: false }), dark);
   usbBack.position.z = 1;
@@ -241,19 +248,11 @@ export function start(root) {
   usb.traverse((o) => (o.userData.part = "usb"));
   extras.add(usb);
 
-  // The two circular connectors on the back.
+  // The inside of the enclosure is empty, so a dark disc closes each rear connector from behind.
   for (const x of [32.5, 85.5]) {
-    const barrel = new Mesh(new CylinderGeometry(7.6, 7.6, 6.2, 48), connMat);
-    barrel.position.set(x, 18.1, 63);
-    part(barrel, "connectors");
-    const face = new Mesh(new CylinderGeometry(5.6, 5.6, 0.4, 40), dark);
-    face.position.set(x, 21.25, 63);
-    part(face, "connectors");
-    for (let k = 0; k < 4; k++) {
-      const pin = new Mesh(new CylinderGeometry(0.55, 0.55, 0.5, 12), steel);
-      pin.position.set(x + 2.4 * Math.cos((k * Math.PI) / 2 + 0.78), 21.4, 63 + 2.4 * Math.sin((k * Math.PI) / 2 + 0.78));
-      part(pin, "connectors");
-    }
+    const back = new Mesh(new CylinderGeometry(7.4, 7.4, 0.4, 40), dark);
+    back.position.set(x, BACK_DISC, 63);
+    part(back, "connectors");
   }
 
   // ---- the CAD model ----
@@ -268,6 +267,7 @@ export function start(root) {
       if (/^Keypad/.test(n)) return "keys";
       if (/^(Body|M3x14)/.test(n)) return "case";
       if (/^LCD/.test(n)) return "display";
+      if (/^(JUSB|t4041)/.test(n)) return "connectors";
     }
     return null;
   };
@@ -278,11 +278,13 @@ export function start(root) {
       if (!o.isMesh) return;
       const name = partOf(o);
       const wasClear = o.material.transparent && o.material.opacity < 0.1;
+      const logo = /^Engraved/.test(o.material.name);
       const screw = /^(Body|M3x14)/.test(o.name) || /^(Body|M3x14)/.test(o.parent?.name || "");
       if (name === "glass") o.material = glassMat;
       else if (name === "keys") o.material = rubber;
       else if (name === "display") o.material = dark;
-      else o.material = screw ? steel : caseMat;
+      else if (name === "connectors") o.material = connMat;
+      else o.material = screw ? steel : logo ? engraved : caseMat;
       // The clear fields of the glass are left out: what shows through them is drawn just behind.
       if (wasClear) o.visible = false;
       else pickable.push(o);
@@ -463,6 +465,8 @@ export function start(root) {
     const glow = (name) => (selected === name ? 0.35 + 0.4 * pulse : hovered === name ? 0.3 : 0);
     caseMat.emissive.copy(ORANGE);
     caseMat.emissiveIntensity = glow("case") * 0.2;
+    engraved.emissive.copy(ORANGE);
+    engraved.emissiveIntensity = caseMat.emissiveIntensity;
     glassMat.emissive.copy(ORANGE);
     glassMat.emissiveIntensity = glow("glass") * 0.22;
     rubber.emissive.copy(ORANGE);

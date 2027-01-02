@@ -86,9 +86,9 @@ npm run build
 Both the source and the built file are committed, so the site build itself needs only Python.
 
 `site/assets/model/mako.glb` is the enclosure assembly exported from SolidCraft as GLB (millimetres, Z up,
-front at negative Y). The viewer finds the parts by name: `Frame`, `Backplate`, `Glass`, `LCD`, `Keypad`
-and the screws. The screen, the lights, the light sensor, the USB-C socket and the rear connectors are
-not in the CAD file; `viewer.js` draws them at their positions in the assembly. The camera view for each
+front at negative Y). The viewer finds the parts by name: `Frame`, `Backplate`, `Glass`, `LCD`, `Keypad`,
+the screws and the rear connectors (`JUSB1`, `JUSB2`). The screen, the lights, the light sensor and the
+USB-C socket are not in the CAD file; `viewer.js` draws them at their positions in the assembly. The camera view for each
 part is in the `VIEWS` table at the top of that file.
 
 Without WebGL the page shows the flat drawing instead.
