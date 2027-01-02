@@ -7,16 +7,18 @@
 import {
   ACESFilmicToneMapping,
   BoxGeometry,
-  CanvasTexture,
   CircleGeometry,
   Color,
   CylinderGeometry,
   DirectionalLight,
   Group,
+  LinearMipmapLinearFilter,
   Mesh,
   MeshBasicMaterial,
   MeshPhysicalMaterial,
   MeshStandardMaterial,
+  OrthographicCamera,
+  Path,
   PerspectiveCamera,
   PlaneGeometry,
   PMREMGenerator,
@@ -24,11 +26,15 @@ import {
   RingGeometry,
   Scene,
   Shape,
+  ShapeGeometry,
   ExtrudeGeometry,
   SRGBColorSpace,
+  TextureLoader,
   Vector2,
   Vector3,
+  VideoTexture,
   WebGLRenderer,
+  WebGLRenderTarget,
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -98,15 +104,18 @@ export function start(root) {
   glassMat.envMap = scene.environment; // set on the material so that its own envMapIntensity applies
 
   // ---- the display: the recorded demo of the device, or its first picture until the video plays ----
-  const screen = document.createElement("canvas");
-  screen.width = 800;
-  screen.height = 480;
-  const ctx = screen.getContext("2d");
-  const screenTex = new CanvasTexture(screen);
-  screenTex.colorSpace = SRGBColorSpace;
-  screenTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const poster = new Image();
-  poster.src = root.dataset.poster;
+  const sharp = (texture) => {
+    texture.colorSpace = SRGBColorSpace;
+    texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    return texture;
+  };
+  const screenMat = new MeshBasicMaterial({ color: "#000", toneMapped: false });
+  new TextureLoader().load(root.dataset.poster, (poster) => {
+    if (live) return;
+    screenMat.map = sharp(poster);
+    screenMat.color.set("#fff");
+    screenMat.needsUpdate = true;
+  });
   const video = document.createElement("video");
   video.defaultMuted = true;
   video.muted = true;
@@ -116,41 +125,45 @@ export function start(root) {
   video.src = root.dataset.video;
   video.tabIndex = -1;
   video.setAttribute("aria-hidden", "true");
-  // Some browsers give black pictures of a video that is not in the page or not shown, so it is there, too small to see.
-  video.style.cssText = "position:absolute;left:0;top:0;width:2px;height:2px;opacity:0.01;pointer-events:none";
+  // Firefox for Android gives the pictures of a video either to the page or to WebGL: shown, even tiny, it is black on
+  // the model. It cannot draw them on a 2D canvas at all (Mozilla bug 1526207), so they go straight to a texture.
+  video.hidden = true;
+  video.style.display = "none";
   stage.append(video);
   const play = () => {
     if (!reduced && video.paused) video.play().catch(() => {}); // The first picture stays if it may not.
   };
   // A browser that holds the video back, to save power for example, allows it after a touch.
   root.addEventListener("click", play);
+  const videoTex = sharp(new VideoTexture(video));
+  videoTex.generateMipmaps = true; // small text stays clean on the tilted screen
+  videoTex.minFilter = LinearMipmapLinearFilter;
   // The demo never has a black picture: one means that the browser does not hand out the video yet.
-  const probe = document.createElement("canvas");
-  probe.width = 10;
-  probe.height = 6;
-  const probeCtx = probe.getContext("2d", { willReadFrequently: true });
+  const probe = new WebGLRenderTarget(10, 6, { depthBuffer: false });
+  const probeScene = new Scene();
+  const probeQuad = new Mesh(new PlaneGeometry(2, 2), new MeshBasicMaterial({ map: videoTex, toneMapped: false }));
+  probeScene.add(probeQuad);
+  const probeCamera = new OrthographicCamera(-1, 1, 1, -1, -1, 1);
+  const pixels = new Uint8Array(10 * 6 * 4);
   let live = false; // pictures of the video arrive
-  function hasPicture() {
-    if (live || video.readyState < 2) return live;
-    probeCtx.clearRect(0, 0, 10, 6);
-    probeCtx.drawImage(video, 0, 0, 10, 6);
-    live = probeCtx.getImageData(0, 0, 10, 6).data.some((value, i) => i % 4 !== 3 && value > 60);
-    return live;
-  }
-  let drawn = "";
-  function drawScreen(highlight) {
-    const playing = hasPicture();
-    if (!playing && !poster.naturalWidth) return;
-    const key = `${playing ? video.currentTime : "poster"} ${highlight}`;
-    if (key === drawn) return;
-    drawn = key;
-    ctx.drawImage(playing ? video : poster, 0, 0, 800, 480);
-    if (highlight > 0) {
-      ctx.strokeStyle = `rgba(255,90,31,${highlight})`;
-      ctx.lineWidth = 14;
-      ctx.strokeRect(7, 7, 786, 466);
-    }
-    screenTex.needsUpdate = true;
+  let shown = -1;
+  function showVideo() {
+    if (video.readyState < 2 || video.currentTime === shown) return;
+    shown = video.currentTime;
+    videoTex.needsUpdate = true; // WebKit does not always announce the pictures of a hidden video
+    if (live) return;
+    renderer.setRenderTarget(probe);
+    renderer.render(probeScene, probeCamera);
+    renderer.readRenderTargetPixels(probe, 0, 0, 10, 6, pixels);
+    renderer.setRenderTarget(null);
+    live = pixels.some((value, i) => i % 4 !== 3 && value > 60);
+    if (!live) return;
+    screenMat.map = videoTex;
+    screenMat.color.set("#fff");
+    screenMat.needsUpdate = true;
+    probe.dispose();
+    probeQuad.geometry.dispose();
+    probeQuad.material.dispose();
   }
 
   // ---- parts drawn here, in assembly millimetres ----
@@ -165,7 +178,11 @@ export function start(root) {
     mesh.position.set(x, y, z);
     return mesh;
   };
-  part(facingFront(new Mesh(new PlaneGeometry(87, 52.5), new MeshBasicMaterial({ map: screenTex, toneMapped: false })), 59, -5.63, 41.75), "display");
+  part(facingFront(new Mesh(new PlaneGeometry(87, 52.5), screenMat), 59, -5.63, 41.75), "display");
+  const edge = new Shape([[-43.5, -26.25], [43.5, -26.25], [43.5, 26.25], [-43.5, 26.25]].map(([x, y]) => new Vector2(x, y)));
+  edge.holes.push(new Path([[-42, -24.7], [-42, 24.7], [42, 24.7], [42, -24.7]].map(([x, y]) => new Vector2(x, y))));
+  const edgeMat = new MeshBasicMaterial({ color: ORANGE, transparent: true, opacity: 0, toneMapped: false });
+  part(facingFront(new Mesh(new ShapeGeometry(edge), edgeMat), 59, -5.66, 41.75), "display"); // lights up with the display
   const leds = [];
   for (let i = 0; i < 8; i++) {
     const led = new Mesh(new CircleGeometry(1.875, 28), new MeshBasicMaterial({ color: "#16161a", toneMapped: false }));
@@ -438,7 +455,8 @@ export function start(root) {
     leds.forEach((led, i) => led.material.color.set(i < lights.count ? lights.colour : "#16161a"));
     if (glow("lights")) leds.forEach((led, i) => led.material.color.set(Math.floor(now / 90) % 8 >= i ? "#ff5a1f" : "#3a1608"));
 
-    drawScreen(glow("display"));
+    showVideo();
+    edgeMat.opacity = glow("display");
     renderer.render(scene, camera);
   }
   new IntersectionObserver(([entry]) => {

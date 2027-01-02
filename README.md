@@ -99,4 +99,7 @@ the screws and the rear connectors (`JUSB1`, `JUSB2`). The screen, the lights, t
 USB-C socket are not in the CAD file; `viewer.js` draws them (the demo video on the screen) at their positions in the assembly. The camera view for each
 part is in the `VIEWS` table at the top of that file.
 
+Keep the video of the model hidden with `display: none` and off 2D canvases, or the screen stays black or still in
+Firefox for Android. Test changes there: the desktop browsers do not show the problem.
+
 Without WebGL the page shows the flat drawing instead.
